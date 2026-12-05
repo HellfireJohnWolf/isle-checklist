@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B-Corp Terminal</title>
+<style>
+:root{--mono:"Cascadia Mono",Consolas,"Courier New",monospace;--bg:#0c0c0c;--fg:#c8c8c8;--dim:#6b6b6b;--ac:#33ff66;--warn:#ffb000;--line:#222;--eyec:url(data:image/png;base64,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);--eye:url(data:image/png;base64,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)}
+*{box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{margin:0;background:#000;color:var(--fg);font:14px/1.6 var(--mono)}
+pre,code,kbd,samp,button,input,select,textarea{font-family:inherit}
+main{max-width:860px;margin:0 auto;padding:48px 16px 80px;container-type:inline-size}
+header{display:flex;align-items:center;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.eye{width:72px;height:43px;background:var(--ac);filter:drop-shadow(0 0 6px rgba(51,255,102,.55));-webkit-mask:var(--eye) center/contain no-repeat;mask:var(--eye) center/contain no-repeat}
+h1{font-size:20px;color:var(--ac);font-weight:normal;margin:0;letter-spacing:.5px}
+h1 span{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+nav{display:flex;flex-wrap:nowrap;gap:5px;margin:14px 0 0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#2a2a2a transparent}
+nav button{flex:0 0 auto;white-space:nowrap;background:#000;color:var(--dim);border:1px solid var(--line);padding:4px 8px;font:inherit;font-size:clamp(9px,1.55cqw,14px);cursor:pointer}
+nav button:hover{color:var(--ac);border-color:var(--ac)}
+nav button.on{color:#000;background:var(--ac);border-color:var(--ac)}
+.dim{color:var(--dim)} .ac{color:var(--ac)} .warn{color:var(--warn)}
+a{color:var(--ac)}
+#bar{margin:12px 0;white-space:pre}
+.cmd{display:flex;align-items:center;gap:8px;border:1px solid var(--line);padding:6px 10px;margin:12px 0}
+.cmd input{flex:1;background:none;border:0;outline:0;color:var(--fg);font:inherit}
+#out{min-height:1.6em;margin-bottom:12px;white-space:pre-wrap}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;color:var(--ac);list-style:none}
+summary::before{content:"> "} details[open] summary::before{content:"v "}
+.item{display:grid;grid-template-columns:22px 64px 1fr auto;gap:12px;padding:8px 10px;align-items:center;cursor:pointer;border:1px solid transparent;border-left:3px solid transparent;transition:background .15s,border-color .15s}
+.item:hover{background:#111}
+.item.done{background:rgba(51,255,102,.10);border-color:rgba(51,255,102,.35);border-left-color:var(--ac)}
+.item.done .t{color:var(--ac)}
+.item:not(.done):not(.gone){border-left-color:var(--k,transparent)}
+.item.gone{cursor:default;background:rgba(255,77,77,.10);border-color:rgba(255,77,77,.35);border-left-color:#ff4d4d}
+.item.gone:hover{background:rgba(255,77,77,.10)}
+.item.gone .t{color:#ff6b6b}
+.item.gone .n{color:#b86a6a}
+.item.gone .warn{color:#ff6b6b}
+.x{width:20px;height:20px;border-radius:50%;background:#000;border:2px solid #ff4d4d;color:#ff4d4d;display:grid;place-items:center;font-size:11px;line-height:1;justify-self:center;align-self:center;box-shadow:0 0 8px rgba(255,77,77,.4)}
+.kind{font-size:11px;border:1px solid var(--k);color:var(--k);padding:0 5px;margin-left:8px;border-radius:2px;vertical-align:middle;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:4px 0 10px;font-size:12px;color:var(--dim)}
+.legend i{font-style:normal;color:var(--k)}
+.item.done .n{color:#7fbf92}
+.item input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;justify-self:center;align-self:center;border-radius:50%;background:#000;border:2px solid #444;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}
+.item input:hover{border-color:var(--ac)}
+.item input:checked{background:var(--ac);border-color:var(--ac);box-shadow:0 0 8px rgba(51,255,102,.7)}
+.item input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.img{width:64px;height:64px;border:1px solid var(--line);object-fit:contain;background:#111;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:11px}
+.t{color:var(--fg)} .item .t{color:var(--k,var(--fg))} .n{color:var(--dim);font-size:13px}
+.src{font-size:12px}
+footer{margin-top:40px;color:var(--dim);font-size:12px}
+
+body.lock{overflow:hidden}
+#intro{position:absolute;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;cursor:pointer;transition:opacity .6s}
+#intro.gone{opacity:0;pointer-events:none}
+.ewrap{position:relative;width:min(250px,64vw);aspect-ratio:200/119}
+.ewrap>div{position:absolute;inset:0;transition:filter .6s}
+#iclosed{background:#2a2a2a;-webkit-mask:var(--eyec) center/contain no-repeat;mask:var(--eyec) center/contain no-repeat}
+#ieye{background:var(--ac);-webkit-mask:var(--eye) center/contain no-repeat;mask:var(--eye) center/contain no-repeat;clip-path:inset(100% 0 0 0)}
+#ihint{color:#3a3a3a;animation:bl 1.4s steps(2) infinite}
+#itxt{color:var(--ac);font-size:20px;min-height:30px}
+#ibar{white-space:pre;color:var(--dim);min-height:48px}
+.dm{white-space:pre;text-align:right;font-size:12px;line-height:1.4;color:var(--d,var(--dim))}
+.dl{font-size:11px}
+.item.noimg{grid-template-columns:22px 1fr auto}
+@media (max-width:640px){.item{grid-template-columns:22px 64px 1fr}.item.noimg{grid-template-columns:22px 1fr}.dm{grid-column:2/-1;text-align:left}.item:not(.noimg) .dm{grid-column:2/-1}}
+#ftools{display:flex;align-items:center;gap:12px;margin:4px 0 8px}
+#fbtn{background:#000;color:var(--ac);border:1px solid var(--ac);padding:0 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+#fbtn:hover{background:rgba(51,255,102,.12)}
+#fpanel{border:1px solid var(--line);padding:8px 12px;margin-bottom:10px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0}
+.frow>span{color:var(--dim);width:68px;font-size:12px}
+.chip{background:#000;color:var(--k,var(--fg));border:1px solid #333;padding:1px 7px;font:inherit;font-size:clamp(9px,1.3cqw,12px);white-space:nowrap;cursor:pointer}
+.chip:hover{border-color:var(--k,var(--ac))}
+.chip.on{background:var(--k,var(--ac));color:#000;border-color:var(--k,var(--ac))}
+.pcard{margin-left:auto;display:flex;align-items:stretch;gap:10px}
+.pinfo{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:160px}
+.pname{cursor:pointer;color:#ff9a3d;border:1px solid rgba(255,154,61,.45);background:rgba(255,154,61,.08);padding:2px 10px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.ptitle{color:var(--ac);border:1px solid rgba(51,255,102,.45);background:rgba(51,255,102,.08);padding:2px 10px;font-size:12px;cursor:pointer;white-space:nowrap}
+.ptitle:hover{background:rgba(51,255,102,.18)}
+.pav{width:64px;height:64px;border:1px solid #333;background:#111;display:grid;place-items:center;cursor:pointer;overflow:hidden;color:var(--ac);font-size:26px}
+.pav:hover{border-color:var(--ac)}
+.pav img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:640px){header{flex-wrap:wrap}.pcard{margin-left:0;width:100%}}
+#modal{position:absolute;inset:0;z-index:110;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+#modal[hidden]{display:none}
+.win{background:#050505;border:1px solid var(--ac);box-shadow:0 0 24px rgba(51,255,102,.25);max-width:420px;width:100%}
+.win h2{margin:0;padding:5px 12px;background:var(--ac);color:#000;font-size:13px}
+.wbody{padding:22px 20px 14px;text-align:center;line-height:1.8}
+.wbody b{display:block;margin:8px 0;color:var(--ac);font-size:18px}
+.wbtns.hid{visibility:hidden}
+.wbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 20px 20px}
+.wbtns button{background:#000;color:var(--ac);border:1px solid var(--ac);padding:3px 12px;font:inherit;cursor:pointer}
+.wbtns button:hover,.wbtns button.on{background:var(--ac);color:#000}
+#login{position:absolute;inset:0;z-index:120;background:var(--bg);padding:28px 20px;color:var(--ac);transition:opacity .5s}
+#login.gone{opacity:0;pointer-events:none}
+#lprompt{position:relative;z-index:2;transition:opacity .3s}
+#lprompt pre{margin:0 0 14px;font:inherit;color:var(--dim)}
+#lin{background:none;border:0;outline:0;color:var(--fg);font:inherit;width:min(260px,60vw);caret-color:var(--ac)}
+#ldump{position:absolute;inset:0;padding:0 20px;margin:0;overflow:hidden;white-space:pre;color:#2fbf5c;font-size:12px;line-height:1.35;display:flex;flex-direction:column;justify-content:flex-end;z-index:1}
+/* ===== monitor CRT 4:3 ===== */
+#crt{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh*4/3));height:min(100vh,calc(100vw*3/4));width:min(100vw,calc(100dvh*4/3));height:min(100dvh,calc(100vw*3/4));padding:18px 18px 34px;background:#000;border-radius:30px;box-shadow:0 0 0 1px #1d1d1d,0 0 70px rgba(51,255,102,.06)}
+#screen{position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg);border-radius:18px/14px;box-shadow:inset 0 0 40px rgba(0,0,0,.9)}
+#scr{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2a2a2a transparent}
+#led{position:absolute;right:34px;bottom:12px;width:8px;height:8px;border-radius:50%;background:var(--ac);box-shadow:0 0 8px var(--ac)}
+#crt::after{content:"B-CORP";position:absolute;left:34px;bottom:9px;font-size:10px;letter-spacing:3px;color:#2a2a2a}
+#fxscan,#fxvig{position:absolute;inset:0;pointer-events:none;z-index:200;border-radius:inherit}
+#fxscan{background:repeating-linear-gradient(to bottom,rgba(0,0,0,.32) 0,rgba(0,0,0,.32) 1px,transparent 1px,transparent 3px);overflow:hidden}
+#fxscan::after{content:"";position:absolute;left:0;right:0;top:-20%;height:18%;background:linear-gradient(to bottom,transparent,rgba(51,255,102,.06),transparent);animation:roll 7s linear infinite}
+#fxvig{background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.6) 100%);animation:flick 4s ease-in-out infinite}
+@keyframes roll{to{top:110%}}
+@keyframes flick{0%,100%{opacity:1}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){#fxscan::after,#fxvig{animation:none}}
+@media (max-aspect-ratio:1/1){#crt{width:100vw;height:100vh;height:100dvh;padding:8px 8px 14px;border-radius:16px}#crt::after,#led{display:none}}
+body.crt-off #crt{inset:0;left:0;top:0;transform:none;width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none}
+body.crt-off #screen{border-radius:0;box-shadow:none}
+body.crt-off #fxscan,body.crt-off #fxvig,body.crt-off #led,body.crt-off #crt::after{display:none}
+body.glow #screen *{text-shadow:0 0 4px currentColor}
+.pfx{display:flex;flex-direction:column;justify-content:center;gap:4px}
+.pfx button{background:#000;color:var(--ac);border:1px solid var(--ac);padding:0 8px;font-size:10px;line-height:1.5;cursor:pointer}
+.pfx button:hover{background:rgba(51,255,102,.15)}
+.pfx button[aria-pressed="false"]{color:var(--dim);border-color:#333;text-decoration:line-through}
+</style>
+</head>
+<body class="lock loginon glow">
+<div id="crt"><div id="screen">
+<div id="scr">
+<main>
+<header>
+  <div class="eye" role="img" aria-label="Olho"></div>
+  <div><h1>B-Corp Terminal<span>_</span></h1><div class="dim">isle@completionist:~$ ./checklist --all</div></div>
+  <div class="pcard">
+    <div class="pfx"><button id="fxscr" aria-pressed="true" title="liga/desliga o efeito de tela (monitor, listras)">tela</button><button id="fxglow" aria-pressed="true" title="liga/desliga o brilho dos caracteres">brilho</button><button id="fxsnd" aria-pressed="true" title="liga/desliga todos os sons">som</button></div>
+    <div class="pinfo"><div class="pname" id="pname">—</div><div class="ptitle" id="ptitle" title="clique para trocar de título">B-Corp Prisoner</div></div>
+    <div class="pav" id="pav" title="clique para escolher uma imagem"></div>
+  </div>
+</header>
+<nav id="tabs"></nav>
+<div class="dim" style="margin-top:12px">Digite <span class="ac">help</span> para ver os comandos.</div>
+<div id="bar"></div>
+<div class="cmd"><span class="ac">$</span><input id="in" autocomplete="off" spellcheck="false" placeholder="pesquisar… ou comando (help | tab | export | import | reset)"><button id="fbtn">[ filtrar ▾ ]</button></div>
+<div id="out"></div>
+<div id="fpanel" hidden></div>
+<div id="list"></div>
+<footer>Dados baseados na wiki da comunidade (texto sob CC BY-SA). Projeto de fã, não afiliado à Badorkbee/Roblox.</footer>
+</main>
+</div>
+<div id="login">
+  <div id="lprompt"><pre>B-CORP TERMINAL v1.0 — SIMULATION INTERFACE</pre><label for="lin">&gt; insira seu nome: </label><input id="lin" maxlength="20" autocomplete="off" spellcheck="false"><div id="lerr" class="warn"></div></div>
+  <pre id="ldump" aria-hidden="true"></pre>
+</div>
+<div id="modal" hidden></div>
+<div id="intro">
+  <div class="ewrap" role="img" aria-label="Olho"><div id="iclosed"></div><div id="ieye"></div></div>
+  <div id="ihint">[ clique para abrir ]</div>
+  <div id="itxt"></div>
+  <div id="ibar"></div>
+</div>
+<div id="fxscan"></div><div id="fxvig"></div>
+</div><div id="led"></div></div>
+
+<script>
+/* ============ 1) DADOS: edite aqui ============
+   Cada aba tem itens. Campos do item:
+   id   -> único e NUNCA muda (é a chave do progresso salvo)
+   name -> nome
+   note -> como obter / requisito (copie da wiki)
+   img  -> URL ou caminho da imagem (ou "" para placeholder)
+   src  -> link da página da wiki (fonte/atribuição)
+   Abas e itens são ordenados em ordem alfabética automaticamente.
+   diff   -> (opcional) dificuldade 20/40/60/80/100 = Fácil/Médio/Difícil/Desafiador/Impossível
+   region -> (opcional) região do mapa (veja REGIONS)  |  kind -> categoria (veja KINDS)
+   gone   -> (opcional) true = não obtível (fora do 100%)  |  tag -> aviso ao lado do texto */
+const DATA = [
+  { tab: "Badges", items: [
+    {"id": "bd-the-air", "name": "The Air", "note": "Perform The Air.", "img": "img/badges/the-air.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-sea", "name": "The Sea", "note": "Perform The Sea.", "img": "img/badges/the-sea.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-facility", "name": "The Facility", "note": "Perform The Facility.", "img": "img/badges/the-facility.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-collector", "name": "The Collector", "note": "Find 20 Collectibles.", "img": "img/badges/the-collector.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-predator", "name": "The Predator", "note": "Kill the first wave of the Mercenaries.", "img": "img/badges/the-predator.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-explorer", "name": "The Explorer", "note": "Enter Ape City once its entrance has been opened.", "img": "img/badges/the-explorer.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-power", "name": "The Power", "note": "Place 5 Fuses in the Generators for a total of 6.", "img": "img/badges/the-power.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-companion", "name": "The Companion", "note": "Activate an Assistant Drone for the first time.", "img": "img/badges/the-companion.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-champion", "name": "The Champion", "note": "Kill the second wave of the Mercenaries. (No longer obtainable)", "img": "img/badges/the-champion.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"},
+    {"id": "bd-the-persistent", "name": "The Persistent", "note": "Complete a Level 4 Hack using the Master Bypass Console.", "img": "img/badges/the-persistent.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-true-champion", "name": "The True Champion", "note": "Kill the second wave of the Mercenaries.", "img": "img/badges/the-true-champion.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-encounter", "name": "The Encounter", "note": "Survive a Night Encounter from the Monster.", "img": "img/badges/the-encounter.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-unknown", "name": "Ṳ̵̼͕̱̪̻N̝͕͉K̵Ṉ̛̹O̮̜̪͕͙W͞N̼̤̺ ͎̮̰", "note": "Get killed by Unknown, who appears after becoming corrupted.", "img": "img/badges/unknown.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-corrupted", "name": "The Corrupted", "note": "Kill 2 players.", "img": "img/badges/the-corrupted.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-hoarder", "name": "The Hoarder", "note": "Find 40 Collectibles.", "img": "img/badges/the-hoarder.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-diver", "name": "The Diver", "note": "Use up 2,000 units of oxygen with the Diving Gear in one match.", "img": "img/badges/the-diver.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-key", "name": "The Key", "note": "Activate an Artifact for the first time.", "img": "img/badges/the-key.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-robot", "name": "The Robot", "note": "Get killed by Agent B6.", "img": "img/badges/the-robot.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-eyes", "name": "The Eyes", "note": "Get killed by the Snake.", "img": "img/badges/the-eyes.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-stranger", "name": "The Stranger", "note": "Receive a Hindsight from //IVORY-LOTUS//.", "img": "img/badges/the-stranger.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-truth", "name": "The Truth", "note": "Perform The Truth.", "img": "img/badges/the-truth.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-crash", "name": "The Crash", "note": "Pick up the B-Corp Tablet in the Impact Zone, next to the Shipwreck.", "img": "img/badges/the-crash.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-wizard", "name": "The Wizard", "note": "Earn a score of at least 30,000 on the Arcade Machine in the Lobby.", "img": "img/badges/the-wizard.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-tank", "name": "The Tank", "note": "Have a Shield Pack, Ballistic Shield, and Ballistic Vest in the inventory at the same time. Due to the weight limit, the Vest must be upgraded.", "img": "img/badges/the-tank.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-drizzle", "name": "The Drizzle", "note": "Touch the areas of effect of both a Healing Cloud and a Rain Cloud.", "img": "img/badges/the-drizzle.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-tomb", "name": "The Tomb", "note": "Disable the Facility's security. See the Project TOMB Lost File.", "img": "img/badges/the-tomb.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-lair", "name": "The Lair", "note": "Use the Upgrader and pick up the upgraded item.", "img": "img/badges/the-lair.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-starved", "name": "The Starved", "note": "Survive a day attack from the Monster.", "img": "img/badges/the-starved.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-fast", "name": "The Fast", "note": "Have the effects of 4 different speed boosts applied at the same time. Grants the Island Car modifier.", "img": "img/badges/the-fast.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-spirits", "name": "The Spirits", "note": "Summon a wisp by standing on the rock hand near Villa Front wearing a Makeshift Cloak and holding a Torch, then follow it to its destination to receive an item. This guarantees a Tier 3 item. See the Scribed Rune Lost File.", "img": "img/badges/the-spirits.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-launch", "name": "The Launch", "note": "Die and have the player's ragdoll be flung a great distance. Recommended methods include Blue Mantis' crash or Tornadoes.", "img": "img/badges/the-launch.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-healer", "name": "The Healer", "note": "Stand under a Healing Cloud's area of effect while injured.", "img": "img/badges/the-healer.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-pylons", "name": "The Pylons", "note": "Activate all 3 Pylons.", "img": "img/badges/the-pylons.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-builder", "name": "The Builder", "note": "Build 30 separate barricades using Tool Bags. Upgraded barricades do not count as 2. The number counts towards all players in the match.", "img": "img/badges/the-builder.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-sentry", "name": "The Sentry", "note": "Place down an Automated Turret.", "img": "img/badges/the-sentry.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-giver", "name": "The Giver", "note": "Get killed by the Giver by looking away from the mirror while it is active.", "img": "img/badges/the-giver.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-swordsman", "name": "The Swordsman", "note": "Have 2 Steel Swords in the inventory at the same time.", "img": "img/badges/the-swordsman.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-cache", "name": "The Cache", "note": "Obtain the Jimmy P. Peanuts from the Cache.", "img": "img/badges/the-cache.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-accumulator", "name": "The Accumulator", "note": "Find 60 Collectibles.", "img": "img/badges/the-accumulator.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-spelunker", "name": "The Spelunker", "note": "Find 90 Collectibles.", "img": "img/badges/the-spelunker.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-bookkeeper", "name": "The Bookkeeper", "note": "Collect half of the Lost Files.", "img": "img/badges/the-bookkeeper.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-fortress", "name": "The Fortress", "note": "Complete the Hangar's Fuel Pump refueling process while it has received less than 100 HP worth of damage.", "img": "img/badges/the-fortress.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-chaos", "name": "The Chaos", "note": "Play with 10 or more Modifiers active at the same time.", "img": "img/badges/the-chaos.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-guardian", "name": "The Guardian", "note": "Die to the Sea Leviathan.", "img": "img/badges/the-guardian.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-fallen", "name": "The Fallen", "note": "Be alive when 100 Frogspawn have been killed in one match. The Hangar and the Bunker are recommended for this badge.", "img": "img/badges/the-fallen.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-reader", "name": "The Reader", "note": "Collect 25% of the Lost Files.", "img": "img/badges/the-reader.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-parasites", "name": "The Parasites", "note": "Participate in killing all 3 Parasites.", "img": "img/badges/the-parasites.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-sabotage", "name": "The Sabotage", "note": "Sabotage all 3 of the Parasites' armors.", "img": "img/badges/the-sabotage.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-mirror", "name": "The Mirror", "note": "Sleep in the mirror room of the Giver's hut.", "img": "img/badges/the-mirror.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-larvae", "name": "The Larvae", "note": "Open the weapon compartment of Blue Mantis' ship located in the Lair, which contains the Grub Gun and Maggot Missile.", "img": "img/badges/the-larvae.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-reunion", "name": "The Reunion", "note": "Reunite Blue Mantis and the Dragon by using the Mantis Remote in front of the Dragon in Ape City.", "img": "img/badges/the-reunion.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-past", "name": "The Past", "note": "Enter the room on the right side of the Archive in the Facility.", "img": "img/badges/the-past.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-bunker", "name": "The Bunker", "note": "Enter the Bunker, which is located above the Docks, between the East Enchanted Woods and Mine Entrance.", "img": "img/badges/the-bunker.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-scooter", "name": "The Scooter", "note": "Equip a Squid Scooter.", "img": "img/badges/the-scooter.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-poster", "name": "The Poster", "note": "Walk through the House of Heads poster in the Fan Room of the Lobby.", "img": "img/badges/the-poster.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-salvage", "name": "The Salvage", "note": "Place down an Ammunition Crate.", "img": "img/badges/the-salvage.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-catch", "name": "The Catch", "note": "Receive a Tier 4 item while fishing. The center of the Grand Lake is recommended for this badge.", "img": "img/badges/the-catch.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-exterminator", "name": "The Exterminator", "note": "Kill Blue Mantis.", "img": "img/badges/the-exterminator.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-reset", "name": "The Reset", "note": "Die to the Day 6 \"reset\".", "img": "img/badges/the-reset.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-feathered", "name": "The Feathered", "note": "Perform the The Feathered.", "img": "img/badges/the-feathered.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-hangar", "name": "The Hangar", "note": "Perform the The Hangar.", "img": "img/badges/the-hangar.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-balloon", "name": "The Balloon", "note": "Perform the The Balloon.", "img": "img/badges/the-balloon.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-orbit-ii", "name": "The Orbit II", "note": "Perform the The Orbit II.", "img": "img/badges/the-orbit-ii.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-harmony", "name": "The Harmony", "note": "Play all 3 ancient instruments: the Flute, Drums and Pipa with 2 other players at the same time to receive the Harmonized Status Effect.", "img": "img/badges/the-harmony.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-orbit", "name": "The Orbit", "note": "Perform the The Orbit.", "img": "img/badges/the-orbit.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-great-beasts", "name": "The Great Beasts", "note": "View all 3 Serpents: the Sea Leviathan, Dragon and Snake through Binoculars. A sound will play when a Serpent has been properly viewed. Viewing the Leviathan in the Facility with Binoculars will not register as viewing it - it must be caught jumping out of the water.", "img": "img/badges/the-great-beasts.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-hidden", "name": "The Hidden", "note": "Complete the puzzle that unlocks the Invisible Pack, which is located in the Secret Cave and requires the 3 Marble Pieces. See the Obscura Seal Lost File.", "img": "img/badges/the-hidden.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-fungus", "name": "The Fungus", "note": "Obtain the Frogspawn item by killing Frog and accessing the now-open locker in Room 05 within the Facility.", "img": "img/badges/the-fungus.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-prey", "name": "The Prey", "note": "Die to the Spider's Phase 2 fight during The Orbit II.", "img": "img/badges/the-prey.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-collapse", "name": "The Collapse", "note": "Swim down in water far enough without Diving Gear or a Squid Scooter to where the player's lungs instantly collapse.", "img": "img/badges/the-collapse.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-ace", "name": "The Ace", "note": "Kill 5 enemies with a single Crossbow projectile.", "img": "img/badges/the-ace.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-abnormal", "name": "The Abnormal", "note": "Reach the locked room in the hidden area of the Bunker, which is behind a destroyable barricade to the left of the main Frogspawn room.", "img": "img/badges/the-abnormal.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-tracker", "name": "The Tracker", "note": "Hit the Monster with a projectile from the Dart Gun.", "img": "img/badges/the-tracker.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-hitman", "name": "The Hitman", "note": "Get five kills with the Silenced Pistol in a single volley - Frogspawn are recommended for this badge.", "img": "img/badges/the-hitman.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-mole", "name": "The Mole", "note": "Pull every lever in the caves.", "img": "img/badges/the-mole.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-deserter", "name": "The Deserter", "note": "Use a Strange Rock during The Orbit II. Provides a unique Hindsight as well.", "img": "img/badges/the-deserter.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-transporter", "name": "The Transporter", "note": "Walk through the Teleporter Entrance item.", "img": "img/badges/the-transporter.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-army", "name": "The Army", "note": "Kill 41 Mutants during The Orbit II, not including Mutants during Spider's Phase 1 fight.", "img": "img/badges/the-army.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-irony", "name": "The Irony", "note": "Sit at a Campfire while having the Afterburn Status Effect.", "img": "img/badges/the-irony.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-possessed", "name": "The Possessed", "note": "Kill a player that has been reanimated as a Frogspawn.", "img": "img/badges/the-possessed.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-unscathed", "name": "The Unscathed", "note": "Complete The Orbit II without taking any base HP damage.", "img": "img/badges/the-unscathed.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-hunter", "name": "The Hunter", "note": "Kill a target that has been highlighted with a projectile from a Dart Gun, using a Crossbow.", "img": "img/badges/the-hunter.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-swatted", "name": "The Swatted", "note": "Knock another player flying with a Mantis Pack out of the air with an explosive.", "img": "img/badges/the-swatted.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-airborne", "name": "The Airborne", "note": "Kill five targets without touching the ground while flying using the Mantis Pack - Frogspawn are recommended for this badge.", "img": "img/badges/the-airborne.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-replay", "name": "The Replay", "note": "Complete The Orbit I by the end of Day 2.", "img": "img/badges/the-replay.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-slow", "name": "The Slow", "note": "Fail to reach the exit on time during the escape sequence of The Orbit II.", "img": "img/badges/the-slow.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-showstopper", "name": "The Showstopper", "note": "Shoot Sniper while he is aiming at oneself or after he has missed a shot within 15 seconds using any sniper weapon.", "img": "img/badges/the-showstopper.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-novice", "name": "The Novice", "note": "Touch the locker in the hatch next to the lever on the yellow machine in the final room of the tutorial.", "img": "img/badges/the-novice.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 20},
+    {"id": "bd-the-savior", "name": "The Savior", "note": "Kill the Frogspawn that appears immediately upon entering The Facility before they kill the Scientist, then interact with him.", "img": "img/badges/the-savior.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 60},
+    {"id": "bd-the-conversationalist", "name": "The Conversationalist", "note": "Bring Blue Mantis to 12 different Points of Interest where she has dialogue.", "img": "img/badges/the-conversationalist.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 40},
+    {"id": "bd-the-librarian", "name": "The Librarian", "note": "Collect all of the Lost Files.", "img": "img/badges/the-librarian.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "diff": 80},
+    {"id": "bd-the-stupid-island", "name": "The Stupid Island", "note": "Awarded to all winners of the 2022 April Fools event. (Event over, no longer obtainable)", "img": "img/badges/the-stupid-island.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"},
+    {"id": "bd-ohisle", "name": "Ohisle", "note": "Awarded to all winners of the 2023 April Fools event. (Event over, no longer obtainable)", "img": "img/badges/ohisle.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"},
+    {"id": "bd-ohisle-2", "name": "Ohisle 2", "note": "Awarded to all winners of the 2024 April Fools event. (Event over, no longer obtainable)", "img": "img/badges/ohisle-2.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"},
+    {"id": "bd-the-ticket", "name": "The Ticket", "note": "Awarded to all winners of the 2022 Winter event. (Event over, no longer obtainable)", "img": "img/badges/the-ticket.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"},
+    {"id": "bd-the-ticket-two", "name": "The Ticket Two", "note": "Awarded to all winners of the 2023 Winter event. (Event over, no longer obtainable)", "img": "img/badges/the-ticket-two.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"},
+    {"id": "bd-the-ticket-three", "name": "The Ticket Three", "note": "Awarded to all winners of the 2025 Winter event. (Event over, no longer obtainable)", "img": "img/badges/the-ticket-three.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"}
+  ]},
+  { tab: "Collectibles", items: [
+    {"id": "cl-burning-shoe", "name": "Burning Shoe", "note": "See the wiki entry for its location.", "img": "img/collectibles/burning-shoe.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Burning_Shoe"},
+    {"id": "cl-floppy-disk", "name": "Floppy Disk", "note": "See the wiki entry for its location.", "img": "img/collectibles/floppy-disk.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Floppy_Disk"},
+    {"id": "cl-sprout", "name": "Sprout", "note": "See the wiki entry for its location.", "img": "img/collectibles/sprout.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sprout"},
+    {"id": "cl-shipshape-landscape", "name": "Shipshape Landscape", "note": "See the wiki entry for its location.", "img": "img/collectibles/shipshape-landscape.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shipshape_Landscape"},
+    {"id": "cl-le-fish", "name": "Le Fish", "note": "See the wiki entry for its location.", "img": "img/collectibles/le-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Le_Fish"},
+    {"id": "cl-heart", "name": "Heart", "note": "See the wiki entry for its location.", "img": "img/collectibles/heart.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Heart"},
+    {"id": "cl-devious-mask", "name": "Devious Mask", "note": "See the wiki entry for its location.", "img": "img/collectibles/devious-mask.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Devious_Mask"},
+    {"id": "cl-mushroom-man", "name": "Mushroom Man", "note": "See the wiki entry for its location.", "img": "img/collectibles/mushroom-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mushroom_Man"},
+    {"id": "cl-action-figure", "name": "Action Figure", "note": "See the wiki entry for its location.", "img": "img/collectibles/action-figure.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Action_Figure"},
+    {"id": "cl-clownbread", "name": "Clownbread", "note": "See the wiki entry for its location.", "img": "img/collectibles/clownbread.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Clownbread"},
+    {"id": "cl-roffie", "name": "Roffie", "note": "See the wiki entry for its location.", "img": "img/collectibles/roffie.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Roffie"},
+    {"id": "cl-sword", "name": "Sword", "note": "See the wiki entry for its location.", "img": "img/collectibles/sword.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sword"},
+    {"id": "cl-arcade-machine", "name": "Arcade Machine", "note": "See the wiki entry for its location.", "img": "img/collectibles/arcade-machine.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Arcade_Machine"},
+    {"id": "cl-sodium-chloride", "name": "Sodium Chloride", "note": "See the wiki entry for its location.", "img": "img/collectibles/sodium-chloride.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sodium_Chloride"},
+    {"id": "cl-cheese", "name": "Cheese", "note": "See the wiki entry for its location.", "img": "img/collectibles/cheese.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cheese"},
+    {"id": "cl-orange-fish", "name": "Orange Fish", "note": "See the wiki entry for its location.", "img": "img/collectibles/orange-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Orange_Fish"},
+    {"id": "cl-alien-jar", "name": "Alien Jar", "note": "See the wiki entry for its location.", "img": "img/collectibles/alien-jar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Alien_Jar"},
+    {"id": "cl-blue-fish", "name": "Blue Fish", "note": "See the wiki entry for its location.", "img": "img/collectibles/blue-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Blue_Fish"},
+    {"id": "cl-tiny-diver", "name": "Tiny Diver", "note": "See the wiki entry for its location.", "img": "img/collectibles/tiny-diver.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tiny_Diver"},
+    {"id": "cl-isle-fanboy", "name": "Isle Fanboy", "note": "See the wiki entry for its location.", "img": "img/collectibles/isle-fanboy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Isle_Fanboy"},
+    {"id": "cl-donut", "name": "Donut", "note": "See the wiki entry for its location.", "img": "img/collectibles/donut.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Donut"},
+    {"id": "cl-cool-r-figure", "name": "Cool R Figure", "note": "See the wiki entry for its location.", "img": "img/collectibles/cool-r-figure.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_R_Figure"},
+    {"id": "cl-runner-trophy", "name": "Runner Trophy", "note": "See the wiki entry for its location.", "img": "img/collectibles/runner-trophy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Runner_Trophy"},
+    {"id": "cl-memory-leak", "name": "Memory Leak", "note": "See the wiki entry for its location.", "img": "img/collectibles/memory-leak.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Memory_Leak"},
+    {"id": "cl-rixspark", "name": "RixspARK", "note": "See the wiki entry for its location.", "img": "img/collectibles/rixspark.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#RixspARK"},
+    {"id": "cl-hot-cocoa", "name": "Hot Cocoa", "note": "See the wiki entry for its location.", "img": "img/collectibles/hot-cocoa.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Hot_Cocoa"},
+    {"id": "cl-little-devil", "name": "Little Devil", "note": "See the wiki entry for its location.", "img": "img/collectibles/little-devil.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Little_Devil"},
+    {"id": "cl-classified", "name": "CLASSIFIED", "note": "See the wiki entry for its location.", "img": "img/collectibles/classified.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#CLASSIFIED"},
+    {"id": "cl-sketch-book", "name": "Sketch Book", "note": "See the wiki entry for its location.", "img": "img/collectibles/sketch-book.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sketch_Book"},
+    {"id": "cl-milk", "name": "Milk", "note": "See the wiki entry for its location.", "img": "img/collectibles/milk.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Milk"},
+    {"id": "cl-chill-egg", "name": "Chill Egg", "note": "See the wiki entry for its location.", "img": "img/collectibles/chill-egg.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Chill_Egg"},
+    {"id": "cl-stanana-doll", "name": "Stanana Doll", "note": "See the wiki entry for its location.", "img": "img/collectibles/stanana-doll.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Stanana_Doll"},
+    {"id": "cl-plane-statue", "name": "Plane Statue", "note": "See the wiki entry for its location.", "img": "img/collectibles/plane-statue.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Plane_Statue"},
+    {"id": "cl-sircher", "name": "Sircher", "note": "See the wiki entry for its location.", "img": "img/collectibles/sircher.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sircher"},
+    {"id": "cl-teh-rock", "name": "Teh Rock", "note": "See the wiki entry for its location.", "img": "img/collectibles/teh-rock.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teh_Rock"},
+    {"id": "cl-bird-poster", "name": "Bird Poster", "note": "See the wiki entry for its location.", "img": "img/collectibles/bird-poster.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bird_Poster"},
+    {"id": "cl-mining-cap", "name": "Mining Cap", "note": "See the wiki entry for its location.", "img": "img/collectibles/mining-cap.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mining_Cap"},
+    {"id": "cl-tiny-snake", "name": "Tiny Snake", "note": "See the wiki entry for its location.", "img": "img/collectibles/tiny-snake.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tiny_Snake"},
+    {"id": "cl-little-spider-plush", "name": "Little Spider Plush", "note": "See the wiki entry for its location.", "img": "img/collectibles/little-spider-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Little_Spider_Plush"},
+    {"id": "cl-bottled-ship", "name": "Bottled Ship", "note": "See the wiki entry for its location.", "img": "img/collectibles/bottled-ship.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bottled_Ship"},
+    {"id": "cl-tree-bee", "name": "Tree Bee", "note": "See the wiki entry for its location.", "img": "img/collectibles/tree-bee.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tree_Bee"},
+    {"id": "cl-agent-bar", "name": "Agent-Bar", "note": "See the wiki entry for its location.", "img": "img/collectibles/agent-bar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Agent-Bar"},
+    {"id": "cl-ball-of-hope", "name": "Ball of Hope", "note": "See the wiki entry for its location.", "img": "img/collectibles/ball-of-hope.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ball_of_Hope"},
+    {"id": "cl-cool-plush", "name": "Cool Plush", "note": "See the wiki entry for its location.", "img": "img/collectibles/cool-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_Plush"},
+    {"id": "cl-dud-bomb", "name": "Dud Bomb", "note": "See the wiki entry for its location.", "img": "img/collectibles/dud-bomb.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dud_Bomb"},
+    {"id": "cl-eerie-sketch", "name": "Eerie Sketch", "note": "See the wiki entry for its location.", "img": "img/collectibles/eerie-sketch.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Eerie_Sketch"},
+    {"id": "cl-parallel-cosmoglass", "name": "Parallel Cosmoglass", "note": "See the wiki entry for its location.", "img": "img/collectibles/parallel-cosmoglass.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Parallel_Cosmoglass"},
+    {"id": "cl-planta-bar", "name": "Planta Bar", "note": "See the wiki entry for its location.", "img": "img/collectibles/planta-bar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Planta_Bar"},
+    {"id": "cl-suspicious-block-of-cheese", "name": "Suspicious Block Of Cheese", "note": "See the wiki entry for its location.", "img": "img/collectibles/suspicious-block-of-cheese.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Suspicious_Block_Of_Cheese"},
+    {"id": "cl-teh-plush", "name": "Teh Plush", "note": "See the wiki entry for its location.", "img": "img/collectibles/teh-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teh_Plush"},
+    {"id": "cl-prehistoric-cranium", "name": "Prehistoric Cranium", "note": "See the wiki entry for its location.", "img": "img/collectibles/prehistoric-cranium.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Prehistoric_Cranium"},
+    {"id": "cl-the-spider", "name": "The Spider", "note": "See the wiki entry for its location.", "img": "img/collectibles/the-spider.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#The_Spider"},
+    {"id": "cl-controller", "name": "Controller", "note": "See the wiki entry for its location.", "img": "img/collectibles/controller.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Controller"},
+    {"id": "cl-golden-hammer", "name": "Golden Hammer", "note": "See the wiki entry for its location.", "img": "img/collectibles/golden-hammer.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Golden_Hammer"},
+    {"id": "cl-old-painting", "name": "Old Painting", "note": "See the wiki entry for its location.", "img": "img/collectibles/old-painting.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Old_Painting"},
+    {"id": "cl-jack", "name": "Jack", "note": "See the wiki entry for its location.", "img": "img/collectibles/jack.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Jack"},
+    {"id": "cl-remnant-of-the-past", "name": "Remnant Of The Past", "note": "See the wiki entry for its location.", "img": "img/collectibles/remnant-of-the-past.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Remnant_Of_The_Past"},
+    {"id": "cl-steam-happy", "name": "Steam Happy", "note": "See the wiki entry for its location.", "img": "img/collectibles/steam-happy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Steam_Happy"},
+    {"id": "cl-basement-key", "name": "Basement Key", "note": "See the wiki entry for its location.", "img": "img/collectibles/basement-key.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Basement_Key"},
+    {"id": "cl-strange-flashlight", "name": "Strange Flashlight", "note": "See the wiki entry for its location.", "img": "img/collectibles/strange-flashlight.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Strange_Flashlight"},
+    {"id": "cl-black-headband", "name": "Black Headband", "note": "See the wiki entry for its location.", "img": "img/collectibles/black-headband.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Black_Headband"},
+    {"id": "cl-dragon-brinsop", "name": "Dragon Brinsop", "note": "See the wiki entry for its location.", "img": "img/collectibles/dragon-brinsop.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Brinsop"},
+    {"id": "cl-dragon-glaurung", "name": "Dragon Glaurung", "note": "See the wiki entry for its location.", "img": "img/collectibles/dragon-glaurung.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Glaurung"},
+    {"id": "cl-dragon-aer-draco", "name": "Dragon Aer Draco", "note": "See the wiki entry for its location.", "img": "img/collectibles/dragon-aer-draco.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Aer_Draco"},
+    {"id": "cl-rose", "name": "Rose", "note": "See the wiki entry for its location.", "img": "img/collectibles/rose.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Rose"},
+    {"id": "cl-weird-shades", "name": "Weird Shades", "note": "See the wiki entry for its location.", "img": "img/collectibles/weird-shades.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Weird_Shades"},
+    {"id": "cl-golden-feather", "name": "Golden Feather", "note": "See the wiki entry for its location.", "img": "img/collectibles/golden-feather.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Golden_Feather"},
+    {"id": "cl-shark", "name": "Shark", "note": "See the wiki entry for its location.", "img": "img/collectibles/shark.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shark"},
+    {"id": "cl-botanist-hat", "name": "Botanist Hat", "note": "See the wiki entry for its location.", "img": "img/collectibles/botanist-hat.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Botanist_Hat"},
+    {"id": "cl-flamingo", "name": "Flamingo", "note": "See the wiki entry for its location.", "img": "img/collectibles/flamingo.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Flamingo"},
+    {"id": "cl-bananas", "name": "Bananas", "note": "See the wiki entry for its location.", "img": "img/collectibles/bananas.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bananas"},
+    {"id": "cl-lie", "name": "Lie", "note": "See the wiki entry for its location.", "img": "img/collectibles/lie.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Lie_(Cake)"},
+    {"id": "cl-babo", "name": "Babo", "note": "See the wiki entry for its location.", "img": "img/collectibles/babo.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Babo"},
+    {"id": "cl-lollipop", "name": "Lollipop", "note": "See the wiki entry for its location.", "img": "img/collectibles/lollipop.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Lollipop"},
+    {"id": "cl-tourist-camera", "name": "Tourist Camera", "note": "See the wiki entry for its location.", "img": "img/collectibles/tourist-camera.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tourist_Camera"},
+    {"id": "cl-ghost-dragon", "name": "Ghost Dragon", "note": "See the wiki entry for its location.", "img": "img/collectibles/ghost-dragon.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ghost_Dragon"},
+    {"id": "cl-old-photograph", "name": "Old Photograph", "note": "See the wiki entry for its location.", "img": "img/collectibles/old-photograph.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Old_Photograph"},
+    {"id": "cl-isle-postcard", "name": "Isle Postcard", "note": "See the wiki entry for its location.", "img": "img/collectibles/isle-postcard.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Isle_Postcard"},
+    {"id": "cl-violet-guardia", "name": "Violet Guardia", "note": "See the wiki entry for its location.", "img": "img/collectibles/violet-guardia.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Violet_Guardia"},
+    {"id": "cl-teapot", "name": "Teapot", "note": "See the wiki entry for its location.", "img": "img/collectibles/teapot.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teapot"},
+    {"id": "cl-fish-man", "name": "Fish Man", "note": "See the wiki entry for its location.", "img": "img/collectibles/fish-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Fish_Man"},
+    {"id": "cl-head", "name": "Head", "note": "See the wiki entry for its location.", "img": "img/collectibles/head.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Head"},
+    {"id": "cl-shovel", "name": "Shovel", "note": "See the wiki entry for its location.", "img": "img/collectibles/shovel.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shovel"},
+    {"id": "cl-pink-bunny", "name": "Pink Bunny", "note": "See the wiki entry for its location.", "img": "img/collectibles/pink-bunny.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Pink_Bunny"},
+    {"id": "cl-ape-man", "name": "Ape Man", "note": "See the wiki entry for its location.", "img": "img/collectibles/ape-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ape_Man"},
+    {"id": "cl-pineapple", "name": "Pineapple", "note": "See the wiki entry for its location.", "img": "img/collectibles/pineapple.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Pineapple"},
+    {"id": "cl-formidulosus", "name": "Formidulosus", "note": "See the wiki entry for its location.", "img": "img/collectibles/formidulosus.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Formidulosus"},
+    {"id": "cl-cool-coin", "name": "Cool Coin", "note": "See the wiki entry for its location.", "img": "img/collectibles/cool-coin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_Coin"},
+    {"id": "cl-plastic-crowbar", "name": "Plastic Crowbar", "note": "See the wiki entry for its location.", "img": "img/collectibles/plastic-crowbar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Plastic_Crowbar"},
+    {"id": "cl-sombrero-cat", "name": "Sombrero Cat", "note": "See the wiki entry for its location.", "img": "img/collectibles/sombrero-cat.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sombrero_Cat"},
+    {"id": "cl-purple-pumpkin", "name": "Purple Pumpkin", "note": "See the wiki entry for its location.", "img": "img/collectibles/purple-pumpkin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Purple_Pumpkin"},
+    {"id": "cl-rusty-globe", "name": "Rusty Globe", "note": "See the wiki entry for its location.", "img": "img/collectibles/rusty-globe.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Rusty_Globe"},
+    {"id": "cl-broken-compass", "name": "Broken Compass", "note": "See the wiki entry for its location.", "img": "img/collectibles/broken-compass.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Broken_Compass"},
+    {"id": "cl-island-monster-doll", "name": "Island Monster Doll", "note": "See the wiki entry for its location.", "img": "img/collectibles/island-monster-doll.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Island_Monster_Doll"},
+    {"id": "cl-huge-pumpkin", "name": "Huge Pumpkin", "note": "See the wiki entry for its location.", "img": "img/collectibles/huge-pumpkin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Huge_Pumpkin"},
+    {"id": "cl-moai", "name": "Moai", "note": "See the wiki entry for its location.", "img": "img/collectibles/moai.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Moai"},
+    {"id": "cl-walter", "name": "Walter", "note": "See the wiki entry for its location.", "img": "img/collectibles/walter.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Walter"},
+    {"id": "cl-mouthwash", "name": "Mouthwash", "note": "See the wiki entry for its location.", "img": "img/collectibles/mouthwash.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mouthwash"},
+    {"id": "cl-timer", "name": "Timer", "note": "See the wiki entry for its location.", "img": "img/collectibles/timer.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Timer"}
+  ]},
+  { tab: "Lost Files", items: [
+    {"id": "lf-journal-boat-escape", "name": "Journal: Boat Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-boat-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Boat_Escape"},
+    {"id": "lf-journal-orbit-escape", "name": "Journal: Orbit Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-orbit-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Orbit_Escape"},
+    {"id": "lf-journal-the-truth", "name": "Journal: The Truth", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-the-truth.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_The_Truth"},
+    {"id": "lf-journal-generator", "name": "Journal: Generator", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-generator.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Generator"},
+    {"id": "lf-journal-mechanic-tips", "name": "Journal: Mechanic Tips", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-mechanic-tips.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Mechanic_Tips"},
+    {"id": "lf-journal-hangar-escape", "name": "Journal: Hangar Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-hangar-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Hangar_Escape"},
+    {"id": "lf-journal-hot-air-balloon-escape", "name": "Journal: Hot Air Balloon Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-hot-air-balloon-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Hot_Air_Balloon_Escape"},
+    {"id": "lf-journal-facility-escape", "name": "Journal: Facility Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-facility-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Facility_Escape"},
+    {"id": "lf-journal-plane-escape", "name": "Journal: Plane Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-plane-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Plane_Escape"},
+    {"id": "lf-parasite-armor-plan", "name": "Parasite Armor Plan", "note": "Important — see the wiki entry for its location.", "img": "img/lostfiles/parasite-armor-plan.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Parasite_Armor_Plan"},
+    {"id": "lf-scribed-rune", "name": "Scribed Rune", "note": "Important — see the wiki entry for its location.", "img": "img/lostfiles/scribed-rune.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Scribed_Rune"},
+    {"id": "lf-island-map", "name": "Island Map", "note": "Maps — see the wiki entry for its location.", "img": "img/lostfiles/island-map.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Island_Map"},
+    {"id": "lf-excavation-report", "name": "Excavation Report", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/excavation-report.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Excavation_Report"},
+    {"id": "lf-security-log-prisoner-transfer", "name": "Security Log: Prisoner Transfer", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/security-log-prisoner-transfer.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security_Log:_Prisoner_Transfer"},
+    {"id": "lf-journey-to-the-island", "name": "Journey to the Island.", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/journey-to-the-island.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journey_to_the_Island."},
+    {"id": "lf-giver-s-note-1", "name": "Giver's Note #1", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/giver-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#1"},
+    {"id": "lf-giver-s-note-2", "name": "Giver's Note #2", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/giver-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#2"},
+    {"id": "lf-giver-s-note-3", "name": "Giver's Note #3", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/giver-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#3"},
+    {"id": "lf-giver-s-note-4", "name": "Giver's Note #4", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/giver-s-note-4.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#4"},
+    {"id": "lf-guard-s-recording-1", "name": "Guard's Recording #1", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/guard-s-recording-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Guard's_Recording_#1"},
+    {"id": "lf-guard-s-recording-2", "name": "Guard's Recording #2", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/guard-s-recording-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Guard's_Recording_#2"},
+    {"id": "lf-hot-air-balloon", "name": "Hot Air Balloon", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/hot-air-balloon.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Hot_Air_Balloon"},
+    {"id": "lf-nature-s-barb", "name": "Nature's Barb", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/nature-s-barb.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Nature's_Barb"},
+    {"id": "lf-the-obscura-seal", "name": "The Obscura Seal", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/the-obscura-seal.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Obscura_Seal"},
+    {"id": "lf-project-tomb", "name": "Project TOMB", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/project-tomb.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Project_TOMB"},
+    {"id": "lf-security-s-note-1", "name": "Security's Note #1", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/security-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#1"},
+    {"id": "lf-security-s-note-2", "name": "Security's Note #2", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/security-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#2"},
+    {"id": "lf-security-s-note-3", "name": "Security's Note #3", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/security-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#3"},
+    {"id": "lf-survivor-s-note-1", "name": "Survivor's Note #1", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/survivor-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Survivor's_Note_#1"},
+    {"id": "lf-survivor-s-note-2", "name": "Survivor's Note #2", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/survivor-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Survivor's_Note_#2"},
+    {"id": "lf-painter-s-note-1", "name": "Painter's Note #1", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/painter-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#1"},
+    {"id": "lf-painter-s-note-2", "name": "Painter's Note #2", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/painter-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#2"},
+    {"id": "lf-painter-s-note-3", "name": "Painter's Note #3", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/painter-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#3"},
+    {"id": "lf-mutated-cave", "name": "Mutated Cave", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/mutated-cave.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Mutated_Cave"},
+    {"id": "lf-subterranean-survey-team", "name": "Subterranean Survey Team", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/subterranean-survey-team.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Subterranean_Survey_Team"},
+    {"id": "lf-bug-talk", "name": "Bug Talk", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/bug-talk.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Bug_Talk"},
+    {"id": "lf-the-old-warehouse-1", "name": "The Old Warehouse #1", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/the-old-warehouse-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#1"},
+    {"id": "lf-the-old-warehouse-2", "name": "The Old Warehouse #2", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/the-old-warehouse-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#2"},
+    {"id": "lf-the-old-warehouse-3", "name": "The Old Warehouse #3", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/the-old-warehouse-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#3"},
+    {"id": "lf-final-inspections", "name": "Final Inspections", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/final-inspections.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Final_Inspections"},
+    {"id": "lf-the-beetle-mutation", "name": "The Beetle Mutation", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/the-beetle-mutation.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Beetle_Mutation"},
+    {"id": "lf-friction", "name": "Friction", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/friction.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Friction"},
+    {"id": "lf-rebel-rebel", "name": "Rebel, Rebel", "note": "Notes — see the wiki entry for its location.", "img": "img/lostfiles/rebel-rebel.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Rebel,_Rebel"},
+    {"id": "lf-unknown-map", "name": "Unknown Map", "note": "Misc — see the wiki entry for its location.", "img": "img/lostfiles/unknown-map.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Unknown_Map"},
+    {"id": "lf-snow-event-note", "name": "Snow Event Note", "note": "Unobtainable Notes — see the wiki entry for its location.", "img": "img/lostfiles/snow-event-note.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Snow_Event_Note", "gone": true, "tag": "unobtainable"}
+  ]},
+  { tab: "Titles", items: [
+    {"id": "tt-island-novice", "name": "Island Novice", "note": "Complete the tutorial.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20},
+    {"id": "tt-island-librarian", "name": "Island Librarian", "note": "Obtain all of the Lost Files.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80},
+    {"id": "tt-island-survivor", "name": "Island Survivor", "note": "Escape the Island using any of the escapes.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-escapist", "name": "Island Escapist", "note": "Escape the Island using 2 different escapes.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-operator", "name": "Island Operator", "note": "Activate an Assistant Drone for the first time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20},
+    {"id": "tt-island-maintenance", "name": "Island Maintenance", "note": "Place 5 Fuses in the Generators for a total of 6.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-diver", "name": "Island Diver", "note": "Use up 2,000 units of oxygen with the Diving Gear in one match.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-sentinel", "name": "Island Sentinel", "note": "Survive an attack from the Monster, once during the day and once during the night.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-tank", "name": "Island Tank", "note": "Have a Shield Pack, Ballistic Shield, and Ballistic Vest in the inventory at the same time. Due to the weight limit, the Vest must be upgraded.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-bait", "name": "Island Bait", "note": "Die to the Sea Leviathan.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20},
+    {"id": "tt-island-investigator", "name": "Island Investigator", "note": "Stand under both a Healing Cloud's and a Rain Cloud's area of effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20},
+    {"id": "tt-island-technician", "name": "Island Technician", "note": "Place down an Automated Turret.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20},
+    {"id": "tt-island-squid", "name": "Island Squid", "note": "Equip a Squid Scooter.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20},
+    {"id": "tt-island-modifier", "name": "Island Modifier", "note": "Play with 10 or more Modifiers active at the same time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-transporter", "name": "Island Transporter", "note": "Walk through the Teleporter Entrance item.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20},
+    {"id": "tt-island-arachnophobe", "name": "Island Arachnophobe", "note": "Die to the Spider's Phase 2 fight during The Orbit II.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-arcade-wizard", "name": "Arcade Wizard", "note": "Earn a score of at least 30,000 on the Arcade Machine in the Lobby.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-explorer", "name": "Island Explorer", "note": "Enter Ape City once its entrance has been opened.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-predator", "name": "Island Predator", "note": "Kill the first wave of the Mercenaries.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-collector", "name": "Island Collector", "note": "Find 20 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 40},
+    {"id": "tt-island-master", "name": "Island Master", "note": "Escape the Island through The Air, The Sea and The Facility.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-island-historian", "name": "Island Historian", "note": "Earn The Past and The Poster badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 20},
+    {"id": "tt-island-pig", "name": "Island Pig", "note": "Earn The Mirror and The Giver badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 40},
+    {"id": "tt-island-bargainer", "name": "Island Bargainer", "note": "Obtain the Jimmy P. Peanuts from the Cache.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-carpenter", "name": "Island Carpenter", "note": "Build 30 separate barricades using Tool Bags. Upgraded barricades do not count as 2. The number counts towards all players in the match.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-samurai", "name": "Island Samurai", "note": "Have 2 Steel Swords in the inventory at the same time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-saboteur", "name": "Island Saboteur", "note": "Sabotage all 3 of the Parasites' armors.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-island-engineer", "name": "Island Engineer", "note": "Activate all 3 Pylons.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-daredevil", "name": "Island Daredevil", "note": "Die and have the player's ragdoll be flung a great distance. Recommended methods include Blue Mantis' crash or Tornadoes.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-tribesman", "name": "Island Tribesman", "note": "Summon a wisp by standing on the rock hand near Villa Front wearing a Makeshift Cloak and holding a Torch, then follow it to its destination to receive an item. See the Scribed Rune Lost File.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-fast", "name": "Island Fast", "note": "Have the effects of 4 different speed boosts applied at the same time; grants the Island Car modifier.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-hacker", "name": "Island Hacker", "note": "Unlock a Level 4 Secured Crate using the Master Bypass Console. (No longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "gameplay"},
+    {"id": "tt-island-bypasser", "name": "Island Bypasser", "note": "Unlock a Level 4 Secured Crate using the Master Bypass Console.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-smore", "name": "Island Smore", "note": "Sit at a Campfire while having the Afterburn Status Effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-slow", "name": "Island Slow", "note": "Fail to reach the ship on time during the escape sequence of The Orbit II.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-specter", "name": "Island Specter", "note": "Complete the puzzle that unlocks the Invisible Pack, which is located in the Secret Cave and requires the 3 Marble Pieces.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-island-biologist", "name": "Island Biologist", "note": "View all 3 Serpents: the Sea Leviathan, Dragon and Snake through Binoculars. A sound will play when a Serpent has been properly viewed. Viewing the Leviathan in the Facility with Binoculars will not register as viewing it - it must be caught jumping out of the water.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-mole", "name": "Island Mole", "note": "Activate every lever in the caves.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-astronomer", "name": "Island Astronomer", "note": "Complete The Orbit I by the end of Day 2.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-champion", "name": "Island Champion", "note": "Kill the second wave of the Mercenaries. (No longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "gameplay"},
+    {"id": "tt-true-champion", "name": "True Champion", "note": "Kill the second wave of the Mercenaries.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-truth-seeker", "name": "Truth Seeker", "note": "Complete The Truth.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-island-hoarder", "name": "Island Hoarder", "note": "Find 40 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 60},
+    {"id": "tt-the-witness", "name": "The Witness", "note": "Get killed by Unknown, who appears after becoming corrupted.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40},
+    {"id": "tt-island-rampager", "name": "Island Rampager", "note": "Obtain the Rampager badge by getting five kills in a row without dying in the game Arsenal.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "crossgame", "diff": 60},
+    {"id": "tt-island-fireman", "name": "Island Fireman", "note": "Obtain The True Truth badge by completing the game Isletale.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "crossgame", "diff": 80},
+    {"id": "tt-island-partygoer", "name": "Island Partygoer", "note": "Obtain the True Partygoer badge by collecting every other badge in the game Badorkbee Party Place. (Temporarily unobtainable due to renovations)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "temporariamente indisponível", "kind": "crossgame"},
+    {"id": "tt-island-grandmaster", "name": "Island Grandmaster", "note": "Obtain the following titles: \"Island Master\", \"Island Predator\", and \"Island Collector\".", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80},
+    {"id": "tt-island-fisherman", "name": "Island Fisherman", "note": "Receive a Tier 4 item while fishing. The center of the Grand Lake is recommended for this badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-vanguard", "name": "Island Vanguard", "note": "Complete the Hangar's Fuel Pump refuelling process while it has received less than 100 HP worth of damage.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-the-unifier", "name": "The Unifier", "note": "Reunite Blue Mantis and the Dragon by using the Mantis Remote in front of the Dragon in Ape City.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-excavator", "name": "Island Excavator", "note": "Find 60 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80},
+    {"id": "tt-island-spelunker", "name": "Island Spelunker", "note": "Find 90 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80},
+    {"id": "tt-the-tormented", "name": "The Tormented", "note": "Earn The Robot, The Eyes, Ṳ̵̼͕̱̪̻N̝͕͉K̵Ṉ̛̹O̮̜̪͕͙W͞N̼̤̺, The Stranger, The Launch, The Mirror, The Giver, The Reset, The Prey and The Collapse badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80},
+    {"id": "tt-pest-control", "name": "Pest Control", "note": "Earn The Exterminator, The Parasites and The Fallen badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80},
+    {"id": "tt-escape-artist", "name": "Escape Artist", "note": "Perform every possible escape: The Air, The Sea, The Facility, The Truth, The Balloon, The Feathered, The Hangar, The Orbit and The Reset badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80},
+    {"id": "tt-island-musician", "name": "Island Musician", "note": "Play all 3 ancient instruments: the Flute, Drums and Pipa with 2 other players at the same time to receive the Harmonized Status Effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-island-necromancer", "name": "Island Necromancer", "note": "Earn The Fungus, The Possessed and The Abnormal badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 60},
+    {"id": "tt-orbit-evacuee", "name": "Orbit Evacuee", "note": "Earn The Orbit II badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80},
+    {"id": "tt-weapons-master", "name": "Weapons Master", "note": "Earn The Tracker, The Hitman, The Hunter, The Ace, The Swatted, The Airborne and The Swordsman badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 60},
+    {"id": "tt-umbral-astronaut", "name": "Umbral Astronaut", "note": "Earn all Orbit II badges: The Orbit II, The Unscathed, The Army, The Deserter and The Prey.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80},
+    {"id": "tt-walking-calamity", "name": "Walking Calamity", "note": "Obtain the following: \"Weapons Master\" title + The Army, The Possessed, The Predator, The True Champion, The Corrupted, The Fallen, The Parasites, The Exterminator, The Orbit II, The Abnormal, The Hangar and The Truth badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80},
+    {"id": "tt-island-legend-s1", "name": "Island Legend [★]", "note": "Obtain the following: \"Island Grandmaster\" title + The Truth badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80},
+    {"id": "tt-island-legend-s2", "name": "Island Legend [★★]", "note": "Obtain the following: \"Island Legend [★]\" title + The Explorer, The Persistent, True Champion, The Hoarder, and The Sabotage badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80},
+    {"id": "tt-island-legend-s3", "name": "Island Legend [★★★]", "note": "Obtain the following: \"Island Legend [★★]\" title + Ṳ̵̼͕̱̪̻N̝͕͉K̵Ṉ̛̹O̮̜̪͕͙W͞N̼̤̺, The Accumulator, The Hangar and The Pylons badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80},
+    {"id": "tt-island-legend-s4", "name": "Island Legend [★★★★]", "note": "Obtain the following: \"Island Legend [★★★]\" title + The Fortress, The Orbit, The Spelunker and The Exterminator badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80},
+    {"id": "tt-extinguisher-s3", "name": "Extinguisher [★★★]", "note": "Awarded to all winners of the Isletale contest. (Contest over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-island-fool-s3", "name": "Island Fool [★★★]", "note": "Awarded to all winners of the 2022 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-ohislean-s3", "name": "Ohislean [★★★]", "note": "Awarded to all winners of the 2023 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-ohislean-biker-s3", "name": "Ohislean Biker [★★★]", "note": "Awarded to all winners of the 2024 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-island-freezer-s3", "name": "Island Freezer [★★★]", "note": "Awarded to all winners of the 2022 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-jolly-s3", "name": "Jolly [★★★]", "note": "Awarded to all winners of the 2023 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-icicle-s3", "name": "Icicle [★★★]", "note": "Awarded to all winners of the 2025 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-waning-crescent", "name": "Waning Crescent [🌙]", "note": "Awarded to the highest scoring participants of the 2026 Docks Defense Contest. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event"},
+    {"id": "tt-godlike-s5", "name": "Godlike [★★★★★]", "note": "Awarded to a handful of players for being the first to complete various difficult challenges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "especial / não obtível", "kind": "legend"},
+    {"id": "tt-island-sniper", "name": "Island Sniper", "note": "Kill Sniper with a Scoped Rifle, Heavy Rifle, or a Sniper Rifle right after evading his shot.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80},
+    {"id": "tt-island-savior", "name": "Island Savior", "note": "Save the Scientist in the Facility.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60},
+    {"id": "tt-supporter", "name": "Supporter", "note": "Donate 100 or more Robux to the game, including gamepasses.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "supporter", "diff": 20},
+    {"id": "tt-mega-supporter", "name": "Mega Supporter", "note": "Donate 1,000 or more Robux to the game, including Gamepasses. Also gives corrupted (red) eyes in the Lobby when equipped.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "supporter", "diff": 40},
+    {"id": "tt-ultra-supporter", "name": "Ultra Supporter", "note": "Donate 10,000 or more Robux to the game, including gamepasses.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "supporter", "diff": 80},
+    {"id": "tt-hyper-supporter", "name": "Hyper Supporter", "note": "Donate 50,000 or more Robux to the game, including gamepasses.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "supporter", "diff": 100},
+    {"id": "tt-party-legend-s3", "name": "Party Legend [★★★]", "note": "Obtain the Party Legend badge in the game Badorkbee Party Place. (Temporarily unobtainable due to renovations)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "temporariamente indisponível", "kind": "crossgame"},
+    {"id": "tt-abyss-diver", "name": "Abyss Diver", "note": "Awarded by reaching Checkpoint 6 in Abyss World.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "crossgame", "diff": 60},
+    {"id": "tt-dimension-hopper", "name": "Dimension Hopper", "note": "Awarded by obtaining the interlude badge in Rulost.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "crossgame", "diff": 60}
+  ]}
+];
+/* Cores por tipo (campo opcional "kind" no item). Usado na aba Titles. */
+const KINDS = {
+  gameplay:  { label: "gameplay",     color: "#6cb6ff" },
+  badges:    { label: "badges",       color: "#c792ea" },
+  collect:   { label: "coleção",      color: "#4dd0c4" },
+  legend:    { label: "lenda",        color: "#ffd54a" },
+  supporter: { label: "apoiador",     color: "#ff7ab8" },
+  crossgame: { label: "outros jogos", color: "#ff9f5a" },
+  event:     { label: "evento",       color: "#9aa7c7" }
+};
+const REGIONS = ["Archipelago","Arches","Bridge","Bungalows","Bunker","Campsite A","Campsite B","Cargo Ship","Cliff Runway","Cove","Circle","Cursed Path","Docks","Dome","East Enchanted Woods","East Hangar","Generator Shore","Generators","Grand Lake","Grass Crossings","Greenhouse","Hangar","Hidden Cave Entrance","Impact Coastline","Impact Zone","Jungle","Lair","Lighthouse","Military Camp","Mine Entrance","Mountain Cave Entrance","Mountain Top","North Enchanted Woods","Observatory","Observatory Hill","Plane Crash","Plane Shed","Radio Station","Ravine","Rock A","Rock B","Rock Pools","Ruined Falls","Spider's Perch","Stone Ruins","The Depths","Villa Front","Volcano","Warehouses","Watchtower","[REDACTED]"]; // regiões do mapa: use no campo "region" dos itens
+const byName = (a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base", numeric: true });
+DATA.sort((a, b) => byName(a.tab, b.tab));
+
+/* ============ 2) LÓGICA ============ */
+const KEY = "isle-checklist-v1";
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+const $ = s => document.querySelector(s);
+const out = t => $("#out").textContent = t;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const act = t => t.items.filter(i => !i.gone);   // itens "gone" não contam no 100%
+const doneIn = t => act(t).filter(i => state[i.id]).length;
+let _all;
+const ALLT = { tab: "All", get items() { return _all || (_all = DATA.flatMap(t => t.items.map(i => Object.assign({}, i, { _tab: t.tab })))); } };
+const TABS = () => [ALLT, ...DATA];
+const curTab = () => TABS().find(x => x.tab === tab) || ALLT;
+let tab = "All", filter = "";
+
+function bar() {
+  const total = DATA.reduce((n, t) => n + act(t).length, 0), done = DATA.reduce((n, t) => n + doneIn(t), 0);
+  const pct = total ? Math.round(done / total * 100) : 0, w = 30, f = Math.round(w * pct / 100);
+  $("#bar").innerHTML = `<span class="dim">TOTAL</span> <span class="ac">[${"#".repeat(f)}</span><span class="dim">${".".repeat(w - f)}]</span> ${pct}% (${done}/${total})`;
+}
+
+function tabs() {
+  $("#tabs").innerHTML = TABS().map(t =>
+    `<button data-tab="${esc(t.tab)}" class="${t.tab === tab ? "on" : ""}">[ ${esc(t.tab.toLowerCase())} ${doneIn(t)}/${act(t).length} ]</button>`).join("");
+}
+
+const fx = {};
+const F = t => fx[t.tab] || (fx[t.tab] = { sort: "az", pend: false, kind: "", region: "" });
+const LV = { 20: ["Fácil", "#7dd3fc"], 40: ["Médio", "#a3e635"], 60: ["Difícil", "#facc15"], 80: ["Desafiador", "#fb923c"], 100: ["Impossível", "#ff4d6d"] };
+const NOIMG = ["Titles"];   // abas que não mostram imagem (só cor)
+const hasDiff = t => t.tab !== "Lost Files";
+const hasRegion = t => t.tab === "Collectibles" || t.tab === "Lost Files" || t.tab === "All";
+function meter(i, t) {
+  if (i.gone || (i._tab || t.tab) === "Lost Files") return "";
+  const L = LV[i.diff];
+  if (!L) return `<div class="dm"><div>[${"░".repeat(10)}]  ?%</div><div class="dl">sem nota</div></div>`;
+  const n = i.diff / 10;
+  return `<div class="dm" style="--d:${L[1]}"><div>[${"█".repeat(n)}${"░".repeat(10 - n)}] ${i.diff}%</div><div class="dl">${L[0]}</div></div>`;
+}
+function fpanel() {
+  const t = curTab(), f = F(t);
+  const chip = (a, v, l, on, c) => `<button class="chip ${on ? "on" : ""}" data-${a}="${esc(v)}"${c ? ` style="--k:${c}"` : ""}>${l}</button>`;
+  let h = `<div class="frow"><span>ordenar</span>` + chip("sort", "az", "A–Z", f.sort === "az") +
+    (hasDiff(t) ? chip("sort", "da", "dificuldade ↑ fácil primeiro", f.sort === "da") + chip("sort", "dd", "dificuldade ↓ difícil primeiro", f.sort === "dd") : "") +
+    chip("pend", "1", "não concluídos primeiro", f.pend) + `</div>`;
+  const ks = [...new Set(t.items.map(i => i.kind).filter(k => KINDS[k]))];
+  if (ks.length) h += `<div class="frow"><span>categoria</span>` + chip("kind", "", "todas", !f.kind) + ks.map(k => chip("kind", k, `■ ${KINDS[k].label}`, f.kind === k, KINDS[k].color)).join("") + `</div>`;
+  if (hasRegion(t)) {
+    const rs = [...new Set(t.items.map(i => i.region).filter(Boolean))].sort(byName);
+    h += `<div class="frow"><span>região</span>` + (rs.length ? chip("region", "", "todas", !f.region) + rs.map(r => chip("region", r, esc(r), f.region === r)).join("") : `<em class="dim">nenhuma região preenchida ainda (campo "region" dos itens)</em>`) + `</div>`;
+  }
+  $("#fpanel").innerHTML = h;
+  const n = (f.sort !== "az") + f.pend + !!f.kind + !!f.region;
+  $("#fbtn").textContent = `[ filtrar ${n ? "• " + n + " " : ""}${$("#fpanel").hidden ? "▾" : "▴"} ]`;
+}
+$("#fbtn").addEventListener("click", () => { $("#fpanel").hidden = !$("#fpanel").hidden; fpanel(); });
+$("#fpanel").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  const f = F(curTab()), d = b.dataset;
+  if ("sort" in d) f.sort = d.sort; else if ("pend" in d) f.pend = !f.pend; else if ("kind" in d) f.kind = d.kind; else if ("region" in d) f.region = d.region;
+  render();
+});
+
+function legend(t) {
+  const ks = [...new Set(t.items.map(i => i.kind).filter(k => KINDS[k]))];
+  const gone = t.items.some(i => i.gone);
+  if (!ks.length && !gone) return "";
+  return `<div class="legend">` + ks.map(k => `<span style="--k:${KINDS[k].color}"><i>■</i> ${KINDS[k].label}</span>`).join("") +
+    (gone ? `<span style="color:#ff6b6b">✕ não obtível (fora do 100%)</span>` : "") + `</div>`;
+}
+
+function render() {
+  const t = curTab();
+  const f = F(t);
+  const cmp = (a, b) => f.sort === "da" ? (a.diff || 999) - (b.diff || 999) : f.sort === "dd" ? (b.diff || 0) - (a.diff || 0) : 0;
+  const items = t.items
+    .filter(i => (i.name + i.note).toLowerCase().includes(filter) && (!f.kind || i.kind === f.kind) && (!f.region || i.region === f.region))
+    .sort((a, b) => (!!a.gone - !!b.gone) || (f.pend ? (!!state[a.id] - !!state[b.id]) : 0) || cmp(a, b) || byName(a.name, b.name));   // não obtíveis sempre por último
+  $("#list").innerHTML = `<div class="dim" style="padding:8px 0">// ${esc(t.tab)} — ${doneIn(t)}/${act(t).length}${filter ? ` · filtro "${esc(filter)}"` : ""}</div>` +
+    legend(t) +
+    (items.length ? items.map(i => {
+      const K = KINDS[i.kind], st = K ? ` style="--k:${K.color}"` : "";
+      const tagEl = i.gone ? "div" : "label";
+      return `
+      <${tagEl} class="item ${!i.gone && state[i.id] ? "done" : ""} ${i.gone ? "gone" : ""} ${NOIMG.includes(i._tab || t.tab) ? "noimg" : ""}"${st}>
+        ${i.gone ? `<span class="x" title="não obtível">✕</span>` : `<input type="checkbox" data-id="${esc(i.id)}" ${state[i.id] ? "checked" : ""}>`}
+        ${NOIMG.includes(i._tab || t.tab) ? "" : i.img ? `<img class="img" loading="lazy" src="${esc(i.img)}" alt="" onerror="this.outerHTML='<div class=img>sem img</div>'">` : `<div class="img">sem img</div>`}
+        <div><div class="t">${esc(i.name)}${K ? `<span class="kind">${K.label}</span>` : ""}</div><div class="n">${i._tab ? `<span class="dim">${esc(i._tab.toLowerCase())}</span> · ` : ""}${esc(i.note)}${i.region ? ` <span class="ac">[${esc(i.region)}]</span>` : ""}${i.tag ? ` <span class="warn">[${esc(i.tag)}]</span>` : ""}</div>
+        ${i.src ? `<a class="src" href="${esc(i.src)}" target="_blank" rel="noopener">wiki ↗</a>` : ""}</div>
+        ${meter(i, t)}
+      </${tagEl}>`;
+    }).join("") : `<div class="dim" style="padding:8px 0">// vazio</div>`);
+  tabs(); bar(); fpanel();
+}
+
+function setTab(name) {
+  const n = String(name).toLowerCase().replace(/\s+/g, "");
+  const t = TABS().find(x => x.tab.toLowerCase().replace(/\s+/g, "").startsWith(n));
+  if (!t) return false;
+  tab = t.tab; filter = ""; render(); return true;
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
+$("#list").addEventListener("change", e => {
+  if (e.target.dataset.id) { state[e.target.dataset.id] = e.target.checked; save(); render(); checkPromos(); }
+});
+
+const snap = () => { try { localStorage.setItem("isle-undo", JSON.stringify({ state, acked: P.acked, equipped: P.equipped })); } catch (e) {} };
+const cmds = {
+  help: () => out("tab <nome>   troca de aba (all, badges, collectibles, lostfiles, titles)\nfind <texto> filtra itens da aba\nclear        limpa filtro\nexport       copia seu progresso (JSON)\nimport       cola progresso salvo\nreset        apaga progresso e títulos\ngreenlit     marca tudo que é obtível (undo desfaz)\nundo         desfaz o último greenlit/reset\nnick <nome>  define o nome de exibição na mão\nuser <nome>  troca o nome (e busca o avatar do Roblox)\navatar       busca o avatar de novo"),
+  clear: () => { filter = ""; render(); out("filtro limpo."); },
+  export: () => { const s = JSON.stringify(state); navigator.clipboard?.writeText(s).then(() => out("progresso copiado.")).catch(() => out(s)); },
+  import: () => { const s = prompt("Cole o JSON do progresso:"); if (!s) return; try { state = JSON.parse(s); save(); render(); out("importado."); checkPromos(); } catch (e) { out("erro: JSON inválido."); } },
+  greenlit: () => { snap(); let n = 0; DATA.forEach(t => act(t).forEach(i => { if (!state[i.id]) { state[i.id] = true; n++; } })); save(); render(); out(`greenlit: ${n} item(ns) marcados. Digite undo para desfazer.`); checkPromos(); },
+  undo: () => { try { const u = JSON.parse(localStorage.getItem("isle-undo")); if (!u) throw 0; state = u.state; P.acked = u.acked; P.equipped = u.equipped; savePlayer(); save(); render(); renderCard(); out("desfeito."); } catch (e) { out("nada para desfazer."); } },
+  reset: () => { if (confirm("Apagar todo o progresso?")) { snap(); state = {}; P.acked = []; P.equipped = "prisoner"; savePlayer(); save(); render(); renderCard(); out("progresso apagado."); } }
+};
+$("#in").addEventListener("keydown", e => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();   // evita que este Enter "aperte" o botão de um popup que acabou de abrir
+  const v = e.target.value.trim(), [c, ...r] = v.split(" "); e.target.value = "";
+  if (c === "tab") out(setTab(r.join(" ")) ? "aba: " + tab : "aba não encontrada.");
+  else if (c === "user") { if (r.length) setUser(r.join(" ")); else out("user: " + (P.display || P.user || "—") + (P.handle ? " (@" + P.handle + ")" : "")); }
+  else if (c === "avatar") { fetchAvatar(P.user).then(r => { renderCard(); out(r.why ? `Roblox: ${r.why}.` : "avatar atualizado."); }); }
+  else if (c === "nick") { const n = r.join(" ").trim().slice(0, 24); if (!n) out("nick: " + (P.display || "—")); else { P.display = n; if (!P.handle) P.handle = P.user; savePlayer(); renderCard(); out(`nome de exibição: ${n} (aka. @${P.handle})`); } }
+  else if (c === "find") { filter = r.join(" ").toLowerCase(); render(); out(`filtro: "${filter}"`); }
+  else if (cmds[c]) cmds[c]();
+  else if (!v) { if (filter) { filter = ""; render(); out("filtro limpo."); } }
+  else { filter = v.toLowerCase(); render(); out(`pesquisa: "${v}" (Enter vazio ou "clear" limpa)`); }   // texto livre = pesquisa
+});
+render();
+
+/* ============ JOGADOR: nome, avatar e títulos de rank ============ */
+const PKEY = "isle-player-v1";
+let P = { user: "", display: "", handle: "", avatar: "", custom: "", acked: [], equipped: "prisoner" };
+let akaOn = false, akaT = 0;   // clique no nome alterna entre nome de exibição e "aka. @usuario"
+try { Object.assign(P, JSON.parse(localStorage.getItem(PKEY)) || {}); if (!P.user) P.user = localStorage.getItem("isle-user") || ""; } catch (e) {}
+const savePlayer = () => { try { localStorage.setItem(PKEY, JSON.stringify(P)); } catch (e) {} };
+
+const tabDone = n => { const t = DATA.find(x => x.tab === n); if (!t) return false; const a = act(t); return a.length > 0 && a.every(i => state[i.id]); };
+const RANKS = {
+  prisoner:      { label: "B-Corp Prisoner" },
+  subject:       { label: "B-Corp Subject", promo: ["PRISONER", "SUBJECT"], ok: () => state["bd-the-truth"] && state["tt-truth-seeker"] },
+  achiever:      { label: "THE ACHIEVER",      ok: () => tabDone("Badges") },
+  hound:         { label: "THE HOUND",         ok: () => tabDone("Collectibles") },
+  archivist:     { label: "THE ARCHIVIST",     ok: () => tabDone("Lost Files") },
+  epithet:       { label: "THE EPITHET",       ok: () => tabDone("Titles") },
+  completionist: { label: "THE COMPLETIONIST", ok: () => ["Badges", "Collectibles", "Lost Files", "Titles"].every(tabDone) }
+};
+
+/* Avatar do Roblox via proxy com CORS (a API oficial bloqueia sites de terceiros).
+   Se falhar, clique no quadrado do avatar e escolha uma imagem. */
+const PROXY = "roproxy.com";
+async function jfetch(url, opt) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 7000);
+  try { const r = await fetch(url, { ...opt, signal: c.signal }); if (!r.ok) throw new Error(r.status); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+async function fetchAvatar(name) {
+  name = String(name || "").replace(/^@/, "").trim();
+  if (!/^[A-Za-z0-9_]{3,20}$/.test(name)) return { ok: false, why: "esse nome não é um @ válido do Roblox (3 a 20 letras, números ou _, sem espaços)" };
+  let d = null, net = false;
+  try {   // 1) busca por GET (não gera "preflight" de CORS)
+    const u = await jfetch(`https://users.${PROXY}/v1/users/search?keyword=${encodeURIComponent(name)}&limit=10`);
+    d = (u.data || []).find(x => String(x.name).toLowerCase() === name.toLowerCase()) || null;
+  } catch (e) { net = true; }
+  if (!d) {   // 2) alternativa por POST
+    try {
+      const u = await jfetch(`https://users.${PROXY}/v1/usernames/users`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ usernames: [name], excludeBannedUsers: false }) });
+      d = (u.data && u.data[0]) || null; net = false;
+    } catch (e) { /* mantém o estado de rede */ }
+  }
+  if (!d) return { ok: false, why: net ? "não consegui falar com o serviço do Roblox (o proxy pode estar fora do ar ou bloqueado pelo navegador)" : "usuário não encontrado no Roblox" };
+  P.display = d.displayName || ""; P.handle = d.name || name; savePlayer();
+  try {
+    const th = await jfetch(`https://thumbnails.${PROXY}/v1/users/avatar-headshot?userIds=${d.id}&size=150x150&format=Png&isCircular=false`);
+    const url = th.data && th.data[0] && th.data[0].imageUrl; if (!url) throw new Error("sem imagem");
+    P.avatar = url; savePlayer(); return { ok: true };
+  } catch (e) { return { ok: true, why: "nome encontrado, mas o avatar não carregou" }; }
+}
+function renderCard() {
+  $("#pname").textContent = akaOn && P.handle ? `aka. @${P.handle}` : (P.display || P.user || "—");
+  $("#pname").title = P.handle ? "clique para ver o @ do Roblox" : "";
+  $("#ptitle").textContent = (RANKS[P.equipped] || RANKS.prisoner).label;
+  const av = $("#pav"), src = P.custom || P.avatar, ini = `<span>${esc((P.user[0] || "?").toUpperCase())}</span>`;
+  av.innerHTML = src ? `<img alt="" src="${esc(src)}">` : ini;
+  const im = av.querySelector("img"); if (im) im.onerror = () => { av.innerHTML = ini; };
+}
+function setUser(nm) {
+  nm = String(nm).replace(/^@/, "").trim().slice(0, 20); if (!nm) return;
+  if (nm !== P.user) { P.custom = ""; P.avatar = ""; P.display = ""; P.handle = ""; akaOn = false; }
+  P.user = nm; savePlayer(); renderCard();
+  fetchAvatar(nm).then(r => { renderCard(); if (r.why) out(`Roblox: ${r.why}. Alternativas: comando "nick <nome>" (nome de exibição) e clique no quadrado para escolher a imagem.`); });
+}
+$("#pname").addEventListener("click", () => {
+  if (!P.handle) { out('sem dados do Roblox. Use "nick <nome>" para definir o nome de exibição na mão.'); return; }
+  akaOn = !akaOn; renderCard(); clearTimeout(akaT);
+  if (akaOn) akaT = setTimeout(() => { akaOn = false; renderCard(); }, 5000);
+});
+$("#pav").addEventListener("click", () => {
+  const f = document.createElement("input"); f.type = "file"; f.accept = "image/*";
+  f.onchange = () => {
+    const file = f.files[0]; if (!file) return;
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = c.height = 96;
+      const s = Math.min(img.width, img.height);
+      c.getContext("2d").drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, 96, 96);
+      P.custom = c.toDataURL("image/png"); URL.revokeObjectURL(url); savePlayer(); renderCard();
+    };
+    img.src = url;
+  };
+  f.click();
+});
+
+/* ---- janelas (popup) ---- */
+/* texto "digitado" letra a letra; devolve a função que termina a animação na hora */
+function typeInto(el, done) {
+  const nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) nodes.push(w.currentNode);
+  const full = nodes.map(n => n.textContent);
+  el.style.minHeight = el.offsetHeight + "px";
+  nodes.forEach(n => n.textContent = "");
+  let ni = 0, ci = 0, over = false, iv;
+  const fin = () => { if (over) return; over = true; clearInterval(iv); nodes.forEach((n, i) => n.textContent = full[i]); SND.termStop(); done(); };
+  SND.termStart();
+  iv = setInterval(() => {
+    while (ni < nodes.length && ci >= full[ni].length) { ni++; ci = 0; }
+    if (ni >= nodes.length) return fin();
+    ci++; nodes[ni].textContent = full[ni].slice(0, ci);
+  }, 22);
+  return fin;
+}
+function modal(title, body, buttons) {
+  const m = $("#modal"); m.hidden = false;
+  m.innerHTML = `<div class="win" role="dialog" aria-modal="true"><h2>${esc(title)}</h2><div class="wbody">${body}</div><div class="wbtns hid"></div></div>`;
+  const bx = m.querySelector(".wbtns");
+  buttons.forEach(b => {
+    const el = document.createElement("button"); el.textContent = `[ ${b.label} ]`; if (b.on) el.className = "on";
+    el.onclick = () => { m.hidden = true; m.innerHTML = ""; if (b.fn) b.fn(); };
+    bx.appendChild(el);
+  });
+  SND.note();   // popup apareceu
+  const fin = typeInto(m.querySelector(".wbody"), () => {   // botões aparecem quando o texto termina
+    bx.classList.remove("hid"); SND.click();
+    const f = bx.querySelector("button"); if (f) f.focus();
+  });
+  m.querySelector(".win").addEventListener("click", () => fin());   // clicar na janela pula a digitação
+}
+let promoBusy = false;
+function checkPromos() {
+  if (promoBusy || document.body.classList.contains("lock")) return;   // só depois da intro
+  const next = Object.keys(RANKS).find(k => k !== "prisoner" && !P.acked.includes(k) && RANKS[k].ok());
+  if (!next) return;
+  promoBusy = true;
+  const R = RANKS[next];
+  const body = R.promo ? `Você foi promovido de<b>${esc(R.promo[0])} -> ${esc(R.promo[1])}</b>` : `Você desbloqueou o título<b>${esc(R.label)}</b>`;
+  modal("Parabéns", body, [{ label: "aceitar", fn: () => { P.acked.push(next); P.equipped = next; savePlayer(); renderCard(); promoBusy = false; checkPromos(); } }]);
+}
+$("#ptitle").addEventListener("click", () => {
+  if (promoBusy || document.body.classList.contains("lock")) return;
+  const ks = ["prisoner", ...P.acked.filter(k => RANKS[k])];
+  modal("Títulos", "Escolha o título exibido", ks.map(k => ({ label: RANKS[k].label + (k === P.equipped ? " ✓" : ""), on: k === P.equipped, fn: () => { P.equipped = k; savePlayer(); renderCard(); } })).concat([{ label: "fechar" }]));
+});
+renderCard();
+
+/* ============ SONS ============
+   Arquivos em sfx/. Volumes de 0 a 1: ajuste em VOL.
+   O navegador só libera áudio depois do primeiro clique/tecla do usuário. */
+const SFX = { bg: "sfx/background.wav", term: "sfx/terminal.mp3", type: "sfx/typing.wav", click: "sfx/click.mp3", note: "sfx/notification.wav" };
+const VOL = { bg: .5, term: .5, type: .9, click: .6, note: .8 };
+const SND = (() => {
+  const mk = (src, vol, loop) => { const a = new Audio(src); a.preload = "auto"; a.volume = vol; a.loop = !!loop; return a; };
+  const bg = mk(SFX.bg, VOL.bg, true), term = mk(SFX.term, VOL.term, true), note = mk(SFX.note, VOL.note), click = mk(SFX.click, VOL.click);
+  const pool = Array.from({ length: 6 }, () => mk(SFX.type, VOL.type));
+  let on = true, unlocked = false, pi = 0, tc = 0, fade = 0;
+  const play = a => { try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  const rewind = a => { try { a.currentTime = 0; } catch (e) {} };
+  function startBg() {
+    if (!on || !unlocked || !bg.paused) return;
+    try { const p = bg.play(); if (p && p.catch) p.catch(() => { unlocked = false; }); } catch (e) {}
+  }
+  const unlock = e => { if (e.type === "keydown" && e.key === "Escape") return; unlocked = true; startBg(); };
+  document.addEventListener("pointerdown", unlock, true);
+  document.addEventListener("keydown", unlock, true);
+  // som de tecla ao digitar no login e na barra de comandos
+  document.addEventListener("keydown", e => {
+    const t = e.target; if (!t || (t.id !== "lin" && t.id !== "in") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key.length === 1 || e.key === "Backspace" || e.key === "Delete" || e.key === "Enter") api.type();
+  }, true);
+  const api = {
+    get on() { return on; },
+    set(v) {
+      on = !!v;
+      if (!on) { bg.pause(); term.pause(); tc = 0; [note, click, ...pool].forEach(a => a.pause()); } else startBg();
+    },
+    type() { if (!on) return; const a = pool[pi++ % pool.length]; rewind(a); play(a); },
+    click() { if (!on) return; rewind(click); play(click); },
+    note() { if (!on) return; rewind(note); play(note); },
+    termStart() {   // som de "mensagem do sistema" enquanto um texto está sendo animado
+      tc++; clearInterval(fade); term.volume = VOL.term;
+      if (on && term.paused) { rewind(term); play(term); }
+    },
+    termStop(force) {
+      tc = force ? 0 : Math.max(0, tc - 1);
+      if (tc > 0 || term.paused) return;
+      clearInterval(fade);
+      fade = setInterval(() => { if (term.volume > .08) term.volume = Math.max(0, term.volume - .08); else { clearInterval(fade); term.pause(); term.volume = VOL.term; } }, 25);
+    }
+  };
+  return api;
+})();
+
+/* ============ EFEITOS: tela (monitor/listras), brilho e som ============ */
+const FXK = "isle-fx";
+let FX = { crt: true, glow: true, sound: true };
+try { Object.assign(FX, JSON.parse(localStorage.getItem(FXK)) || {}); } catch (e) {}
+function applyFx() {
+  document.body.classList.toggle("crt-off", !FX.crt);
+  document.body.classList.toggle("glow", !!FX.glow);
+  $("#fxscr").setAttribute("aria-pressed", String(!!FX.crt));
+  $("#fxglow").setAttribute("aria-pressed", String(!!FX.glow));
+  $("#fxsnd").setAttribute("aria-pressed", String(FX.sound !== false));
+  SND.set(FX.sound !== false);
+  try { localStorage.setItem(FXK, JSON.stringify(FX)); } catch (e) {}
+}
+$("#fxscr").addEventListener("click", () => { FX.crt = !FX.crt; applyFx(); });
+$("#fxglow").addEventListener("click", () => { FX.glow = !FX.glow; applyFx(); });
+$("#fxsnd").addEventListener("click", () => { FX.sound = FX.sound === false; applyFx(); });
+applyFx();
+
+/* ============ LOGIN (antes da intro) ============ */
+(function () {
+  const L = $("#login"), inp = $("#lin"), dump = $("#ldump"), err = $("#lerr");
+  inp.value = P.user || ""; setTimeout(() => inp.focus(), 60);
+  const words = ["recollection", "childhood.idx", "face.recognition", "dream.cache", "emotional.index", "language.center", "motor.memory", "sleep.pattern", "voice.print", "fear.response", "olfactory.map", "family.graph", "taste.buffer", "spatial.nav", "self.concept", "name.binding", "sim.bind", "identity.merge", "synapse.rewrite"];
+  const hex = n => Math.floor(Math.random() * 16 ** n).toString(16).toUpperCase().padStart(n, "0");
+  const line = nm => {
+    const w = words[Math.floor(Math.random() * words.length)];
+    return Math.random() < .08 ? `>> SUBJECT ${nm.toUpperCase()} :: ${w} :: ${hex(8)}` : `0x${hex(6)}  MEM[${hex(4)}]  ${w.padEnd(18)} ${hex(12)}  ${Math.random() < .97 ? "OK" : "REWRITE"}`;
+  };
+  let busy = false;
+  function go() {
+    if (busy) return;
+    const nm = inp.value.trim();
+    if (!nm) { err.textContent = "nome inválido."; return; }
+    busy = true; inp.disabled = true; err.textContent = ""; setUser(nm);
+    $("#lprompt").style.opacity = ".15";
+    const lines = []; let n = 0;
+    SND.termStart();
+    const iv = setInterval(() => {
+      for (let k = 0; k < 3; k++) lines.push(line(nm));
+      if (lines.length > 70) lines.splice(0, lines.length - 70);
+      dump.textContent = lines.join("\n");
+      if (++n > 85) {
+        clearInterval(iv);
+        lines.push(`SUBJECT ${nm.toUpperCase()} BOUND TO SIMULATION`); dump.textContent = lines.join("\n"); SND.termStop();
+        setTimeout(() => { L.classList.add("gone"); document.body.classList.remove("loginon"); setTimeout(() => L.remove(), 600); }, 400);
+      }
+    }, 24);
+  }
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") go(); });
+})();
+
+/* ============ 3) INTRO ============ */
+(function () {
+  const intro = $("#intro"), txt = $("#itxt"), ibar = $("#ibar");
+  let started = false, finished = false, timers = [], raf = 0;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  function finish() {
+    if (finished) return; finished = true;
+    timers.forEach(clearTimeout); clearInterval(window.__iv); cancelAnimationFrame(raf); SND.termStop(true);
+    intro.classList.add("gone"); document.body.classList.remove("lock"); setTimeout(checkPromos, 800);
+    setTimeout(() => intro.remove(), 700);
+  }
+  function start() {
+    if (document.body.classList.contains("loginon")) return;
+    if (started) { finish(); return; }          // 2º clique/tecla = pular
+    started = true; $("#ihint").style.display = "none";
+    intro.classList.add("open");
+    openEye(() => {
+      const msg = "Welcome " + (P.display || P.user || "User"); let i = 0;
+      SND.termStart();
+      const t = setInterval(() => {
+        txt.textContent = msg.slice(0, ++i) + "_";
+        if (i >= msg.length) { clearInterval(t); txt.textContent = msg + "_"; later(load, 500); }
+      }, 70);
+      timers.push(t);
+    });
+  }
+  /* pálpebra: pisca de leve e depois sobe, revelando o olho de baixo para cima */
+  function openEye(done) {
+    const eye = $("#ieye"), cl = $("#iclosed"), t0 = performance.now();
+    const ease = x => 1 - Math.pow(1 - x, 3);
+    const prog = ms => ms < 240 ? .14 * ease(ms / 240) : ms < 460 ? .14 - .11 * ((ms - 240) / 220) : .03 + .97 * ease(Math.min(1, (ms - 460) / 1000));
+    const clip = p => {
+      const corner = 100 - 56 * p, apex = 112 - 147 * p, cy = 2 * apex - corner, pts = [];
+      for (let i = 0; i <= 24; i++) { const u = i / 24, k = 2 * u * (1 - u); pts.push(`${(u * 100).toFixed(1)}% ${(corner * (1 - k) + cy * k).toFixed(1)}%`); }
+      return `polygon(${pts.join(",")},100% 130%,0% 130%)`;
+    };
+    (function frame(now) {
+      const ms = now - t0, p = prog(ms);
+      cl.style.opacity = String(Math.max(0, 1 - Math.max(0, p - .35) * 2.2));
+      if (ms < 1460) { eye.style.clipPath = clip(Math.min(p, .999)); raf = requestAnimationFrame(frame); return; }
+      eye.style.clipPath = "none"; cl.style.opacity = "0";
+      eye.style.filter = "drop-shadow(0 0 14px rgba(51,255,102,.6))";
+      timers.push(setTimeout(done, 250));
+    })(t0);
+  }
+  function load() {
+    const total = DATA.reduce((n, t) => n + act(t).length, 0);
+    const done = Object.keys(state).filter(k => state[k]).length;
+    const w = 30, dur = 1800, t0 = Date.now();
+    window.__iv = setInterval(() => {
+      const p = Math.min(1, (Date.now() - t0) / dur), f = Math.round(w * p);
+      ibar.textContent = `LOADING SAVED DATA\n[${"#".repeat(f)}${".".repeat(w - f)}] ${Math.round(p * 100)}%`;
+      if (p >= 1) {
+        clearInterval(window.__iv);
+        ibar.textContent += done ? `\n${done} checkmark(s) restored (${total} entries).` : "\nno saved data found. starting fresh.";
+        SND.termStop(); later(finish, 900);
+      }
+    }, 40);
+  }
+  intro.addEventListener("click", start);
+  document.addEventListener("keydown", e => { if (!finished && e.target.tagName !== "INPUT" && !document.body.classList.contains("loginon") && (e.key === "Enter" || e.key === " " || e.key === "Escape")) { e.preventDefault(); start(); } });
+})();
+</script>
+</body>
+</html>
