@@ -61,8 +61,8 @@ body.lock{overflow:hidden}
 #intro.gone{opacity:0;pointer-events:none}
 .ewrap{position:relative;width:min(250px,64vw);aspect-ratio:200/119}
 .ewrap>div{position:absolute;inset:0;transition:filter .6s}
-#iclosed{background:#2a2a2a;-webkit-mask:var(--eyec) center/contain no-repeat;mask:var(--eyec) center/contain no-repeat}
-#ieye{background:var(--ac);-webkit-mask:var(--eye) center/contain no-repeat;mask:var(--eye) center/contain no-repeat;clip-path:inset(100% 0 0 0)}
+#iclosed,.ec{background:#2a2a2a;-webkit-mask:var(--eyec) center/contain no-repeat;mask:var(--eyec) center/contain no-repeat}
+#ieye,.eo{background:var(--ac);-webkit-mask:var(--eye) center/contain no-repeat;mask:var(--eye) center/contain no-repeat;clip-path:inset(100% 0 0 0)}
 #ihint{color:#3a3a3a;animation:bl 1.4s steps(2) infinite}
 #itxt{color:var(--ac);font-size:20px;min-height:30px}
 #ibar{white-space:pre;color:var(--dim);min-height:48px}
@@ -136,6 +136,40 @@ body.glow #screen *{text-shadow:0 0 4px currentColor}
 .item.gone input:checked{background:#ff4d4d;border-color:#ff4d4d;box-shadow:0 0 8px rgba(255,77,77,.7)}
 .item.gone.ovd{background:rgba(255,77,77,.20);border-color:rgba(255,77,77,.6)}
 .x.on{background:#ff4d4d;color:#000}
+/* ===== execute: cenas, explorador (schematics) e mapa (island) ===== */
+.scene{position:absolute;inset:0;z-index:105;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .5s;cursor:pointer}
+.scene.gone{opacity:0;pointer-events:none}
+.scene [hidden]{display:none!important}
+.sdump,.sread{position:absolute;margin:0;overflow:hidden;white-space:pre;color:var(--sc)}
+.sdump{inset:0;padding:0 20px;font-size:12px;line-height:1.35;display:flex;flex-direction:column;justify-content:flex-end;transition:opacity .3s}
+.sread{left:24px;right:24px;top:28px;font-size:14px;line-height:1.8;white-space:pre-wrap}
+.sstage{display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+.stxt{color:var(--ac);font-size:18px;min-height:28px}
+.sbar{white-space:pre;color:var(--dim);min-height:48px}
+.vbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:12px 0 8px}
+.vbtn{background:#000;color:var(--ac);border:1px solid var(--ac);padding:1px 10px;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.vbtn:hover,.vbtn.on{background:var(--ac);color:#000}
+.vbtn.off{color:var(--dim);border-color:#333}
+.vbtn:disabled{opacity:.35;cursor:default}
+.vbtn:disabled:hover{background:#000;color:var(--ac)}
+.vtitle{color:var(--ac)}
+.expath{color:var(--dim);font-size:13px;word-break:break-all}
+.exrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);font:inherit;padding:6px 4px;cursor:pointer}
+.exrow:hover{background:rgba(51,255,102,.08)}
+.exrow .th{width:40px;height:40px;object-fit:contain;background:#111;border:1px solid var(--line)}
+.exrow .dir{color:var(--warn)}
+.exv{display:flex;flex-direction:column;gap:10px;padding:8px 0}
+.exv .pic{max-height:58vh;overflow:auto;border:1px solid var(--line);background:#111;text-align:center}
+.exv img{max-width:100%;max-height:56vh;object-fit:contain;cursor:zoom-in}
+.exv img.z{max-width:none;max-height:none;cursor:zoom-out}
+.mapwrap{position:relative;border:1px solid var(--line);background:#0e3339;height:clamp(300px,60vh,700px);overflow:hidden;touch-action:none;user-select:none}
+.mapwrap svg{width:100%;height:100%;display:block}
+.maphud{position:absolute;left:8px;bottom:6px;font-size:11px;color:#9fe;background:rgba(0,0,0,.6);padding:1px 6px;pointer-events:none}
+.mform{position:absolute;right:8px;top:8px;width:min(270px,72%);background:#050505;border:1px solid var(--ac);padding:8px;z-index:3;font-size:12px;line-height:1.5}
+.mform input[type=text],.mform textarea{width:100%;background:#000;color:var(--fg);border:1px solid #333;font:inherit;padding:2px 4px;margin:3px 0}
+.mform textarea{height:64px;resize:vertical}
+.sw{display:inline-block;width:16px;height:16px;border:2px solid #333;cursor:pointer;vertical-align:middle;margin:0 3px 3px 0}
+.sw.on{border-color:#fff}
 </style>
 </head>
 <body class="lock loginon glow">
@@ -144,13 +178,16 @@ body.glow #screen *{text-shadow:0 0 4px currentColor}
 <main>
 <header>
   <div class="eye" role="img" aria-label="Olho"></div>
-  <div><h1>B-Corp Terminal<span>_</span></h1><div class="dim">isle@completionist:~$ ./checklist --all</div></div>
+  <div><h1>B-Corp Terminal<span>_</span></h1><div class="dim" id="hcmd">isle@completionist:~$ ./checklist --all</div></div>
   <div class="pcard">
     <div class="pfx"><button id="fxscr" aria-pressed="true" title="liga/desliga o efeito de tela (monitor, listras)" aria-label="tela">▭</button><button id="fxglow" aria-pressed="true" title="liga/desliga o brilho dos caracteres" aria-label="brilho">☼</button><button id="fxsnd" aria-pressed="true" title="liga/desliga todos os sons" aria-label="som">🕫</button></div>
     <div class="pinfo"><div class="pname" id="pname">—</div><div class="ptitle" id="ptitle" title="clique para trocar de título">B-Corp Prisoner</div></div>
     <div class="pav" id="pav" title="clique para escolher uma imagem"></div>
   </div>
 </header>
+<div id="explorer" hidden></div>
+<div id="island" hidden></div>
+<div id="checklist">
 <nav id="tabs"></nav>
 <div class="dim" style="margin-top:12px">Digite <span class="ac">help</span> para ver os comandos.</div>
 <div id="bar"></div>
@@ -159,6 +196,7 @@ body.glow #screen *{text-shadow:0 0 4px currentColor}
 <div id="fpanel" hidden></div>
 <div id="list"></div>
 <footer>Dados baseados na wiki da comunidade (texto sob CC BY-SA). Projeto de fã, não afiliado à Badorkbee/Roblox.</footer>
+</div>
 </main>
 </div>
 <div id="login">
@@ -288,105 +326,105 @@ const DATA = [
     {"id": "bd-the-ticket-three", "name": "The Ticket Three", "note": "Awarded to all winners of the 2025 Winter event. (Event over, no longer obtainable)", "img": "img/badges/the-ticket-three.png", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais"}
   ]},
   { tab: "Collectibles", items: [
-    {"id": "cl-burning-shoe", "name": "Burning Shoe", "note": "The Burning Shoe can be found in the lobby inside the lounge. It's hidden in the fireplace.", "img": "img/collectibles/burning-shoe.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Burning_Shoe", "order": 1, "region": "Lobby"},
-    {"id": "cl-floppy-disk", "name": "Floppy Disk", "note": "The Floppy Disk can be found behind the poster in the Lobby's lounge. It is on the table. To get to the room, simply jump through the poster.", "img": "img/collectibles/floppy-disk.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Floppy_Disk", "order": 5, "region": "Lobby"},
-    {"id": "cl-sprout", "name": "Sprout", "note": "The Sprout can be seen in the lobby to the right fence line. It blends in with the grass normally.", "img": "img/collectibles/sprout.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sprout", "order": 2, "region": "Lobby"},
-    {"id": "cl-shipshape-landscape", "name": "Shipshape Landscape", "note": "The Shipshape Landscape can be seen in the lobby alongside one of the prison's walls.", "img": "img/collectibles/shipshape-landscape.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shipshape_Landscape", "order": 3, "region": "Lobby"},
-    {"id": "cl-le-fish", "name": "Le Fish", "note": "Le Fish can be found in the lobby's lounge mounted onto the wall near the arcade machine.", "img": "img/collectibles/le-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Le_Fish", "order": 4, "region": "Lobby"},
-    {"id": "cl-heart", "name": "Heart", "note": "The Heart can be seen at the top of the prison, requiring the player to jump from pipe to pipe on the right side.", "img": "img/collectibles/heart.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Heart", "order": 7, "region": "Lobby"},
-    {"id": "cl-devious-mask", "name": "Devious Mask", "note": "The Devious Mask is seen in the lounge of the lobby, next to the arcade machine and couch.", "img": "img/collectibles/devious-mask.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Devious_Mask", "order": 6, "region": "Lobby"},
-    {"id": "cl-mushroom-man", "name": "Mushroom Man", "note": "To get this collectible, the player will have to go to the stone statues near where the boat is and beside one of them will be the Mushroom Man.", "img": "img/collectibles/mushroom-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mushroom_Man", "order": 14},
-    {"id": "cl-action-figure", "name": "Action Figure", "note": "The Action Figure is located within a sunken shipwreck below the water alongside the Bungalows and Rock B.", "img": "img/collectibles/action-figure.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Action_Figure", "order": 13},
-    {"id": "cl-clownbread", "name": "Clownbread", "note": "The Clownbread is located within Monkeyland, which is the term used to describe the area of the caves in which the Snake also lurks. It is located in a cave adjacent to the upper portion of the brown tower that can be seen near the center of the large cavern that the players soon encounter after entering Monkeyland.", "img": "img/collectibles/clownbread.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Clownbread", "order": 12, "region": "Monkeyland"},
-    {"id": "cl-roffie", "name": "Roffie", "note": "Roffie can be found on the watchtower in the military encampment on the side of the mountain facing the hangar. This collectible is unique in that it is scripted; it only appears at night and when it does, it flies down and perches on the wall via an animation.", "img": "img/collectibles/roffie.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Roffie", "order": 11, "region": "Military Camp"},
-    {"id": "cl-sword", "name": "Sword", "note": "The Sword is located by the entrance to Ape City stuck inside of a rock. The player can only reach this area by going through the caves.", "img": "img/collectibles/sword.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sword", "order": 10, "region": "Ape City"},
-    {"id": "cl-arcade-machine", "name": "Arcade Machine", "note": "The Arcade Machine can be found at the bottom of the Grand Lake. Diving gear is required to get it.", "img": "img/collectibles/arcade-machine.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Arcade_Machine", "order": 9, "region": "Grand Lake"},
-    {"id": "cl-sodium-chloride", "name": "Sodium Chloride", "note": "Sodium Chloride can be found at the Lighthouse. It is sitting right next to a lantern on the second floor.", "img": "img/collectibles/sodium-chloride.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sodium_Chloride", "order": 8, "region": "Lighthouse"},
-    {"id": "cl-cheese", "name": "Cheese", "note": "The Cheese can be located in the first room that the player encounters when entering the Facility (accessible through the caves or the locked door below the docks, the code to which can be found in the docks). It is on a locker in the corner.", "img": "img/collectibles/cheese.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cheese", "order": 15, "region": "Facility"},
-    {"id": "cl-orange-fish", "name": "Orange Fish", "note": "The Orange Fish is hiding behind a rock on the water along the shoreline between the villas (seen in the background) and Generators.", "img": "img/collectibles/orange-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Orange_Fish", "order": 16},
-    {"id": "cl-alien-jar", "name": "Alien Jar", "note": "The Alien Jar is located at the base of a tree along the shore of the center lake. It is also very close to the lakehouse.", "img": "img/collectibles/alien-jar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Alien_Jar", "order": 17, "region": "Grand Lake"},
-    {"id": "cl-blue-fish", "name": "Blue Fish", "note": "The Blue Fish is near the Orange Fish and is located along the shoreline between the Villa Front and Generators.", "img": "img/collectibles/blue-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Blue_Fish", "order": 18},
-    {"id": "cl-tiny-diver", "name": "Tiny Diver", "note": "Tiny Diver can be found on a stone pillar far off the Generator Shore. Note that the GPS location is not perfectly accurate as the true GPS location extends off of the map.", "img": "img/collectibles/tiny-diver.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tiny_Diver", "order": 19, "region": "Generator Shore"},
-    {"id": "cl-isle-fanboy", "name": "Isle Fanboy", "note": "Underground (see its GPS location on the wiki).", "img": "img/collectibles/isle-fanboy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Isle_Fanboy", "order": 20},
-    {"id": "cl-donut", "name": "Donut", "note": "Donut can be found behind one of the chairs in the Plane Crash on the mountainside.", "img": "img/collectibles/donut.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Donut", "order": 21, "region": "Plane Crash"},
-    {"id": "cl-cool-r-figure", "name": "Cool R Figure", "note": "Cool R Figure can be found along the sandy shoreline of Rock A.", "img": "img/collectibles/cool-r-figure.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_R_Figure", "order": 22, "region": "Rock A"},
-    {"id": "cl-runner-trophy", "name": "Runner Trophy", "note": "Runner Trophy can be found on a pillar in the Parasite's room of the Facility.", "img": "img/collectibles/runner-trophy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Runner_Trophy", "order": 23, "region": "Facility"},
-    {"id": "cl-memory-leak", "name": "Memory Leak", "note": "Memory Leak can be found at the highest point on the island.", "img": "img/collectibles/memory-leak.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Memory_Leak", "order": 24, "region": "Mountain Top"},
-    {"id": "cl-rixspark", "name": "RixspARK", "note": "RixspARK can be found on the lower platform of the tower in the middle of Monkeyland.", "img": "img/collectibles/rixspark.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#RixspARK", "order": 25, "region": "Monkeyland"},
-    {"id": "cl-hot-cocoa", "name": "Hot Cocoa", "note": "Hot Cocoa can be found on a desk in the Radio Tower, next to the TV.", "img": "img/collectibles/hot-cocoa.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Hot_Cocoa", "order": 26, "region": "Radio Tower"},
-    {"id": "cl-little-devil", "name": "Little Devil", "note": "Little Devil can be found in the Dragon's room in Ape City.", "img": "img/collectibles/little-devil.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Little_Devil", "order": 27, "region": "Ape City"},
-    {"id": "cl-classified", "name": "CLASSIFIED", "note": "Classified] can be found along the entrance to the Pylon puzzle in the Mine Entrance.", "img": "img/collectibles/classified.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#CLASSIFIED", "order": 28, "region": "Mine Entrance"},
-    {"id": "cl-sketch-book", "name": "Sketch Book", "note": "Sketch Book can be found on the peninsula extending from the Hangar that is not the Arches.", "img": "img/collectibles/sketch-book.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sketch_Book", "order": 29, "region": "Hangar"},
-    {"id": "cl-milk", "name": "Milk", "note": "Milk can be found sitting on a table in the Radio Tower.", "img": "img/collectibles/milk.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Milk", "order": 30, "region": "Radio Tower"},
-    {"id": "cl-chill-egg", "name": "Chill Egg", "note": "Chill Egg can be found behind a large rock along Generator Shore.", "img": "img/collectibles/chill-egg.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Chill_Egg", "order": 31, "region": "Generator Shore"},
-    {"id": "cl-stanana-doll", "name": "Stanana Doll", "note": "Stanana Doll can be found on the windowsill of the one of the houses near the center of Bungalows.", "img": "img/collectibles/stanana-doll.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Stanana_Doll", "order": 32, "region": "Bungalows"},
-    {"id": "cl-plane-statue", "name": "Plane Statue", "note": "Plane Statue can be found on a table in the Hangar's watchtower.", "img": "img/collectibles/plane-statue.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Plane_Statue", "order": 33, "region": "Hangar"},
-    {"id": "cl-sircher", "name": "Sircher", "note": "Sircher can be found hanging off the edge of a rock near the Observatory.", "img": "img/collectibles/sircher.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sircher", "order": 34, "region": "Observatory"},
-    {"id": "cl-teh-rock", "name": "Teh Rock", "note": "Teh Rock can be found below the fishing hut on the Grand Lake.", "img": "img/collectibles/teh-rock.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teh_Rock", "order": 35, "region": "Grand Lake"},
-    {"id": "cl-bird-poster", "name": "Bird Poster", "note": "Bird Poster can be found on the side of one of the Generators.", "img": "img/collectibles/bird-poster.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bird_Poster", "order": 36, "region": "Generators"},
-    {"id": "cl-mining-cap", "name": "Mining Cap", "note": "Mining Cap can be found sitting in a minecart in the lower level of the Mine Entrance.", "img": "img/collectibles/mining-cap.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mining_Cap", "order": 37, "region": "Mine Entrance"},
-    {"id": "cl-tiny-snake", "name": "Tiny Snake", "note": "Tiny Snake can be found next to the Alien Ship in the Lair.", "img": "img/collectibles/tiny-snake.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tiny_Snake", "order": 38, "region": "Lair"},
-    {"id": "cl-little-spider-plush", "name": "Little Spider Plush", "note": "Little Spider Plush can be found in Mantis's ship after it crashes into the Circle in the Jungle.", "img": "img/collectibles/little-spider-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Little_Spider_Plush", "order": 39, "region": "Jungle"},
-    {"id": "cl-bottled-ship", "name": "Bottled Ship", "note": "Bottled Ship can be found along the edge of one of the pools near the Stone Ruins.", "img": "img/collectibles/bottled-ship.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bottled_Ship", "order": 40, "region": "Stone Ruins"},
-    {"id": "cl-tree-bee", "name": "Tree Bee", "note": "Tree Bee can be found in the grass next to the Crashed Plane on the mountainside.", "img": "img/collectibles/tree-bee.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tree_Bee", "gone": true, "tag": "removido do jogo", "region": "Plane Crash"},
-    {"id": "cl-agent-bar", "name": "Agent-Bar", "note": "The Agent-Bar can be seen under the bridge from Observatory to the Mountain Cave Entrance on the Observatory's side.", "img": "img/collectibles/agent-bar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Agent-Bar", "order": 41, "region": "Bridge"},
-    {"id": "cl-ball-of-hope", "name": "Ball of Hope", "note": "The Ball of Hope can be found along the top of the entrance to the Lair, found on the opposite side of the Airstrip as the Lighthouse.", "img": "img/collectibles/ball-of-hope.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ball_of_Hope", "order": 42, "region": "Lair"},
-    {"id": "cl-cool-plush", "name": "Cool Plush", "note": "Cool Plush can be found behind a waterfall along the base of a mountain, close to the Crashed Plane.", "img": "img/collectibles/cool-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_Plush", "order": 43},
-    {"id": "cl-dud-bomb", "name": "Dud Bomb", "note": "Dud Bomb can be found inside of the roof of the small building in the Military Encampment on the mountainside facing the Hangar.", "img": "img/collectibles/dud-bomb.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dud_Bomb", "order": 44, "region": "Military Camp"},
-    {"id": "cl-eerie-sketch", "name": "Eerie Sketch", "note": "Eerie Sketch can be found on a tree in front of the Impact Zone.", "img": "img/collectibles/eerie-sketch.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Eerie_Sketch", "order": 45, "region": "Impact Zone"},
-    {"id": "cl-parallel-cosmoglass", "name": "Parallel Cosmoglass", "note": "Parallel Cosmoglass can be found behind a waterfall alongside the Stone Ruins peninsula facing Rock A.", "img": "img/collectibles/parallel-cosmoglass.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Parallel_Cosmoglass", "order": 46, "region": "Stone Ruins"},
-    {"id": "cl-planta-bar", "name": "Planta Bar", "note": "Planta Bar can be found at the base of a dead tree near the fishing cabin on the Grand Lake.", "img": "img/collectibles/planta-bar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Planta_Bar", "order": 47, "region": "Grand Lake"},
-    {"id": "cl-suspicious-block-of-cheese", "name": "Suspicious Block Of Cheese", "note": "Suspicious Block of Cheese can be found in the window of the fishing hut on the Grand Lake.", "img": "img/collectibles/suspicious-block-of-cheese.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Suspicious_Block_Of_Cheese", "order": 48, "region": "Grand Lake"},
-    {"id": "cl-teh-plush", "name": "Teh Plush", "note": "Teh Plush can be found in the main room of the Bunker.", "img": "img/collectibles/teh-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teh_Plush", "order": 49, "region": "Bunker"},
-    {"id": "cl-prehistoric-cranium", "name": "Prehistoric Cranium", "note": "Prehistoric Cranium can be found near the White Ape City button.", "img": "img/collectibles/prehistoric-cranium.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Prehistoric_Cranium", "order": 50},
-    {"id": "cl-the-spider", "name": "The Spider", "note": "The Spider can be found hanging from one of the arches in Spider's Perch. It only drops down from the rock from 6 AM to 7 AM each day.", "img": "img/collectibles/the-spider.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#The_Spider", "order": 51, "region": "Spider's Perch"},
-    {"id": "cl-controller", "name": "Controller", "note": "Controller can be found below a gate in the hallway of Wing B of the facility.", "img": "img/collectibles/controller.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Controller", "order": 52, "region": "Facility"},
-    {"id": "cl-golden-hammer", "name": "Golden Hammer", "note": "Golden Hammer can be found in the Shipwreck's Armory.", "img": "img/collectibles/golden-hammer.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Golden_Hammer", "order": 53, "region": "Impact Zone"},
-    {"id": "cl-old-painting", "name": "Old Painting", "note": "Old Painting can be found in the 'basement' of the Greenhouse. The painting's appearance may change based on when the player finds it.", "img": "img/collectibles/old-painting.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Old_Painting", "order": 54, "region": "Greenhouse"},
-    {"id": "cl-jack", "name": "Jack", "note": "Jack can be found below one of the bridge walkways in the Lair.", "img": "img/collectibles/jack.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Jack", "order": 55, "region": "Lair"},
-    {"id": "cl-remnant-of-the-past", "name": "Remnant Of The Past", "note": "Remnant Of The Past can be found in the loot room in the hidden area of the Bunker, which is immediately to the left of the frogspawn room hidden behind the destructible sheet metal.", "img": "img/collectibles/remnant-of-the-past.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Remnant_Of_The_Past", "order": 56, "region": "Bunker"},
-    {"id": "cl-steam-happy", "name": "Steam Happy", "note": "Steam Happy can be found at the end of a pipe within The Depths.", "img": "img/collectibles/steam-happy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Steam_Happy", "order": 57, "region": "The Depths"},
-    {"id": "cl-basement-key", "name": "Basement Key", "note": "Basement Key can be found in the green portal room of the caves, which is the largest individual room with many stalactites and stalagmites.", "img": "img/collectibles/basement-key.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Basement_Key", "order": 58},
-    {"id": "cl-strange-flashlight", "name": "Strange Flashlight", "note": "Strange Flashlight can be found in a portion of the caves adjacent to the Central Reservoir shining against the wall.", "img": "img/collectibles/strange-flashlight.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Strange_Flashlight", "order": 59, "region": "Central Reservoir"},
-    {"id": "cl-black-headband", "name": "Black Headband", "note": "The Black Headband, similar to Dragon Brinsop, is located on the Watchtower. More specifically, the Black Headband is hanging from the roof on the corner opposite to the ladder leading up to it.", "img": "img/collectibles/black-headband.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Black_Headband", "order": 61, "region": "Watchtower"},
-    {"id": "cl-dragon-brinsop", "name": "Dragon Brinsop", "note": "Dragon Brinsop can be found near the Warehouses in the Watchtower and is hiding in the corner of the desk.", "img": "img/collectibles/dragon-brinsop.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Brinsop", "order": 62, "region": "Watchtower"},
-    {"id": "cl-dragon-glaurung", "name": "Dragon Glaurung", "note": "Dragon Glaurung can be found at the Radio Tower and is inside and on top of a box.", "img": "img/collectibles/dragon-glaurung.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Glaurung", "order": 63, "region": "Radio Tower"},
-    {"id": "cl-dragon-aer-draco", "name": "Dragon Aer Draco", "note": "This dragon head can be found inside of the Plane Shed hiding inside of a box. The plane shed is near the plane which is near the Lighthouse.", "img": "img/collectibles/dragon-aer-draco.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Aer_Draco", "order": 64, "region": "Plane Shed"},
-    {"id": "cl-rose", "name": "Rose", "note": "The Rose can be found inside of a tipped over minecart inside of the mines. The mines are located between the Warehouses and Lighthouse.", "img": "img/collectibles/rose.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Rose", "order": 65, "region": "Mine Entrance"},
-    {"id": "cl-weird-shades", "name": "Weird Shades", "note": "The Weird Shades can be found on top of a smaller rock-based island in the area between the Observatory and the Bungalows.", "img": "img/collectibles/weird-shades.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Weird_Shades", "order": 66},
-    {"id": "cl-golden-feather", "name": "Golden Feather", "note": "The Golden Feather can be found in Campsite B on Rock A (see: Points of Interest map). It is attached to the corners of one of the tents.", "img": "img/collectibles/golden-feather.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Golden_Feather", "order": 67, "region": "Campsite B"},
-    {"id": "cl-shark", "name": "Shark", "note": "The shark is located far off the coast of the Observatory, near the Volcano. While it is not within the Volcano, it is still close to the entrance. The Volcano can also be easy to locate as it periodically sends steam particles out of the water.", "img": "img/collectibles/shark.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shark", "order": 68, "region": "Volcano"},
-    {"id": "cl-botanist-hat", "name": "Botanist Hat", "note": "The Botanist Hat can be found by the observatory inside of the tent on top of a box.", "img": "img/collectibles/botanist-hat.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Botanist_Hat", "order": 69, "region": "Observatory"},
-    {"id": "cl-flamingo", "name": "Flamingo", "note": "The Flamingo can be found at the very top of the Lighthouse.", "img": "img/collectibles/flamingo.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Flamingo", "order": 70, "region": "Lighthouse"},
-    {"id": "cl-bananas", "name": "Bananas", "note": "The Bananas can be found by the Radio Tower on the fence with vines on it.", "img": "img/collectibles/bananas.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bananas", "order": 71, "region": "Radio Tower"},
-    {"id": "cl-lie", "name": "Lie", "note": "The Lie is a collectible that can be found in Wing A of the Facility alongside some lab equipment.", "img": "img/collectibles/lie.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Lie_(Cake)", "order": 72, "region": "Facility"},
-    {"id": "cl-babo", "name": "Babo", "note": "Babo the weird-looking pig alien thing can be found at the Observatory hiding underneath a desk.", "img": "img/collectibles/babo.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Babo", "order": 73, "region": "Observatory"},
-    {"id": "cl-lollipop", "name": "Lollipop", "note": "The Lollipop is located behind the Shipwreck on the right side (facing the ship from the back), close to the opened crate that usually contains a weapon or item.", "img": "img/collectibles/lollipop.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Lollipop", "order": 74, "region": "Impact Zone"},
-    {"id": "cl-tourist-camera", "name": "Tourist Camera", "note": "The Tourist Camera is located below the Docks in an underwater cave. The entrance to the cave is below the water along the shoreline between the two wooden docks, although closer to one than the other. Diving Gear is recommended to obtain it.", "img": "img/collectibles/tourist-camera.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tourist_Camera", "order": 75, "region": "Docks"},
-    {"id": "cl-ghost-dragon", "name": "Ghost Dragon", "note": "Ghost Dragon can be found on top the left-most statue in the entrance to Ape City.", "img": "img/collectibles/ghost-dragon.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ghost_Dragon", "order": 76, "region": "Ape City"},
-    {"id": "cl-old-photograph", "name": "Old Photograph", "note": "The Old Photograph can be found on a sand pile along the shore. It is a minuscule block that has a slight color difference to the sand. It will most likely be hard to spot. If the player goes to the beach adjacent to the Observatory, they will see a small cave.", "img": "img/collectibles/old-photograph.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Old_Photograph", "order": 77, "region": "Observatory"},
-    {"id": "cl-isle-postcard", "name": "Isle Postcard", "note": "The Isle Postcard can be found in one of the huts that are built with wood above the water. The Shovel can also be found on the shore beside the huts.", "img": "img/collectibles/isle-postcard.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Isle_Postcard", "order": 78, "region": "Bungalows"},
-    {"id": "cl-violet-guardia", "name": "Violet Guardia", "note": "Violet Guardian can be found at the Hangar hiding underneath the water tank. It may be difficult to spot due to the grass.", "img": "img/collectibles/violet-guardia.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Violet_Guardia", "order": 79, "region": "Hangar"},
-    {"id": "cl-teapot", "name": "Teapot", "note": "The Teapot is located on the top deck within the Cargo Ship.", "img": "img/collectibles/teapot.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teapot", "order": 80, "region": "Cargo Ship"},
-    {"id": "cl-fish-man", "name": "Fish Man", "note": "Fish Man can be found near the Docks hiding by a pole under the house.", "img": "img/collectibles/fish-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Fish_Man", "order": 81, "region": "Docks"},
-    {"id": "cl-head", "name": "Head", "note": "The Head can be found hanging on a string of Lightbulbs at the Docks and can easily be mistaken for one.", "img": "img/collectibles/head.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Head", "order": 82, "region": "Docks"},
-    {"id": "cl-shovel", "name": "Shovel", "note": "The Shovel is a collectible found on the shore beside the huts above the water. The Isle Postcard can also be found in one of the huts.", "img": "img/collectibles/shovel.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shovel", "order": 83, "region": "Bungalows"},
-    {"id": "cl-pink-bunny", "name": "Pink Bunny", "note": "The Pink Bunny is located underneath a set of pipes sticking out of the ground by the warehouses.", "img": "img/collectibles/pink-bunny.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Pink_Bunny", "order": 84, "region": "Warehouses"},
-    {"id": "cl-ape-man", "name": "Ape Man", "note": "Ape Man can be found hiding near the ship behind a tree. Due to his proximity to the ship, the player can find him soon after they spawn.", "img": "img/collectibles/ape-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ape_Man", "order": 85, "region": "Impact Zone"},
-    {"id": "cl-pineapple", "name": "Pineapple", "note": "The pineapple is a collectible that can be found to the left of the bridge on the other side of the Observatory. It is under the water and slightly below the shore in the water, can be hard to spot if using low graphics as the water is not transparent.", "img": "img/collectibles/pineapple.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Pineapple", "order": 86},
-    {"id": "cl-formidulosus", "name": "Formidulosus", "note": "Formidulosus can be found on a desk near the Upgrader.", "img": "img/collectibles/formidulosus.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Formidulosus", "order": 87, "region": "Lair"},
-    {"id": "cl-cool-coin", "name": "Cool Coin", "note": "Cool Coin can be found along the outer walkway of the Observatory.", "img": "img/collectibles/cool-coin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_Coin", "order": 88, "region": "Observatory"},
-    {"id": "cl-plastic-crowbar", "name": "Plastic Crowbar", "note": "Plastic Crowbar can be found sticking out of a tree on top of Rock A.", "img": "img/collectibles/plastic-crowbar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Plastic_Crowbar", "order": 89, "region": "Rock A"},
-    {"id": "cl-sombrero-cat", "name": "Sombrero Cat", "note": "Sombrero Cat can be found on one of the wood poles above the Hot Air Balloon.", "img": "img/collectibles/sombrero-cat.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sombrero_Cat", "order": 90, "region": "Rock B"},
-    {"id": "cl-purple-pumpkin", "name": "Purple Pumpkin", "note": "Purple Pumpkin can be found on a pipe in the elevator room of the Impact Zone ship, adjacent to the Engine room.", "img": "img/collectibles/purple-pumpkin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Purple_Pumpkin", "order": 91, "region": "Impact Zone"},
-    {"id": "cl-rusty-globe", "name": "Rusty Globe", "note": "Rusty Globe can be found next to Blue Button on a rock located far within the Archipelago.", "img": "img/collectibles/rusty-globe.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Rusty_Globe", "order": 92, "region": "Archipelago"},
-    {"id": "cl-broken-compass", "name": "Broken Compass", "note": "Broken Compass can be found inside of the roof of the small building in the Military Camp on the mountainside facing the Hangar.", "img": "img/collectibles/broken-compass.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Broken_Compass", "order": 93, "region": "Military Camp"},
-    {"id": "cl-island-monster-doll", "name": "Island Monster Doll", "note": "Island Monster Doll can be found sitting on a chair in a secret room below the abandoned Greenhouse on the mountainside.", "img": "img/collectibles/island-monster-doll.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Island_Monster_Doll", "order": 94, "region": "Greenhouse"},
-    {"id": "cl-huge-pumpkin", "name": "Huge Pumpkin", "note": "Huge Pumpkin can be found in an abandoned Greenhouse on the mountainside.", "img": "img/collectibles/huge-pumpkin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Huge_Pumpkin", "order": 95, "region": "Greenhouse"},
-    {"id": "cl-moai", "name": "Moai", "note": "Moai can be found in a tunnel travelling through upper portion of the Stone Ruins peninsula.", "img": "img/collectibles/moai.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Moai", "order": 96, "region": "Stone Ruins"},
-    {"id": "cl-walter", "name": "Walter", "note": "Walter can be found in a tiny cave at the top of the waterfall in the portion of the caves with the guaranteed Tier 2 Keycard spawn and Guard Rifle. A Line Launcher is required to reach it.", "img": "img/collectibles/walter.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Walter", "order": 97, "region": "Ruined Falls"},
-    {"id": "cl-mouthwash", "name": "Mouthwash", "note": "Mouthwashcan be found at the top-most portion of the main Central Reservoir room.", "img": "img/collectibles/mouthwash.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mouthwash", "order": 98, "region": "Central Reservoir"},
-    {"id": "cl-timer", "name": "Timer", "note": "Timer can be found along the shoreline between Spider's Perch and Impact Coastline. Additionally, the Timer visually counts up from 0 to 60 seconds at the start of the game and disappears after it reaches 60 seconds.", "img": "img/collectibles/timer.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Timer", "order": 60}
+    {"id": "cl-burning-shoe", "name": "Burning Shoe", "note": "The Burning Shoe can be found in the lobby inside the lounge. It's hidden in the fireplace.", "img": "img/collectibles/burning-shoe.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Burning_Shoe", "order": 1, "region": "Lobby", "diff": 20},
+    {"id": "cl-floppy-disk", "name": "Floppy Disk", "note": "The Floppy Disk can be found behind the poster in the Lobby's lounge. It is on the table. To get to the room, simply jump through the poster.", "img": "img/collectibles/floppy-disk.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Floppy_Disk", "order": 5, "region": "Lobby", "diff": 20},
+    {"id": "cl-sprout", "name": "Sprout", "note": "The Sprout can be seen in the lobby to the right fence line. It blends in with the grass normally.", "img": "img/collectibles/sprout.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sprout", "order": 2, "region": "Lobby", "diff": 20},
+    {"id": "cl-shipshape-landscape", "name": "Shipshape Landscape", "note": "The Shipshape Landscape can be seen in the lobby alongside one of the prison's walls.", "img": "img/collectibles/shipshape-landscape.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shipshape_Landscape", "order": 3, "region": "Lobby", "diff": 20},
+    {"id": "cl-le-fish", "name": "Le Fish", "note": "Le Fish can be found in the lobby's lounge mounted onto the wall near the arcade machine.", "img": "img/collectibles/le-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Le_Fish", "order": 4, "region": "Lobby", "diff": 20},
+    {"id": "cl-heart", "name": "Heart", "note": "The Heart can be seen at the top of the prison, requiring the player to jump from pipe to pipe on the right side.", "img": "img/collectibles/heart.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Heart", "order": 7, "region": "Lobby", "diff": 40},
+    {"id": "cl-devious-mask", "name": "Devious Mask", "note": "The Devious Mask is seen in the lounge of the lobby, next to the arcade machine and couch.", "img": "img/collectibles/devious-mask.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Devious_Mask", "order": 6, "region": "Lobby", "diff": 20},
+    {"id": "cl-mushroom-man", "name": "Mushroom Man", "note": "To get this collectible, the player will have to go to the stone statues near where the boat is and beside one of them will be the Mushroom Man.", "img": "img/collectibles/mushroom-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mushroom_Man", "order": 14, "diff": 20},
+    {"id": "cl-action-figure", "name": "Action Figure", "note": "The Action Figure is located within a sunken shipwreck below the water alongside the Bungalows and Rock B.", "img": "img/collectibles/action-figure.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Action_Figure", "order": 13, "diff": 60},
+    {"id": "cl-clownbread", "name": "Clownbread", "note": "The Clownbread is located within Monkeyland, which is the term used to describe the area of the caves in which the Snake also lurks. It is located in a cave adjacent to the upper portion of the brown tower that can be seen near the center of the large cavern that the players soon encounter after entering Monkeyland.", "img": "img/collectibles/clownbread.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Clownbread", "order": 12, "region": "Monkeyland", "diff": 80},
+    {"id": "cl-roffie", "name": "Roffie", "note": "Roffie can be found on the watchtower in the military encampment on the side of the mountain facing the hangar. This collectible is unique in that it is scripted; it only appears at night and when it does, it flies down and perches on the wall via an animation.", "img": "img/collectibles/roffie.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Roffie", "order": 11, "region": "Military Camp", "diff": 40},
+    {"id": "cl-sword", "name": "Sword", "note": "The Sword is located by the entrance to Ape City stuck inside of a rock. The player can only reach this area by going through the caves.", "img": "img/collectibles/sword.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sword", "order": 10, "region": "Ape City", "diff": 60},
+    {"id": "cl-arcade-machine", "name": "Arcade Machine", "note": "The Arcade Machine can be found at the bottom of the Grand Lake. Diving gear is required to get it.", "img": "img/collectibles/arcade-machine.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Arcade_Machine", "order": 9, "region": "Grand Lake", "diff": 40},
+    {"id": "cl-sodium-chloride", "name": "Sodium Chloride", "note": "Sodium Chloride can be found at the Lighthouse. It is sitting right next to a lantern on the second floor.", "img": "img/collectibles/sodium-chloride.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sodium_Chloride", "order": 8, "region": "Lighthouse", "diff": 20},
+    {"id": "cl-cheese", "name": "Cheese", "note": "The Cheese can be located in the first room that the player encounters when entering the Facility (accessible through the caves or the locked door below the docks, the code to which can be found in the docks). It is on a locker in the corner.", "img": "img/collectibles/cheese.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cheese", "order": 15, "region": "Facility", "diff": 40},
+    {"id": "cl-orange-fish", "name": "Orange Fish", "note": "The Orange Fish is hiding behind a rock on the water along the shoreline between the villas (seen in the background) and Generators.", "img": "img/collectibles/orange-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Orange_Fish", "order": 16, "diff": 20},
+    {"id": "cl-alien-jar", "name": "Alien Jar", "note": "The Alien Jar is located at the base of a tree along the shore of the center lake. It is also very close to the lakehouse.", "img": "img/collectibles/alien-jar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Alien_Jar", "order": 17, "region": "Grand Lake", "diff": 40},
+    {"id": "cl-blue-fish", "name": "Blue Fish", "note": "The Blue Fish is near the Orange Fish and is located along the shoreline between the Villa Front and Generators.", "img": "img/collectibles/blue-fish.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Blue_Fish", "order": 18, "diff": 20},
+    {"id": "cl-tiny-diver", "name": "Tiny Diver", "note": "Tiny Diver can be found on a stone pillar far off the Generator Shore. Note that the GPS location is not perfectly accurate as the true GPS location extends off of the map.", "img": "img/collectibles/tiny-diver.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tiny_Diver", "order": 19, "region": "Generator Shore", "diff": 40},
+    {"id": "cl-isle-fanboy", "name": "Isle Fanboy", "note": "Underground (see its GPS location on the wiki).", "img": "img/collectibles/isle-fanboy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Isle_Fanboy", "order": 20, "diff": 60},
+    {"id": "cl-donut", "name": "Donut", "note": "Donut can be found behind one of the chairs in the Plane Crash on the mountainside.", "img": "img/collectibles/donut.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Donut", "order": 21, "region": "Plane Crash", "diff": 20},
+    {"id": "cl-cool-r-figure", "name": "Cool R Figure", "note": "Cool R Figure can be found along the sandy shoreline of Rock A.", "img": "img/collectibles/cool-r-figure.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_R_Figure", "order": 22, "region": "Rock A", "diff": 20},
+    {"id": "cl-runner-trophy", "name": "Runner Trophy", "note": "Runner Trophy can be found on a pillar in the Parasite's room of the Facility.", "img": "img/collectibles/runner-trophy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Runner_Trophy", "order": 23, "region": "Facility", "diff": 80},
+    {"id": "cl-memory-leak", "name": "Memory Leak", "note": "Memory Leak can be found at the highest point on the island.", "img": "img/collectibles/memory-leak.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Memory_Leak", "order": 24, "region": "Mountain Top", "diff": 20},
+    {"id": "cl-rixspark", "name": "RixspARK", "note": "RixspARK can be found on the lower platform of the tower in the middle of Monkeyland.", "img": "img/collectibles/rixspark.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#RixspARK", "order": 25, "region": "Monkeyland", "diff": 80},
+    {"id": "cl-hot-cocoa", "name": "Hot Cocoa", "note": "Hot Cocoa can be found on a desk in the Radio Tower, next to the TV.", "img": "img/collectibles/hot-cocoa.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Hot_Cocoa", "order": 26, "region": "Radio Tower", "diff": 20},
+    {"id": "cl-little-devil", "name": "Little Devil", "note": "Little Devil can be found in the Dragon's room in Ape City.", "img": "img/collectibles/little-devil.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Little_Devil", "order": 27, "region": "Ape City", "diff": 80},
+    {"id": "cl-classified", "name": "CLASSIFIED", "note": "Classified] can be found along the entrance to the Pylon puzzle in the Mine Entrance.", "img": "img/collectibles/classified.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#CLASSIFIED", "order": 28, "region": "Mine Entrance", "diff": 40},
+    {"id": "cl-sketch-book", "name": "Sketch Book", "note": "Sketch Book can be found on the peninsula extending from the Hangar that is not the Arches.", "img": "img/collectibles/sketch-book.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sketch_Book", "order": 29, "region": "Hangar", "diff": 40},
+    {"id": "cl-milk", "name": "Milk", "note": "Milk can be found sitting on a table in the Radio Tower.", "img": "img/collectibles/milk.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Milk", "order": 30, "region": "Radio Tower", "diff": 20},
+    {"id": "cl-chill-egg", "name": "Chill Egg", "note": "Chill Egg can be found behind a large rock along Generator Shore.", "img": "img/collectibles/chill-egg.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Chill_Egg", "order": 31, "region": "Generator Shore", "diff": 20},
+    {"id": "cl-stanana-doll", "name": "Stanana Doll", "note": "Stanana Doll can be found on the windowsill of the one of the houses near the center of Bungalows.", "img": "img/collectibles/stanana-doll.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Stanana_Doll", "order": 32, "region": "Bungalows", "diff": 20},
+    {"id": "cl-plane-statue", "name": "Plane Statue", "note": "Plane Statue can be found on a table in the Hangar's watchtower.", "img": "img/collectibles/plane-statue.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Plane_Statue", "order": 33, "region": "Hangar", "diff": 20},
+    {"id": "cl-sircher", "name": "Sircher", "note": "Sircher can be found hanging off the edge of a rock near the Observatory.", "img": "img/collectibles/sircher.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sircher", "order": 34, "region": "Observatory", "diff": 20},
+    {"id": "cl-teh-rock", "name": "Teh Rock", "note": "Teh Rock can be found below the fishing hut on the Grand Lake.", "img": "img/collectibles/teh-rock.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teh_Rock", "order": 35, "region": "Grand Lake", "diff": 20},
+    {"id": "cl-bird-poster", "name": "Bird Poster", "note": "Bird Poster can be found on the side of one of the Generators.", "img": "img/collectibles/bird-poster.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bird_Poster", "order": 36, "region": "Generators", "diff": 20},
+    {"id": "cl-mining-cap", "name": "Mining Cap", "note": "Mining Cap can be found sitting in a minecart in the lower level of the Mine Entrance.", "img": "img/collectibles/mining-cap.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mining_Cap", "order": 37, "region": "Mine Entrance", "diff": 40},
+    {"id": "cl-tiny-snake", "name": "Tiny Snake", "note": "Tiny Snake can be found next to the Alien Ship in the Lair.", "img": "img/collectibles/tiny-snake.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tiny_Snake", "order": 38, "region": "Lair", "diff": 60},
+    {"id": "cl-little-spider-plush", "name": "Little Spider Plush", "note": "Little Spider Plush can be found in Mantis's ship after it crashes into the Circle in the Jungle.", "img": "img/collectibles/little-spider-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Little_Spider_Plush", "order": 39, "region": "Jungle", "diff": 100},
+    {"id": "cl-bottled-ship", "name": "Bottled Ship", "note": "Bottled Ship can be found along the edge of one of the pools near the Stone Ruins.", "img": "img/collectibles/bottled-ship.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bottled_Ship", "order": 40, "region": "Stone Ruins", "diff": 40},
+    {"id": "cl-tree-bee", "name": "Tree Bee", "note": "Tree Bee can be found in the grass next to the Crashed Plane on the mountainside.", "img": "img/collectibles/tree-bee.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tree_Bee", "gone": true, "tag": "removido do jogo", "region": "Plane Crash", "diff": 20},
+    {"id": "cl-agent-bar", "name": "Agent-Bar", "note": "The Agent-Bar can be seen under the bridge from Observatory to the Mountain Cave Entrance on the Observatory's side.", "img": "img/collectibles/agent-bar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Agent-Bar", "order": 41, "region": "Bridge", "diff": 20},
+    {"id": "cl-ball-of-hope", "name": "Ball of Hope", "note": "The Ball of Hope can be found along the top of the entrance to the Lair, found on the opposite side of the Airstrip as the Lighthouse.", "img": "img/collectibles/ball-of-hope.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ball_of_Hope", "order": 42, "region": "Lair", "diff": 40},
+    {"id": "cl-cool-plush", "name": "Cool Plush", "note": "Cool Plush can be found behind a waterfall along the base of a mountain, close to the Crashed Plane.", "img": "img/collectibles/cool-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_Plush", "order": 43, "diff": 40},
+    {"id": "cl-dud-bomb", "name": "Dud Bomb", "note": "Dud Bomb can be found inside of the roof of the small building in the Military Encampment on the mountainside facing the Hangar.", "img": "img/collectibles/dud-bomb.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dud_Bomb", "order": 44, "region": "Military Camp", "diff": 40},
+    {"id": "cl-eerie-sketch", "name": "Eerie Sketch", "note": "Eerie Sketch can be found on a tree in front of the Impact Zone.", "img": "img/collectibles/eerie-sketch.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Eerie_Sketch", "order": 45, "region": "Impact Zone", "diff": 20},
+    {"id": "cl-parallel-cosmoglass", "name": "Parallel Cosmoglass", "note": "Parallel Cosmoglass can be found behind a waterfall alongside the Stone Ruins peninsula facing Rock A.", "img": "img/collectibles/parallel-cosmoglass.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Parallel_Cosmoglass", "order": 46, "region": "Stone Ruins", "diff": 40},
+    {"id": "cl-planta-bar", "name": "Planta Bar", "note": "Planta Bar can be found at the base of a dead tree near the fishing cabin on the Grand Lake.", "img": "img/collectibles/planta-bar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Planta_Bar", "order": 47, "region": "Grand Lake", "diff": 40},
+    {"id": "cl-suspicious-block-of-cheese", "name": "Suspicious Block Of Cheese", "note": "Suspicious Block of Cheese can be found in the window of the fishing hut on the Grand Lake.", "img": "img/collectibles/suspicious-block-of-cheese.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Suspicious_Block_Of_Cheese", "order": 48, "region": "Grand Lake", "diff": 20},
+    {"id": "cl-teh-plush", "name": "Teh Plush", "note": "Teh Plush can be found in the main room of the Bunker.", "img": "img/collectibles/teh-plush.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teh_Plush", "order": 49, "region": "Bunker", "diff": 40},
+    {"id": "cl-prehistoric-cranium", "name": "Prehistoric Cranium", "note": "Prehistoric Cranium can be found near the White Ape City button.", "img": "img/collectibles/prehistoric-cranium.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Prehistoric_Cranium", "order": 50, "diff": 40},
+    {"id": "cl-the-spider", "name": "The Spider", "note": "The Spider can be found hanging from one of the arches in Spider's Perch. It only drops down from the rock from 6 AM to 7 AM each day.", "img": "img/collectibles/the-spider.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#The_Spider", "order": 51, "region": "Spider's Perch", "diff": 80},
+    {"id": "cl-controller", "name": "Controller", "note": "Controller can be found below a gate in the hallway of Wing B of the facility.", "img": "img/collectibles/controller.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Controller", "order": 52, "region": "Facility", "diff": 60},
+    {"id": "cl-golden-hammer", "name": "Golden Hammer", "note": "Golden Hammer can be found in the Shipwreck's Armory.", "img": "img/collectibles/golden-hammer.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Golden_Hammer", "order": 53, "region": "Impact Zone", "diff": 80},
+    {"id": "cl-old-painting", "name": "Old Painting", "note": "Old Painting can be found in the 'basement' of the Greenhouse. The painting's appearance may change based on when the player finds it.", "img": "img/collectibles/old-painting.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Old_Painting", "order": 54, "region": "Greenhouse", "diff": 20},
+    {"id": "cl-jack", "name": "Jack", "note": "Jack can be found below one of the bridge walkways in the Lair.", "img": "img/collectibles/jack.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Jack", "order": 55, "region": "Lair", "diff": 80},
+    {"id": "cl-remnant-of-the-past", "name": "Remnant Of The Past", "note": "Remnant Of The Past can be found in the loot room in the hidden area of the Bunker, which is immediately to the left of the frogspawn room hidden behind the destructible sheet metal.", "img": "img/collectibles/remnant-of-the-past.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Remnant_Of_The_Past", "order": 56, "region": "Bunker", "diff": 80},
+    {"id": "cl-steam-happy", "name": "Steam Happy", "note": "Steam Happy can be found at the end of a pipe within The Depths.", "img": "img/collectibles/steam-happy.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Steam_Happy", "order": 57, "region": "The Depths", "diff": 60},
+    {"id": "cl-basement-key", "name": "Basement Key", "note": "Basement Key can be found in the green portal room of the caves, which is the largest individual room with many stalactites and stalagmites.", "img": "img/collectibles/basement-key.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Basement_Key", "order": 58, "diff": 60},
+    {"id": "cl-strange-flashlight", "name": "Strange Flashlight", "note": "Strange Flashlight can be found in a portion of the caves adjacent to the Central Reservoir shining against the wall.", "img": "img/collectibles/strange-flashlight.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Strange_Flashlight", "order": 59, "region": "Central Reservoir", "diff": 60},
+    {"id": "cl-black-headband", "name": "Black Headband", "note": "The Black Headband, similar to Dragon Brinsop, is located on the Watchtower. More specifically, the Black Headband is hanging from the roof on the corner opposite to the ladder leading up to it.", "img": "img/collectibles/black-headband.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Black_Headband", "order": 61, "region": "Watchtower", "diff": 20},
+    {"id": "cl-dragon-brinsop", "name": "Dragon Brinsop", "note": "Dragon Brinsop can be found near the Warehouses in the Watchtower and is hiding in the corner of the desk.", "img": "img/collectibles/dragon-brinsop.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Brinsop", "order": 62, "region": "Watchtower", "diff": 20},
+    {"id": "cl-dragon-glaurung", "name": "Dragon Glaurung", "note": "Dragon Glaurung can be found at the Radio Tower and is inside and on top of a box.", "img": "img/collectibles/dragon-glaurung.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Glaurung", "order": 63, "region": "Radio Tower", "diff": 20},
+    {"id": "cl-dragon-aer-draco", "name": "Dragon Aer Draco", "note": "This dragon head can be found inside of the Plane Shed hiding inside of a box. The plane shed is near the plane which is near the Lighthouse.", "img": "img/collectibles/dragon-aer-draco.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Dragon_Aer_Draco", "order": 64, "region": "Plane Shed", "diff": 20},
+    {"id": "cl-rose", "name": "Rose", "note": "The Rose can be found inside of a tipped over minecart inside of the mines. The mines are located between the Warehouses and Lighthouse.", "img": "img/collectibles/rose.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Rose", "order": 65, "region": "Mine Entrance", "diff": 40},
+    {"id": "cl-weird-shades", "name": "Weird Shades", "note": "The Weird Shades can be found on top of a smaller rock-based island in the area between the Observatory and the Bungalows.", "img": "img/collectibles/weird-shades.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Weird_Shades", "order": 66, "diff": 40},
+    {"id": "cl-golden-feather", "name": "Golden Feather", "note": "The Golden Feather can be found in Campsite B on Rock A (see: Points of Interest map). It is attached to the corners of one of the tents.", "img": "img/collectibles/golden-feather.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Golden_Feather", "order": 67, "region": "Campsite B", "diff": 20},
+    {"id": "cl-shark", "name": "Shark", "note": "The shark is located far off the coast of the Observatory, near the Volcano. While it is not within the Volcano, it is still close to the entrance. The Volcano can also be easy to locate as it periodically sends steam particles out of the water.", "img": "img/collectibles/shark.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shark", "order": 68, "region": "Volcano", "diff": 60},
+    {"id": "cl-botanist-hat", "name": "Botanist Hat", "note": "The Botanist Hat can be found by the observatory inside of the tent on top of a box.", "img": "img/collectibles/botanist-hat.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Botanist_Hat", "order": 69, "region": "Observatory", "diff": 20},
+    {"id": "cl-flamingo", "name": "Flamingo", "note": "The Flamingo can be found at the very top of the Lighthouse.", "img": "img/collectibles/flamingo.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Flamingo", "order": 70, "region": "Lighthouse", "diff": 20},
+    {"id": "cl-bananas", "name": "Bananas", "note": "The Bananas can be found by the Radio Tower on the fence with vines on it.", "img": "img/collectibles/bananas.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Bananas", "order": 71, "region": "Radio Tower", "diff": 20},
+    {"id": "cl-lie", "name": "Lie", "note": "The Lie is a collectible that can be found in Wing A of the Facility alongside some lab equipment.", "img": "img/collectibles/lie.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Lie_(Cake)", "order": 72, "region": "Facility", "diff": 60},
+    {"id": "cl-babo", "name": "Babo", "note": "Babo the weird-looking pig alien thing can be found at the Observatory hiding underneath a desk.", "img": "img/collectibles/babo.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Babo", "order": 73, "region": "Observatory", "diff": 40},
+    {"id": "cl-lollipop", "name": "Lollipop", "note": "The Lollipop is located behind the Shipwreck on the right side (facing the ship from the back), close to the opened crate that usually contains a weapon or item.", "img": "img/collectibles/lollipop.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Lollipop", "order": 74, "region": "Impact Zone", "diff": 20},
+    {"id": "cl-tourist-camera", "name": "Tourist Camera", "note": "The Tourist Camera is located below the Docks in an underwater cave. The entrance to the cave is below the water along the shoreline between the two wooden docks, although closer to one than the other. Diving Gear is recommended to obtain it.", "img": "img/collectibles/tourist-camera.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Tourist_Camera", "order": 75, "region": "Docks", "diff": 40},
+    {"id": "cl-ghost-dragon", "name": "Ghost Dragon", "note": "Ghost Dragon can be found on top the left-most statue in the entrance to Ape City.", "img": "img/collectibles/ghost-dragon.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ghost_Dragon", "order": 76, "region": "Ape City", "diff": 60},
+    {"id": "cl-old-photograph", "name": "Old Photograph", "note": "The Old Photograph can be found on a sand pile along the shore. It is a minuscule block that has a slight color difference to the sand. It will most likely be hard to spot. If the player goes to the beach adjacent to the Observatory, they will see a small cave.", "img": "img/collectibles/old-photograph.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Old_Photograph", "order": 77, "region": "Observatory", "diff": 20},
+    {"id": "cl-isle-postcard", "name": "Isle Postcard", "note": "The Isle Postcard can be found in one of the huts that are built with wood above the water. The Shovel can also be found on the shore beside the huts.", "img": "img/collectibles/isle-postcard.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Isle_Postcard", "order": 78, "region": "Bungalows", "diff": 20},
+    {"id": "cl-violet-guardia", "name": "Violet Guardia", "note": "Violet Guardian can be found at the Hangar hiding underneath the water tank. It may be difficult to spot due to the grass.", "img": "img/collectibles/violet-guardia.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Violet_Guardia", "order": 79, "region": "Hangar", "diff": 40},
+    {"id": "cl-teapot", "name": "Teapot", "note": "The Teapot is located on the top deck within the Cargo Ship.", "img": "img/collectibles/teapot.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Teapot", "order": 80, "region": "Cargo Ship", "diff": 20},
+    {"id": "cl-fish-man", "name": "Fish Man", "note": "Fish Man can be found near the Docks hiding by a pole under the house.", "img": "img/collectibles/fish-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Fish_Man", "order": 81, "region": "Docks", "diff": 20},
+    {"id": "cl-head", "name": "Head", "note": "The Head can be found hanging on a string of Lightbulbs at the Docks and can easily be mistaken for one.", "img": "img/collectibles/head.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Head", "order": 82, "region": "Docks", "diff": 20},
+    {"id": "cl-shovel", "name": "Shovel", "note": "The Shovel is a collectible found on the shore beside the huts above the water. The Isle Postcard can also be found in one of the huts.", "img": "img/collectibles/shovel.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Shovel", "order": 83, "region": "Bungalows", "diff": 20},
+    {"id": "cl-pink-bunny", "name": "Pink Bunny", "note": "The Pink Bunny is located underneath a set of pipes sticking out of the ground by the warehouses.", "img": "img/collectibles/pink-bunny.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Pink_Bunny", "order": 84, "region": "Warehouses", "diff": 20},
+    {"id": "cl-ape-man", "name": "Ape Man", "note": "Ape Man can be found hiding near the ship behind a tree. Due to his proximity to the ship, the player can find him soon after they spawn.", "img": "img/collectibles/ape-man.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Ape_Man", "order": 85, "region": "Impact Zone", "diff": 20},
+    {"id": "cl-pineapple", "name": "Pineapple", "note": "The pineapple is a collectible that can be found to the left of the bridge on the other side of the Observatory. It is under the water and slightly below the shore in the water, can be hard to spot if using low graphics as the water is not transparent.", "img": "img/collectibles/pineapple.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Pineapple", "order": 86, "diff": 20},
+    {"id": "cl-formidulosus", "name": "Formidulosus", "note": "Formidulosus can be found on a desk near the Upgrader.", "img": "img/collectibles/formidulosus.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Formidulosus", "order": 87, "region": "Lair", "diff": 60},
+    {"id": "cl-cool-coin", "name": "Cool Coin", "note": "Cool Coin can be found along the outer walkway of the Observatory.", "img": "img/collectibles/cool-coin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Cool_Coin", "order": 88, "region": "Observatory", "diff": 20},
+    {"id": "cl-plastic-crowbar", "name": "Plastic Crowbar", "note": "Plastic Crowbar can be found sticking out of a tree on top of Rock A.", "img": "img/collectibles/plastic-crowbar.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Plastic_Crowbar", "order": 89, "region": "Rock A", "diff": 40},
+    {"id": "cl-sombrero-cat", "name": "Sombrero Cat", "note": "Sombrero Cat can be found on one of the wood poles above the Hot Air Balloon.", "img": "img/collectibles/sombrero-cat.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Sombrero_Cat", "order": 90, "region": "Rock B", "diff": 60},
+    {"id": "cl-purple-pumpkin", "name": "Purple Pumpkin", "note": "Purple Pumpkin can be found on a pipe in the elevator room of the Impact Zone ship, adjacent to the Engine room.", "img": "img/collectibles/purple-pumpkin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Purple_Pumpkin", "order": 91, "region": "Impact Zone", "diff": 80},
+    {"id": "cl-rusty-globe", "name": "Rusty Globe", "note": "Rusty Globe can be found next to Blue Button on a rock located far within the Archipelago.", "img": "img/collectibles/rusty-globe.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Rusty_Globe", "order": 92, "region": "Archipelago", "diff": 20},
+    {"id": "cl-broken-compass", "name": "Broken Compass", "note": "Broken Compass can be found inside of the roof of the small building in the Military Camp on the mountainside facing the Hangar.", "img": "img/collectibles/broken-compass.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Broken_Compass", "order": 93, "region": "Military Camp", "diff": 40},
+    {"id": "cl-island-monster-doll", "name": "Island Monster Doll", "note": "Island Monster Doll can be found sitting on a chair in a secret room below the abandoned Greenhouse on the mountainside.", "img": "img/collectibles/island-monster-doll.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Island_Monster_Doll", "order": 94, "region": "Greenhouse", "diff": 20},
+    {"id": "cl-huge-pumpkin", "name": "Huge Pumpkin", "note": "Huge Pumpkin can be found in an abandoned Greenhouse on the mountainside.", "img": "img/collectibles/huge-pumpkin.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Huge_Pumpkin", "order": 95, "region": "Greenhouse", "diff": 20},
+    {"id": "cl-moai", "name": "Moai", "note": "Moai can be found in a tunnel travelling through upper portion of the Stone Ruins peninsula.", "img": "img/collectibles/moai.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Moai", "order": 96, "region": "Stone Ruins", "diff": 60},
+    {"id": "cl-walter", "name": "Walter", "note": "Walter can be found in a tiny cave at the top of the waterfall in the portion of the caves with the guaranteed Tier 2 Keycard spawn and Guard Rifle. A Line Launcher is required to reach it.", "img": "img/collectibles/walter.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Walter", "order": 97, "region": "Ruined Falls", "diff": 60},
+    {"id": "cl-mouthwash", "name": "Mouthwash", "note": "Mouthwashcan be found at the top-most portion of the main Central Reservoir room.", "img": "img/collectibles/mouthwash.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Mouthwash", "order": 98, "region": "Central Reservoir", "diff": 60},
+    {"id": "cl-timer", "name": "Timer", "note": "Timer can be found along the shoreline between Spider's Perch and Impact Coastline. Additionally, the Timer visually counts up from 0 to 60 seconds at the start of the game and disappears after it reaches 60 seconds.", "img": "img/collectibles/timer.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Timer", "order": 60, "diff": 40}
   ]},
   { tab: "Lost Files", items: [
     {"id": "lf-journal-boat-escape", "name": "Journal: Boat Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-boat-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Boat_Escape", "order": 1, "sec": "Hints"},
@@ -437,78 +475,78 @@ const DATA = [
   ]},
   { tab: "Titles", items: [
     {"id": "tt-island-novice", "name": "Island Novice", "note": "Complete the tutorial.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 1},
-    {"id": "tt-island-librarian", "name": "Island Librarian", "note": "Obtain all of the Lost Files.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80, "order": 2},
+    {"id": "tt-island-librarian", "name": "Island Librarian", "note": "Obtain all of the Lost Files.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80, "order": 2, "needs": ["bd-the-librarian"]},
     {"id": "tt-island-survivor", "name": "Island Survivor", "note": "Escape the Island using any of the escapes.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 3},
     {"id": "tt-island-escapist", "name": "Island Escapist", "note": "Escape the Island using 2 different escapes.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 4},
-    {"id": "tt-island-operator", "name": "Island Operator", "note": "Activate an Assistant Drone for the first time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 5},
-    {"id": "tt-island-maintenance", "name": "Island Maintenance", "note": "Place 5 Fuses in the Generators for a total of 6.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 6},
-    {"id": "tt-island-diver", "name": "Island Diver", "note": "Use up 2,000 units of oxygen with the Diving Gear in one match.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 7},
+    {"id": "tt-island-operator", "name": "Island Operator", "note": "Activate an Assistant Drone for the first time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 5, "needs": ["bd-the-companion"]},
+    {"id": "tt-island-maintenance", "name": "Island Maintenance", "note": "Place 5 Fuses in the Generators for a total of 6.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 6, "needs": ["bd-the-power"]},
+    {"id": "tt-island-diver", "name": "Island Diver", "note": "Use up 2,000 units of oxygen with the Diving Gear in one match.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 7, "needs": ["bd-the-diver"]},
     {"id": "tt-island-sentinel", "name": "Island Sentinel", "note": "Survive an attack from the Monster, once during the day and once during the night.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 8},
-    {"id": "tt-island-tank", "name": "Island Tank", "note": "Have a Shield Pack, Ballistic Shield, and Ballistic Vest in the inventory at the same time. Due to the weight limit, the Vest must be upgraded.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 9},
-    {"id": "tt-island-bait", "name": "Island Bait", "note": "Die to the Sea Leviathan.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 10},
-    {"id": "tt-island-investigator", "name": "Island Investigator", "note": "Stand under both a Healing Cloud's and a Rain Cloud's area of effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 11},
-    {"id": "tt-island-technician", "name": "Island Technician", "note": "Place down an Automated Turret.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 12},
-    {"id": "tt-island-squid", "name": "Island Squid", "note": "Equip a Squid Scooter.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 13},
-    {"id": "tt-island-modifier", "name": "Island Modifier", "note": "Play with 10 or more Modifiers active at the same time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 14},
-    {"id": "tt-island-transporter", "name": "Island Transporter", "note": "Walk through the Teleporter Entrance item.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 15},
-    {"id": "tt-island-arachnophobe", "name": "Island Arachnophobe", "note": "Die to the Spider's Phase 2 fight during The Orbit II.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 16},
-    {"id": "tt-arcade-wizard", "name": "Arcade Wizard", "note": "Earn a score of at least 30,000 on the Arcade Machine in the Lobby.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 17},
-    {"id": "tt-island-explorer", "name": "Island Explorer", "note": "Enter Ape City once its entrance has been opened.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 18},
-    {"id": "tt-island-predator", "name": "Island Predator", "note": "Kill the first wave of the Mercenaries.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 19},
-    {"id": "tt-island-collector", "name": "Island Collector", "note": "Find 20 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 40, "order": 20},
-    {"id": "tt-island-master", "name": "Island Master", "note": "Escape the Island through The Air, The Sea and The Facility.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 21},
-    {"id": "tt-island-historian", "name": "Island Historian", "note": "Earn The Past and The Poster badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 20, "order": 22},
-    {"id": "tt-island-pig", "name": "Island Pig", "note": "Earn The Mirror and The Giver badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 40, "order": 23},
-    {"id": "tt-island-bargainer", "name": "Island Bargainer", "note": "Obtain the Jimmy P. Peanuts from the Cache.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 24},
-    {"id": "tt-island-carpenter", "name": "Island Carpenter", "note": "Build 30 separate barricades using Tool Bags. Upgraded barricades do not count as 2. The number counts towards all players in the match.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 25},
-    {"id": "tt-island-samurai", "name": "Island Samurai", "note": "Have 2 Steel Swords in the inventory at the same time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 26},
-    {"id": "tt-island-saboteur", "name": "Island Saboteur", "note": "Sabotage all 3 of the Parasites' armors.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 27},
-    {"id": "tt-island-engineer", "name": "Island Engineer", "note": "Activate all 3 Pylons.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 28},
-    {"id": "tt-island-daredevil", "name": "Island Daredevil", "note": "Die and have the player's ragdoll be flung a great distance. Recommended methods include Blue Mantis' crash or Tornadoes.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 29},
-    {"id": "tt-island-tribesman", "name": "Island Tribesman", "note": "Summon a wisp by standing on the rock hand near Villa Front wearing a Makeshift Cloak and holding a Torch, then follow it to its destination to receive an item. See the Scribed Rune Lost File.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 30},
-    {"id": "tt-island-fast", "name": "Island Fast", "note": "Have the effects of 4 different speed boosts applied at the same time; grants the Island Car modifier.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 31},
+    {"id": "tt-island-tank", "name": "Island Tank", "note": "Have a Shield Pack, Ballistic Shield, and Ballistic Vest in the inventory at the same time. Due to the weight limit, the Vest must be upgraded.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 9, "needs": ["bd-the-tank"]},
+    {"id": "tt-island-bait", "name": "Island Bait", "note": "Die to the Sea Leviathan.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 10, "needs": ["bd-the-guardian"]},
+    {"id": "tt-island-investigator", "name": "Island Investigator", "note": "Stand under both a Healing Cloud's and a Rain Cloud's area of effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 11, "needs": ["bd-the-drizzle"]},
+    {"id": "tt-island-technician", "name": "Island Technician", "note": "Place down an Automated Turret.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 12, "needs": ["bd-the-sentry"]},
+    {"id": "tt-island-squid", "name": "Island Squid", "note": "Equip a Squid Scooter.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 13, "needs": ["bd-the-scooter"]},
+    {"id": "tt-island-modifier", "name": "Island Modifier", "note": "Play with 10 or more Modifiers active at the same time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 14, "needs": ["bd-the-chaos"]},
+    {"id": "tt-island-transporter", "name": "Island Transporter", "note": "Walk through the Teleporter Entrance item.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 15, "needs": ["bd-the-transporter"]},
+    {"id": "tt-island-arachnophobe", "name": "Island Arachnophobe", "note": "Die to the Spider's Phase 2 fight during The Orbit II.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 16, "needs": ["bd-the-prey"]},
+    {"id": "tt-arcade-wizard", "name": "Arcade Wizard", "note": "Earn a score of at least 30,000 on the Arcade Machine in the Lobby.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 17, "needs": ["bd-the-wizard"]},
+    {"id": "tt-island-explorer", "name": "Island Explorer", "note": "Enter Ape City once its entrance has been opened.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 18, "needs": ["bd-the-explorer"]},
+    {"id": "tt-island-predator", "name": "Island Predator", "note": "Kill the first wave of the Mercenaries.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 19, "needs": ["bd-the-predator"]},
+    {"id": "tt-island-collector", "name": "Island Collector", "note": "Find 20 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 40, "order": 20, "needs": ["bd-the-collector"]},
+    {"id": "tt-island-master", "name": "Island Master", "note": "Escape the Island through The Air, The Sea and The Facility.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 21, "needs": ["bd-the-air", "bd-the-sea", "bd-the-facility"]},
+    {"id": "tt-island-historian", "name": "Island Historian", "note": "Earn The Past and The Poster badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 20, "order": 22, "needs": ["bd-the-past", "bd-the-poster"]},
+    {"id": "tt-island-pig", "name": "Island Pig", "note": "Earn The Mirror and The Giver badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 40, "order": 23, "needs": ["bd-the-mirror", "bd-the-giver"]},
+    {"id": "tt-island-bargainer", "name": "Island Bargainer", "note": "Obtain the Jimmy P. Peanuts from the Cache.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 24, "needs": ["bd-the-cache"]},
+    {"id": "tt-island-carpenter", "name": "Island Carpenter", "note": "Build 30 separate barricades using Tool Bags. Upgraded barricades do not count as 2. The number counts towards all players in the match.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 25, "needs": ["bd-the-builder"]},
+    {"id": "tt-island-samurai", "name": "Island Samurai", "note": "Have 2 Steel Swords in the inventory at the same time.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 26, "needs": ["bd-the-swordsman"]},
+    {"id": "tt-island-saboteur", "name": "Island Saboteur", "note": "Sabotage all 3 of the Parasites' armors.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 27, "needs": ["bd-the-sabotage"]},
+    {"id": "tt-island-engineer", "name": "Island Engineer", "note": "Activate all 3 Pylons.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 28, "needs": ["bd-the-pylons"]},
+    {"id": "tt-island-daredevil", "name": "Island Daredevil", "note": "Die and have the player's ragdoll be flung a great distance. Recommended methods include Blue Mantis' crash or Tornadoes.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 29, "needs": ["bd-the-launch"]},
+    {"id": "tt-island-tribesman", "name": "Island Tribesman", "note": "Summon a wisp by standing on the rock hand near Villa Front wearing a Makeshift Cloak and holding a Torch, then follow it to its destination to receive an item. See the Scribed Rune Lost File.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 30, "needs": ["bd-the-spirits"]},
+    {"id": "tt-island-fast", "name": "Island Fast", "note": "Have the effects of 4 different speed boosts applied at the same time; grants the Island Car modifier.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 31, "needs": ["bd-the-fast"]},
     {"id": "tt-island-hacker", "name": "Island Hacker", "note": "Unlock a Level 4 Secured Crate using the Master Bypass Console. (No longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "gameplay", "order": 32},
-    {"id": "tt-island-bypasser", "name": "Island Bypasser", "note": "Unlock a Level 4 Secured Crate using the Master Bypass Console.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 33},
-    {"id": "tt-island-smore", "name": "Island Smore", "note": "Sit at a Campfire while having the Afterburn Status Effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 34},
-    {"id": "tt-island-slow", "name": "Island Slow", "note": "Fail to reach the ship on time during the escape sequence of The Orbit II.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 35},
-    {"id": "tt-island-specter", "name": "Island Specter", "note": "Complete the puzzle that unlocks the Invisible Pack, which is located in the Secret Cave and requires the 3 Marble Pieces.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 36},
-    {"id": "tt-island-biologist", "name": "Island Biologist", "note": "View all 3 Serpents: the Sea Leviathan, Dragon and Snake through Binoculars. A sound will play when a Serpent has been properly viewed. Viewing the Leviathan in the Facility with Binoculars will not register as viewing it - it must be caught jumping out of the water.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 37},
-    {"id": "tt-island-mole", "name": "Island Mole", "note": "Activate every lever in the caves.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 38},
-    {"id": "tt-island-astronomer", "name": "Island Astronomer", "note": "Complete The Orbit I by the end of Day 2.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 39},
-    {"id": "tt-island-champion", "name": "Island Champion", "note": "Kill the second wave of the Mercenaries. (No longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "gameplay", "order": 40},
-    {"id": "tt-true-champion", "name": "True Champion", "note": "Kill the second wave of the Mercenaries.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 41},
-    {"id": "tt-truth-seeker", "name": "Truth Seeker", "note": "Complete The Truth.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 42},
-    {"id": "tt-island-hoarder", "name": "Island Hoarder", "note": "Find 40 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 60, "order": 43},
-    {"id": "tt-the-witness", "name": "The Witness", "note": "Get killed by Unknown, who appears after becoming corrupted.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 44},
+    {"id": "tt-island-bypasser", "name": "Island Bypasser", "note": "Unlock a Level 4 Secured Crate using the Master Bypass Console.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 33, "needs": ["bd-the-persistent"]},
+    {"id": "tt-island-smore", "name": "Island Smore", "note": "Sit at a Campfire while having the Afterburn Status Effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 34, "needs": ["bd-the-irony"]},
+    {"id": "tt-island-slow", "name": "Island Slow", "note": "Fail to reach the ship on time during the escape sequence of The Orbit II.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 35, "needs": ["bd-the-slow"]},
+    {"id": "tt-island-specter", "name": "Island Specter", "note": "Complete the puzzle that unlocks the Invisible Pack, which is located in the Secret Cave and requires the 3 Marble Pieces.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 36, "needs": ["bd-the-hidden"]},
+    {"id": "tt-island-biologist", "name": "Island Biologist", "note": "View all 3 Serpents: the Sea Leviathan, Dragon and Snake through Binoculars. A sound will play when a Serpent has been properly viewed. Viewing the Leviathan in the Facility with Binoculars will not register as viewing it - it must be caught jumping out of the water.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 37, "needs": ["bd-the-great-beasts"]},
+    {"id": "tt-island-mole", "name": "Island Mole", "note": "Activate every lever in the caves.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 38, "needs": ["bd-the-mole"]},
+    {"id": "tt-island-astronomer", "name": "Island Astronomer", "note": "Complete The Orbit I by the end of Day 2.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 39, "needs": ["bd-the-replay"]},
+    {"id": "tt-island-champion", "name": "Island Champion", "note": "Kill the second wave of the Mercenaries. (No longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "gameplay", "order": 40, "needs": ["bd-the-champion"]},
+    {"id": "tt-true-champion", "name": "True Champion", "note": "Kill the second wave of the Mercenaries.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 41, "needs": ["bd-the-true-champion"]},
+    {"id": "tt-truth-seeker", "name": "Truth Seeker", "note": "Complete The Truth.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 42, "needs": ["bd-the-truth"]},
+    {"id": "tt-island-hoarder", "name": "Island Hoarder", "note": "Find 40 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 60, "order": 43, "needs": ["bd-the-hoarder"]},
+    {"id": "tt-the-witness", "name": "The Witness", "note": "Get killed by Unknown, who appears after becoming corrupted.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 40, "order": 44, "needs": ["bd-unknown"]},
     {"id": "tt-island-rampager", "name": "Island Rampager", "note": "Obtain the Rampager badge by getting five kills in a row without dying in the game Arsenal.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "crossgame", "diff": 60, "order": 45},
     {"id": "tt-island-fireman", "name": "Island Fireman", "note": "Obtain The True Truth badge by completing the game Isletale.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "crossgame", "diff": 80, "order": 46},
     {"id": "tt-island-partygoer", "name": "Island Partygoer", "note": "Obtain the True Partygoer badge by collecting every other badge in the game Badorkbee Party Place. (Temporarily unobtainable due to renovations)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "temporariamente indisponível", "kind": "crossgame", "order": 47},
-    {"id": "tt-island-grandmaster", "name": "Island Grandmaster", "note": "Obtain the following titles: \"Island Master\", \"Island Predator\", and \"Island Collector\".", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 48},
-    {"id": "tt-island-fisherman", "name": "Island Fisherman", "note": "Receive a Tier 4 item while fishing. The center of the Grand Lake is recommended for this badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 49},
-    {"id": "tt-island-vanguard", "name": "Island Vanguard", "note": "Complete the Hangar's Fuel Pump refuelling process while it has received less than 100 HP worth of damage.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 50},
-    {"id": "tt-the-unifier", "name": "The Unifier", "note": "Reunite Blue Mantis and the Dragon by using the Mantis Remote in front of the Dragon in Ape City.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 51},
-    {"id": "tt-island-excavator", "name": "Island Excavator", "note": "Find 60 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80, "order": 52},
-    {"id": "tt-island-spelunker", "name": "Island Spelunker", "note": "Find 90 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80, "order": 53},
-    {"id": "tt-the-tormented", "name": "The Tormented", "note": "Earn The Robot, The Eyes, Ṳ̵̼͕̱̪̻N̝͕͉K̵Ṉ̛̹O̮̜̪͕͙W͞N̼̤̺, The Stranger, The Launch, The Mirror, The Giver, The Reset, The Prey and The Collapse badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 54},
-    {"id": "tt-pest-control", "name": "Pest Control", "note": "Earn The Exterminator, The Parasites and The Fallen badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 55},
-    {"id": "tt-escape-artist", "name": "Escape Artist", "note": "Perform every possible escape: The Air, The Sea, The Facility, The Truth, The Balloon, The Feathered, The Hangar, The Orbit and The Reset badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 56},
-    {"id": "tt-island-musician", "name": "Island Musician", "note": "Play all 3 ancient instruments: the Flute, Drums and Pipa with 2 other players at the same time to receive the Harmonized Status Effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 57},
-    {"id": "tt-island-necromancer", "name": "Island Necromancer", "note": "Earn The Fungus, The Possessed and The Abnormal badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 60, "order": 58},
-    {"id": "tt-orbit-evacuee", "name": "Orbit Evacuee", "note": "Earn The Orbit II badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 59},
-    {"id": "tt-weapons-master", "name": "Weapons Master", "note": "Earn The Tracker, The Hitman, The Hunter, The Ace, The Swatted, The Airborne and The Swordsman badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 60, "order": 60},
-    {"id": "tt-umbral-astronaut", "name": "Umbral Astronaut", "note": "Earn all Orbit II badges: The Orbit II, The Unscathed, The Army, The Deserter and The Prey.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 61},
-    {"id": "tt-walking-calamity", "name": "Walking Calamity", "note": "Obtain the following: \"Weapons Master\" title + The Army, The Possessed, The Predator, The True Champion, The Corrupted, The Fallen, The Parasites, The Exterminator, The Orbit II, The Abnormal, The Hangar and The Truth badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 62},
-    {"id": "tt-island-legend-s1", "name": "Island Legend [★]", "note": "Obtain the following: \"Island Grandmaster\" title + The Truth badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 63},
-    {"id": "tt-island-legend-s2", "name": "Island Legend [★★]", "note": "Obtain the following: \"Island Legend [★]\" title + The Explorer, The Persistent, True Champion, The Hoarder, and The Sabotage badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 64},
-    {"id": "tt-island-legend-s3", "name": "Island Legend [★★★]", "note": "Obtain the following: \"Island Legend [★★]\" title + Ṳ̵̼͕̱̪̻N̝͕͉K̵Ṉ̛̹O̮̜̪͕͙W͞N̼̤̺, The Accumulator, The Hangar and The Pylons badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 65},
-    {"id": "tt-island-legend-s4", "name": "Island Legend [★★★★]", "note": "Obtain the following: \"Island Legend [★★★]\" title + The Fortress, The Orbit, The Spelunker and The Exterminator badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 66},
+    {"id": "tt-island-grandmaster", "name": "Island Grandmaster", "note": "Obtain the following titles: \"Island Master\", \"Island Predator\", and \"Island Collector\".", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 48, "needs": ["tt-island-master", "tt-island-predator", "tt-island-collector"]},
+    {"id": "tt-island-fisherman", "name": "Island Fisherman", "note": "Receive a Tier 4 item while fishing. The center of the Grand Lake is recommended for this badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 49, "needs": ["bd-the-catch"]},
+    {"id": "tt-island-vanguard", "name": "Island Vanguard", "note": "Complete the Hangar's Fuel Pump refuelling process while it has received less than 100 HP worth of damage.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 50, "needs": ["bd-the-fortress"]},
+    {"id": "tt-the-unifier", "name": "The Unifier", "note": "Reunite Blue Mantis and the Dragon by using the Mantis Remote in front of the Dragon in Ape City.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 51, "needs": ["bd-the-reunion"]},
+    {"id": "tt-island-excavator", "name": "Island Excavator", "note": "Find 60 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80, "order": 52, "needs": ["bd-the-accumulator"]},
+    {"id": "tt-island-spelunker", "name": "Island Spelunker", "note": "Find 90 Collectibles.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "collect", "diff": 80, "order": 53, "needs": ["bd-the-spelunker"]},
+    {"id": "tt-the-tormented", "name": "The Tormented", "note": "Earn The Robot, The Eyes, Ṳ̵̼͕̱̪̻N̝͕͉K̵Ṉ̛̹O̮̜̪͕͙W͞N̼̤̺, The Stranger, The Launch, The Mirror, The Giver, The Reset, The Prey and The Collapse badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 54, "needs": ["bd-the-robot", "bd-the-eyes", "bd-unknown", "bd-the-stranger", "bd-the-launch", "bd-the-mirror", "bd-the-giver", "bd-the-reset", "bd-the-prey", "bd-the-collapse"]},
+    {"id": "tt-pest-control", "name": "Pest Control", "note": "Earn The Exterminator, The Parasites and The Fallen badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 55, "needs": ["bd-the-exterminator", "bd-the-parasites", "bd-the-fallen"]},
+    {"id": "tt-escape-artist", "name": "Escape Artist", "note": "Perform every possible escape: The Air, The Sea, The Facility, The Truth, The Balloon, The Feathered, The Hangar, The Orbit and The Reset badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 56, "needs": ["bd-the-air", "bd-the-sea", "bd-the-facility", "bd-the-truth", "bd-the-balloon", "bd-the-feathered", "bd-the-hangar", "bd-the-orbit", "bd-the-reset"]},
+    {"id": "tt-island-musician", "name": "Island Musician", "note": "Play all 3 ancient instruments: the Flute, Drums and Pipa with 2 other players at the same time to receive the Harmonized Status Effect.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 60, "order": 57, "needs": ["bd-the-harmony"]},
+    {"id": "tt-island-necromancer", "name": "Island Necromancer", "note": "Earn The Fungus, The Possessed and The Abnormal badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 60, "order": 58, "needs": ["bd-the-fungus", "bd-the-possessed", "bd-the-abnormal"]},
+    {"id": "tt-orbit-evacuee", "name": "Orbit Evacuee", "note": "Earn The Orbit II badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 59, "needs": ["bd-the-orbit-ii"]},
+    {"id": "tt-weapons-master", "name": "Weapons Master", "note": "Earn The Tracker, The Hitman, The Hunter, The Ace, The Swatted, The Airborne and The Swordsman badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 60, "order": 60, "needs": ["bd-the-tracker", "bd-the-hitman", "bd-the-hunter", "bd-the-ace", "bd-the-swatted", "bd-the-airborne", "bd-the-swordsman"]},
+    {"id": "tt-umbral-astronaut", "name": "Umbral Astronaut", "note": "Earn all Orbit II badges: The Orbit II, The Unscathed, The Army, The Deserter and The Prey.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "badges", "diff": 80, "order": 61, "needs": ["bd-the-orbit-ii", "bd-the-unscathed", "bd-the-army", "bd-the-deserter", "bd-the-prey"]},
+    {"id": "tt-walking-calamity", "name": "Walking Calamity", "note": "Obtain the following: \"Weapons Master\" title + The Army, The Possessed, The Predator, The True Champion, The Corrupted, The Fallen, The Parasites, The Exterminator, The Orbit II, The Abnormal, The Hangar and The Truth badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 62, "needs": ["tt-weapons-master", "bd-the-army", "bd-the-possessed", "bd-the-predator", "bd-the-true-champion", "bd-the-corrupted", "bd-the-fallen", "bd-the-parasites", "bd-the-exterminator", "bd-the-orbit-ii", "bd-the-abnormal", "bd-the-hangar", "bd-the-truth"]},
+    {"id": "tt-island-legend-s1", "name": "Island Legend [★]", "note": "Obtain the following: \"Island Grandmaster\" title + The Truth badge.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 63, "needs": ["tt-island-grandmaster", "bd-the-truth"]},
+    {"id": "tt-island-legend-s2", "name": "Island Legend [★★]", "note": "Obtain the following: \"Island Legend [★]\" title + The Explorer, The Persistent, True Champion, The Hoarder, and The Sabotage badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 64, "needs": ["tt-island-legend-s1", "bd-the-explorer", "bd-the-persistent", "bd-the-true-champion", "bd-the-hoarder", "bd-the-sabotage"]},
+    {"id": "tt-island-legend-s3", "name": "Island Legend [★★★]", "note": "Obtain the following: \"Island Legend [★★]\" title + Ṳ̵̼͕̱̪̻N̝͕͉K̵Ṉ̛̹O̮̜̪͕͙W͞N̼̤̺, The Accumulator, The Hangar and The Pylons badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 65, "needs": ["tt-island-legend-s2", "bd-unknown", "bd-the-accumulator", "bd-the-hangar", "bd-the-pylons"]},
+    {"id": "tt-island-legend-s4", "name": "Island Legend [★★★★]", "note": "Obtain the following: \"Island Legend [★★★]\" title + The Fortress, The Orbit, The Spelunker and The Exterminator badges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "legend", "diff": 80, "order": 66, "needs": ["tt-island-legend-s3", "bd-the-fortress", "bd-the-orbit", "bd-the-spelunker", "bd-the-exterminator"]},
     {"id": "tt-extinguisher-s3", "name": "Extinguisher [★★★]", "note": "Awarded to all winners of the Isletale contest. (Contest over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 67},
-    {"id": "tt-island-fool-s3", "name": "Island Fool [★★★]", "note": "Awarded to all winners of the 2022 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 68},
-    {"id": "tt-ohislean-s3", "name": "Ohislean [★★★]", "note": "Awarded to all winners of the 2023 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 69},
-    {"id": "tt-ohislean-biker-s3", "name": "Ohislean Biker [★★★]", "note": "Awarded to all winners of the 2024 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 70},
-    {"id": "tt-island-freezer-s3", "name": "Island Freezer [★★★]", "note": "Awarded to all winners of the 2022 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 71},
-    {"id": "tt-jolly-s3", "name": "Jolly [★★★]", "note": "Awarded to all winners of the 2023 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 72},
-    {"id": "tt-icicle-s3", "name": "Icicle [★★★]", "note": "Awarded to all winners of the 2025 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 73},
+    {"id": "tt-island-fool-s3", "name": "Island Fool [★★★]", "note": "Awarded to all winners of the 2022 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 68, "needs": ["bd-the-stupid-island"]},
+    {"id": "tt-ohislean-s3", "name": "Ohislean [★★★]", "note": "Awarded to all winners of the 2023 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 69, "needs": ["bd-ohisle"]},
+    {"id": "tt-ohislean-biker-s3", "name": "Ohislean Biker [★★★]", "note": "Awarded to all winners of the 2024 April Fool's event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 70, "needs": ["bd-ohisle-2"]},
+    {"id": "tt-island-freezer-s3", "name": "Island Freezer [★★★]", "note": "Awarded to all winners of the 2022 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 71, "needs": ["bd-the-ticket"]},
+    {"id": "tt-jolly-s3", "name": "Jolly [★★★]", "note": "Awarded to all winners of the 2023 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 72, "needs": ["bd-the-ticket-two"]},
+    {"id": "tt-icicle-s3", "name": "Icicle [★★★]", "note": "Awarded to all winners of the 2025 Winter event. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 73, "needs": ["bd-the-ticket-three"]},
     {"id": "tt-waning-crescent", "name": "Waning Crescent [🌙]", "note": "Awarded to the highest scoring participants of the 2026 Docks Defense Contest. (Event over, no longer obtainable)", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "não obtível mais", "kind": "event", "order": 74},
     {"id": "tt-godlike-s5", "name": "Godlike [★★★★★]", "note": "Awarded to a handful of players for being the first to complete various difficult challenges.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "gone": true, "tag": "especial / não obtível", "kind": "legend", "order": 75},
     {"id": "tt-island-sniper", "name": "Island Sniper", "note": "Kill Sniper with a Scoped Rifle, Heavy Rifle, or a Sniper Rifle right after evading his shot.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 80, "order": 76},
@@ -680,7 +718,7 @@ $("#list").addEventListener("change", e => {
 
 const snap = () => { try { localStorage.setItem("isle-undo", JSON.stringify({ state, acked: P.acked, equipped: P.equipped })); } catch (e) {} };
 const cmds = {
-  help: () => out("tab <nome>   troca de aba (all, badges, collectibles, lostfiles, titles)\nfind <texto> filtra itens da aba\nclear        limpa filtro\nexport       copia seu progresso (JSON)\nimport       cola progresso salvo\nreset        apaga progresso e títulos\ngreenlit     marca tudo que é obtível (undo desfaz)\nundo         desfaz o último greenlit/reset\noverride unlock  libera marcar itens não obtíveis (override lock trava)\nnick <nome>  define o nome de exibição na mão\nuser <nome>  troca o nome (e busca o avatar do Roblox)\navatar       busca o avatar de novo"),
+  help: () => out("tab <nome>   troca de aba (all, badges, collectibles, lostfiles, titles)\nfind <texto> filtra itens da aba\nclear        limpa filtro\nexport       copia seu progresso (JSON)\nimport       cola progresso salvo\nreset        apaga progresso e títulos\ngreenlit     marca tudo que é obtível (undo desfaz)\nundo         desfaz o último greenlit/reset\noverride unlock  libera marcar itens não obtíveis (override lock trava)\nnick <nome>  define o nome de exibição na mão\nexecute <schematics|island>  explorador de arquivos / mapa interativo\nuser <nome>  troca o nome (e busca o avatar do Roblox)\navatar       busca o avatar de novo"),
   clear: () => { filter = ""; render(); out("filtro limpo."); },
   export: () => { const s = JSON.stringify(state); navigator.clipboard?.writeText(s).then(() => out("progresso copiado.")).catch(() => out(s)); },
   import: () => { const s = prompt("Cole o JSON do progresso:"); if (!s) return; try { state = JSON.parse(s); save(); render(); out("importado."); checkPromos(); } catch (e) { out("erro: JSON inválido."); } },
@@ -702,6 +740,12 @@ $("#in").addEventListener("keydown", e => {
     else if (a === "unlock") { OVR = P.override = true; savePlayer(); render(); out("override ativado: itens não obtíveis agora podem ser marcados (não contam no 100%). Digite override lock para travar."); }
     else if (a === "lock") { OVR = P.override = false; savePlayer(); render(); out("override desativado."); }
     else out("uso: override unlock | override lock");
+  }
+  else if (c === "execute") {
+    const a = (r[0] || "").toLowerCase();
+    if (a === "schematics") runScene("schematics", () => showView("schem"));
+    else if (a === "island") runScene("island", () => showView("island"));
+    else out("uso: execute schematics | execute island");
   }
   else if (c === "find") { filter = r.join(" ").toLowerCase(); render(); out(`filtro: "${filter}"`); }
   else if (cmds[c]) cmds[c]();
@@ -854,8 +898,25 @@ function announce(next) {   // popup de título novo; ao aceitar, o título pass
   const body = R.promo ? `Você foi promovido de<b>${esc(R.promo[0])} -> ${esc(R.promo[1])}</b>` : `Você desbloqueou o título${R.secret ? " secreto" : ""}<b>${esc(R.label)}</b>`;
   modal("Parabéns", body, [{ label: "aceitar", fn: () => { if (!P.acked.includes(next)) P.acked.push(next); P.equipped = next; savePlayer(); renderCard(); promoBusy = false; checkPromos(); } }]);
 }
+let titleQ = [];   // títulos da aba Titles destravados automaticamente (aguardando o aviso)
+function autoTitles() {   // título com "needs" (badges/títulos exigidos) é marcado sozinho quando todos estão marcados; repete até estabilizar (cadeias)
+  const t = DATA.find(x => x.tab === "Titles"); if (!t) return;
+  let any = false, again = true;
+  while (again) {
+    again = false;
+    t.items.forEach(i => { if (i.needs && i.needs.length && !state[i.id] && i.needs.every(id => state[id])) { state[i.id] = true; titleQ.push(i.id); again = any = true; } });
+  }
+  if (any) { save(); render(); }
+}
+function announceTitle(id) {
+  const it = DATA.flatMap(t => t.items).find(i => i.id === id);
+  promoBusy = true;
+  modal("Parabéns", `Você desbloqueou o título<b>${esc(it ? it.name : id)}</b>`, [{ label: "aceitar", fn: () => { promoBusy = false; checkPromos(); } }]);
+}
 function checkPromos() {
+  autoTitles();
   if (promoBusy || document.body.classList.contains("lock")) return;   // só depois da intro
+  if (titleQ.length) { announceTitle(titleQ.shift()); return; }
   const next = Object.keys(RANKS).find(k => k !== "prisoner" && !P.acked.includes(k) && RANKS[k].ok());
   if (next) announce(next);
 }
@@ -939,6 +1000,480 @@ $("#fxscr").addEventListener("click", () => { FX.crt = !FX.crt; applyFx(); });
 $("#fxglow").addEventListener("click", () => { FX.glow = !FX.glow; applyFx(); });
 $("#fxsnd").addEventListener("click", () => { FX.sound = FX.sound === false; applyFx(); });
 applyFx();
+
+/* ============ EXECUTE: cenas, explorador (schematics) e mapa (island) ============ */
+const hexr = n => Math.floor(Math.random() * 16 ** n).toString(16).toUpperCase().padStart(n, "0");
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const SCENES = {
+  schematics: {   // visual âmbar, estilo banco de dados
+    color: "#ffb000",
+    line: nm => {
+      const w = pick(["database", "documentation", "files", "records", "blueprints", "manifests", "catalog", "index", "archive", "schema"]), r = Math.random();
+      if (r < .1) return `B-CORP/ARCHIVE/${nm.toUpperCase()}  access.grant  ${hexr(8)}`;
+      if (r < .4) return `| ${hexr(6)} | ${w.padEnd(14)} | rev ${String(Math.floor(Math.random() * 40)).padStart(2, "0")} | ${(Math.random() * 900 + 10).toFixed(1).padStart(6)} KB | OK |`;
+      if (r < .7) return `SELECT * FROM ${w} WHERE owner='${nm}'; -- ${hexr(4)} rows`;
+      return `/b-corp/${w}/${hexr(4)}/${hexr(4)}.dat  ${hexr(10)}`;
+    },
+    read: (nm, n) => [`> B-CORP ACCESS DATABASE :: USER ${nm.toUpperCase()}`, `> CLEARANCE: ${(RANKS[P.equipped] || RANKS.prisoner).label.toUpperCase()}`, `> INDEX: ${n} DOCUMENTS FOUND`, `> OPENING ARCHIVE...`],
+    title: "B-CORP // SCHEMATICS ARCHIVE", bar: "carregando schematics and documents"
+  },
+  island: {   // visual ciano, estilo satélite/radar
+    color: "#4dd0e1",
+    line: nm => {
+      const w = pick(["satellite", "scan", "geo-location", "telemetry", "uplink", "sweep", "grid", "ephemeris", "orbit"]), r = Math.random();
+      const lat = (Math.random() * 180 - 90).toFixed(4), lon = (Math.random() * 360 - 180).toFixed(4);
+      if (r < .1) return `B-CORP//SAT-LINK  ${nm.toUpperCase()}  handshake ${hexr(8)}`;
+      if (r < .45) return `SAT-${String(Math.floor(Math.random() * 12) + 1).padStart(2, "0")}  LAT ${lat.padStart(9)}  LON ${lon.padStart(9)}  ALT ${(Math.random() * 400 + 300).toFixed(1)}km`;
+      if (r < .75) return `SCAN ${hexr(4)} ${"▒".repeat(Math.floor(Math.random() * 24))}${"░".repeat(Math.floor(Math.random() * 12))} ${w}`;
+      return `${w}.${hexr(3).toLowerCase()}  sig ${(-Math.random() * 60 - 40).toFixed(1)}dBm  ${hexr(10)}`;
+    },
+    read: nm => [`> B-CORP ORBITAL SURVEY :: USER ${nm.toUpperCase()}`, `> UPLINK SAT-07 ... LOCKED`, `> GEO-LOCATION: ISLAND`, `> SCAN READY`],
+    title: "B-CORP // ISLAND SURVEY", bar: "estabelecendo conexão com o satélite"
+  }
+};
+
+/* mesma animação do olho abrindo da intro; devolve uma função que cancela */
+function eyeOpen(eye, cl, done) {
+  const t0 = performance.now(), ease = x => 1 - Math.pow(1 - x, 3);
+  const prog = ms => ms < 240 ? .14 * ease(ms / 240) : ms < 460 ? .14 - .11 * ((ms - 240) / 220) : .03 + .97 * ease(Math.min(1, (ms - 460) / 1000));
+  const clip = p => {
+    const corner = 100 - 56 * p, apex = 112 - 147 * p, cy = 2 * apex - corner, pts = [];
+    for (let i = 0; i <= 24; i++) { const u = i / 24, k = 2 * u * (1 - u); pts.push(`${(u * 100).toFixed(1)}% ${(corner * (1 - k) + cy * k).toFixed(1)}%`); }
+    return `polygon(${pts.join(",")},100% 130%,0% 130%)`;
+  };
+  let raf = 0, tm = 0, stopped = false;
+  (function frame(now) {
+    if (stopped) return;
+    const ms = now - t0, p = prog(ms);
+    cl.style.opacity = String(Math.max(0, 1 - Math.max(0, p - .35) * 2.2));
+    if (ms < 1460) { eye.style.clipPath = clip(Math.min(p, .999)); raf = requestAnimationFrame(frame); return; }
+    eye.style.clipPath = "none"; cl.style.opacity = "0"; eye.style.filter = "drop-shadow(0 0 14px rgba(51,255,102,.6))";
+    tm = setTimeout(done, 250);
+  })(t0);
+  return () => { stopped = true; cancelAnimationFrame(raf); clearTimeout(tm); };
+}
+
+let sceneBusy = false;
+function runScene(kind, onDone) {
+  if (sceneBusy) return; sceneBusy = true;
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const S = SCENES[kind], nm = P.display || P.user || "USER", total = DATA.find(t => t.tab === "Lost Files").items.length;
+  const sc = document.createElement("div"); sc.className = "scene"; sc.style.setProperty("--sc", S.color);
+  sc.innerHTML = `<pre class="sdump"></pre><pre class="sread"></pre><div class="sstage" hidden><div class="ewrap"><div class="ec"></div><div class="eo"></div></div><div class="stxt"></div><div class="sbar"></div></div>`;
+  $("#screen").appendChild(sc);
+  const dump = sc.querySelector(".sdump"), rd = sc.querySelector(".sread"), stage = sc.querySelector(".sstage"), cl = sc.querySelector(".ec"), eye = sc.querySelector(".eo"), txt = sc.querySelector(".stxt"), bar = sc.querySelector(".sbar");
+  let ended = false, timers = [], ivs = [], stopEye = null;
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const every = (fn, ms) => { const i = setInterval(fn, ms); ivs.push(i); return i; };
+  const onKey = e => { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); e.stopPropagation(); end(); } };
+  function end() {   // fim da cena (ou pulou): abre a tela pedida
+    if (ended) return; ended = true;
+    timers.forEach(clearTimeout); ivs.forEach(clearInterval); if (stopEye) stopEye(); SND.termStop(true);
+    sc.removeEventListener("pointerdown", end); document.removeEventListener("keydown", onKey, true);
+    if (onDone) onDone();
+    sc.classList.add("gone"); setTimeout(() => { sc.remove(); sceneBusy = false; }, 600);
+  }
+  sc.addEventListener("pointerdown", end); document.addEventListener("keydown", onKey, true);
+  // 1) despejo rápido, ilegível
+  const lines = []; let n = 0; SND.termStart();
+  const iv1 = every(() => {
+    for (let k = 0; k < 3; k++) lines.push(S.line(nm));
+    if (lines.length > 70) lines.splice(0, lines.length - 70);
+    dump.textContent = lines.join("\n");
+    if (++n > 70) { clearInterval(iv1); SND.termStop(); readPhase(); }
+  }, 24);
+  // 2) poucas linhas legíveis
+  function readPhase() {
+    dump.style.opacity = ".12";
+    const msgs = S.read(nm, total); let li = 0, ci = 0; SND.termStart();
+    const iv2 = every(() => {
+      if (li >= msgs.length) { clearInterval(iv2); SND.termStop(); later(stagePhase, 450); return; }
+      ci++; rd.textContent = msgs.slice(0, li).join("\n") + (li ? "\n" : "") + msgs[li].slice(0, ci);
+      if (ci >= msgs[li].length) { li++; ci = 0; }
+    }, 12);
+  }
+  // 3) olho abrindo, título digitado e barra de carregamento
+  function stagePhase() {
+    dump.hidden = true; rd.hidden = true; stage.hidden = false;
+    later(() => { stopEye = eyeOpen(eye, cl, () => later(typePhase, 100)); }, 300);
+  }
+  function typePhase() {
+    let i = 0; SND.termStart();
+    const iv3 = every(() => { txt.textContent = S.title.slice(0, ++i) + "_"; if (i >= S.title.length) { clearInterval(iv3); txt.textContent = S.title + "_"; later(barPhase, 300); } }, 32);
+  }
+  function barPhase() {
+    const w = 30, dur = 1500, t0 = Date.now(), label = S.bar.toUpperCase();
+    const iv4 = every(() => {
+      const p = Math.min(1, (Date.now() - t0) / dur), f = Math.round(w * p);
+      bar.textContent = `${label}\n[${"#".repeat(f)}${".".repeat(w - f)}] ${Math.round(p * 100)}%`;
+      if (p >= 1) { clearInterval(iv4); SND.termStop(); later(end, 450); }
+    }, 40);
+  }
+}
+
+/* ---- telas: lista (checklist), schematics (explorador) e island (mapa) ---- */
+let view = "list";
+function showView(v) {
+  view = v;
+  $("#checklist").hidden = v !== "list"; $("#explorer").hidden = v !== "schem"; $("#island").hidden = v !== "island";
+  $("#hcmd").textContent = "isle@completionist:~$ " + (v === "schem" ? "./schematics --browse" : v === "island" ? "./island --map" : "./checklist --all");
+  $("#scr").scrollTop = 0; SND.tab();
+  if (v === "schem") { exPath = []; exFile = null; exRender(); }
+  if (v === "island") islandOpen();
+  if (v === "list") render();
+}
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape" || view === "list" || sceneBusy || !$("#modal").hidden) return;
+  if (view === "island" && mapEsc()) return;
+  showView("list");
+});
+
+/* ---- schematics: explorador de arquivos ---- */
+const SCHEM_FOLDERS = ["Journals", "Schematics", "Reports", "Found", "Recordings", "???"];
+/* pasta de cada lost file (os diários vão para Journals automaticamente; o que não estiver aqui cai em Found) */
+const SCHEM_MAP = {
+  "Parasite Armor Plan": "Schematics", "Island Map": "Schematics", "Unknown Map": "Schematics", "The Obscura Seal": "Schematics", "Scribed Rune": "Schematics",
+  "Security Log: Prisoner Transfer": "Reports", "Excavation Report": "Reports", "Final Inspections": "Reports", "Project TOMB": "Reports", "Subterranean Survey Team": "Reports", "Mutated Cave": "Reports", "Bug Talk": "Reports", "The Old Warehouse #1": "Reports", "The Old Warehouse #2": "Reports", "The Old Warehouse #3": "Reports",
+  "Guard's Recording #1": "Recordings", "Guard's Recording #2": "Recordings",
+  "The Beetle Mutation": "???", "Friction": "???", "Rebel, Rebel": "???"
+};
+const schemFolder = it => it.name.startsWith("Journal: ") ? "Journals" : (SCHEM_MAP[it.name] || "Found");
+let exPath = [], exFile = null;
+const lfItems = () => DATA.find(t => t.tab === "Lost Files").items;
+const imgsOf = it => (it.imgs || [it.img]).filter(Boolean);
+function exList() {
+  const all = lfItems(), p = exPath;
+  if (!p.length) return { dirs: SCHEM_FOLDERS.map(f => ({ name: f, n: all.filter(i => schemFolder(i) === f).length })), files: [] };
+  const inF = all.filter(i => schemFolder(i) === p[0]).sort((a, b) => byName(a.name, b.name));
+  if (p[0] === "Journals" && p.length === 1) return { dirs: inF.map(i => ({ name: i.name.replace("Journal: ", ""), n: imgsOf(i).length })), files: [] };
+  if (p[0] === "Journals") { const it = inF.find(i => i.name === "Journal: " + p[1]); return { dirs: [], files: it ? imgsOf(it).map((img, k) => ({ name: `${p[1]} — foto ${k + 1}`, img, item: it })) : [] }; }
+  return { dirs: [], files: inF.map(i => ({ name: i.name, img: i.img, item: i })) };
+}
+function exRender() {
+  const path = "B-CORP:/schematics" + exPath.map(x => "/" + x).join("") + (exFile ? "/" + exFile.name : "");
+  let h = `<div class="vbar"><button class="vbtn" data-ex="exit">← sair</button><button class="vbtn" data-ex="up"${exPath.length || exFile ? "" : " disabled"}>↑ voltar</button><span class="expath">${esc(path)}</span></div>`;
+  if (exFile) {
+    const it = exFile.item;
+    h += `<div class="exv"><div class="pic">${exFile.img ? `<img src="${esc(exFile.img)}" alt="" data-ex="zoom" title="clique para ampliar">` : ""}</div>` +
+      `<div><b class="ac">${esc(it.name)}</b>${it.region ? ` <span style="color:${rkind(it.region).color}">[${esc(it.region)}]</span>` : ""}${it.gone ? ` <span class="warn">[não obtível]</span>` : ""}</div>` +
+      `<div class="dim">${esc(it.note)}</div><div>${it.src ? `<a href="${esc(it.src)}" target="_blank" rel="noopener">wiki ↗</a> · ` : ""}<label><input type="checkbox" data-exid="${esc(it.id)}" ${state[it.id] ? "checked" : ""}${it.gone && !OVR ? " disabled" : ""}> encontrado</label></div></div>`;
+  } else {
+    const L = exList();
+    h += L.dirs.map(d => `<button class="exrow" data-dir="${esc(d.name)}"><span class="dir">▸ [DIR]</span> ${esc(d.name)} <span class="dim">${d.n}</span></button>`).join("");
+    h += L.files.map((f, i) => `<button class="exrow" data-file="${i}"><img class="th" src="${esc(f.img)}" alt="" loading="lazy"><span>${esc(f.name)}</span>${state[f.item.id] ? '<span class="ac">✓</span>' : ""}</button>`).join("");
+    if (!L.dirs.length && !L.files.length) h += `<div class="dim" style="padding:12px 0">// vazio</div>`;
+  }
+  $("#explorer").innerHTML = h;
+}
+$("#explorer").addEventListener("click", e => {
+  const b = e.target.closest("[data-ex],[data-dir],[data-file]"); if (!b) return;
+  const d = b.dataset; SND.click();
+  if (d.ex === "exit") return showView("list");
+  if (d.ex === "up") { if (exFile) exFile = null; else exPath.pop(); return exRender(); }
+  if (d.ex === "zoom") { b.classList.toggle("z"); return; }
+  if (d.dir !== undefined) { exPath.push(d.dir); exRender(); }
+  else if (d.file !== undefined) { exFile = exList().files[+d.file]; exRender(); }
+});
+$("#explorer").addEventListener("change", e => {
+  const id = e.target.dataset.exid; if (!id) return;
+  state[id] = e.target.checked; save(); render(); exRender(); checkPromos();
+});
+
+/* ---- island: mapa interativo ---- */
+const MAP_IMG = "img/island-map.webp", MAP_W = 1000, MAP_H = 787;
+const MLAYERS = { loc: { label: "locations", color: "#ff5d5d", shape: "c" }, lf: { label: "lost files", color: "#ffd54a", shape: "d" }, col: { label: "collectibles", color: "#ff7ab8", shape: "s" } };
+/* Marcadores embutidos (edite aqui): { name, x, y, note, ref } — x e y em pixels do mapa (veja o HUD; Shift+clique copia a coordenada);
+   ref (opcional) = id de um item do checklist, para marcar como encontrado direto no mapa. Os 3 abaixo são só exemplos. */
+const BUILTIN = {
+  /* locations: os 51 pontos do mapa do jogo (círculo vermelho = GPS, losango roxo = misc: t:"misc"). Faltam os do subsolo (Facility, Sewers...). reg = nome da região do checklist, quando difere. */
+  loc: [
+    {"name": "Cliff Runway", "x": 307, "y": 171},
+    {"name": "Lair", "x": 346, "y": 164, "t": "misc"},
+    {"name": "Arches", "x": 623, "y": 164},
+    {"name": "Plane Shed", "x": 360, "y": 205},
+    {"name": "Docks", "x": 515, "y": 198},
+    {"name": "Cargo Ship", "x": 267, "y": 245},
+    {"name": "Grass Crossing", "x": 432, "y": 251, "note": "Aparece como Grass Crossings no mapa do jogo."},
+    {"name": "Bunker", "x": 498, "y": 252},
+    {"name": "The Depths", "x": 792, "y": 251},
+    {"name": "Archipelago", "x": 149, "y": 269},
+    {"name": "Lighthouse", "x": 305, "y": 279},
+    {"name": "North Enchanted Woods", "x": 433, "y": 299},
+    {"name": "Greenhouse", "x": 476, "y": 280},
+    {"name": "Ravine", "x": 568, "y": 264},
+    {"name": "Hidden Cave Entrance", "x": 580, "y": 294, "t": "misc", "reg": "Hidden Cave", "note": "Entrada da Hidden Cave."},
+    {"name": "Hangar", "x": 654, "y": 278},
+    {"name": "Mine Entrance", "x": 376, "y": 315},
+    {"name": "Radio Tower", "x": 494, "y": 318, "note": "Aparece como Radio Station no mapa do jogo."},
+    {"name": "Military Camp", "x": 605, "y": 346},
+    {"name": "East Hangar", "x": 725, "y": 328},
+    {"name": "Rock B", "x": 794, "y": 333},
+    {"name": "Warehouses", "x": 369, "y": 370},
+    {"name": "Campsite A", "x": 454, "y": 390},
+    {"name": "Mountain Top", "x": 551, "y": 352, "t": "misc"},
+    {"name": "East Enchanted Woods", "x": 628, "y": 364},
+    {"name": "Cove", "x": 105, "y": 397},
+    {"name": "Cursed Path", "x": 228, "y": 413},
+    {"name": "Watchtower", "x": 323, "y": 414},
+    {"name": "Dome", "x": 472, "y": 422},
+    {"name": "Plane Crash", "x": 566, "y": 402},
+    {"name": "Stone Ruins", "x": 673, "y": 410},
+    {"name": "Spider's Perch", "x": 102, "y": 472},
+    {"name": "Impact Zone", "x": 146, "y": 463},
+    {"name": "Rock Circle", "x": 217, "y": 468, "t": "misc", "note": "Aparece como Circle no mapa do jogo."},
+    {"name": "Grand Lake", "x": 330, "y": 466},
+    {"name": "Ruined Falls", "x": 439, "y": 445},
+    {"name": "Mountain Cave Entrance", "x": 480, "y": 481},
+    {"name": "Bungalows", "x": 644, "y": 466},
+    {"name": "Jungle", "x": 250, "y": 485},
+    {"name": "Bridge", "x": 483, "y": 525},
+    {"name": "[ REDACTED ]", "x": 542, "y": 526},
+    {"name": "Rock Pools", "x": 578, "y": 503},
+    {"name": "Campsite B", "x": 672, "y": 505},
+    {"name": "Rock A", "x": 725, "y": 525},
+    {"name": "Impact Coastline", "x": 153, "y": 555},
+    {"name": "Villa Front", "x": 235, "y": 544},
+    {"name": "Observatory Hill", "x": 418, "y": 558},
+    {"name": "Generator Shore", "x": 311, "y": 588},
+    {"name": "Generators", "x": 359, "y": 586},
+    {"name": "Observatory", "x": 465, "y": 589},
+    {"name": "Volcano", "x": 622, "y": 666}
+  ],
+  lf:  [{ name: "Parasite Armor Plan", x: 358, y: 173, ref: "lf-parasite-armor-plan", note: "Exemplo — edite BUILTIN.lf no código." }],
+  col: [{ name: "Ball of Hope", x: 334, y: 173, ref: "cl-ball-of-hope", note: "Exemplo — edite BUILTIN.col no código." }]
+};
+const MCOLORS = ["#ff4d4d", "#ffb000", "#ffd54a", "#33ff66", "#4dd0e1", "#5aa9ff", "#c792ea", "#ffffff"];
+const MTOOLS = [["pan", "mover"], ["pin", "pin"], ["route", "rota"], ["ruler", "régua"], ["pen", "marcador"], ["erase", "borracha"]];
+const MHINT = {
+  pan: "arraste para mover · roda do mouse = zoom · Shift+clique copia a coordenada",
+  pin: "clique no mapa para adicionar um pin com nome e nota",
+  route: "clique para adicionar pontos · Enter ou duplo clique conclui · Esc cancela",
+  ruler: "clique para medir (unidades relativas: a largura do mapa = 1000 u) · Esc limpa",
+  pen: "arraste para desenhar à mão livre",
+  erase: "clique ou arraste sobre pins, rotas e desenhos para apagar"
+};
+let PLAN = { pins: [], routes: [], strokes: [], v: 2 }; const PUNDO = [];
+/* planejamentos feitos no mapa antigo (sem "v") são convertidos para o mapa novo (escala 1.0977 + deslocamento) */
+const planUp = q => {
+  if (q.v === 2) return q;
+  const f = p => [p[0] * 1.0977 + 13.2, p[1] * 1.0977 + 65.9];
+  (q.pins || []).forEach(p => { const n = f([p.x, p.y]); p.x = n[0]; p.y = n[1]; });
+  (q.routes || []).forEach(r => { r.pts = r.pts.map(f); });
+  (q.strokes || []).forEach(r => { r.pts = r.pts.map(f); });
+  q.v = 2; return q;
+};
+try { const q = JSON.parse(localStorage.getItem("isle-plan-v1")); if (q) { PLAN = Object.assign(PLAN, planUp(q)); localStorage.setItem("isle-plan-v1", JSON.stringify(PLAN)); } } catch (e) {}
+const planSave = () => { try { localStorage.setItem("isle-plan-v1", JSON.stringify(PLAN)); } catch (e) {} };
+const planSnap = () => { PUNDO.push(JSON.stringify(PLAN)); if (PUNDO.length > 60) PUNDO.shift(); };
+const uid = () => Math.random().toString(36).slice(2, 9);
+const MV = { k: 1, tx: 0, ty: 0, tool: "pan", color: "#ff4d4d", w: 3, layers: { loc: true, lf: true, col: true, plan: true }, labels: true, route: null, ruler: [], edit: null, built: false };
+let mapRaf = 0;
+const mapSched = () => { if (!mapRaf) mapRaf = requestAnimationFrame(() => { mapRaf = 0; mapDraw(); }); };
+const dseg = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy; let t = l ? ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
+const dpoly = (p, pts) => pts.length < 2 ? Math.hypot(p[0] - pts[0][0], p[1] - pts[0][1]) : Math.min(...pts.slice(1).map((q, i) => dseg(p, pts[i], q)));
+const mfmt = d => `${(d * 1000 / MAP_W).toFixed(0)} u`;
+
+function mapUI() {
+  $("#island").innerHTML = `<div class="vbar"><button class="vbtn" data-m="exit">← sair</button><span class="vtitle">B-CORP // ISLAND SURVEY</span></div>
+<div class="vbar" id="mtools"></div><div class="vbar" id="mlayers"></div>
+<div class="mapwrap" id="mapwrap"><svg id="mapsvg"></svg><div class="maphud" id="maphud"></div><div class="mform" id="mform" hidden></div></div>
+<div class="dim" id="mhint" style="margin-top:6px"></div>`;
+  MV.built = true; mapBars();
+}
+function mapBars() {
+  $("#mtools").innerHTML = MTOOLS.map(([k, l]) => `<button class="vbtn ${MV.tool === k ? "on" : ""}" data-m="tool" data-v="${k}">${l}</button>`).join("") + " " +
+    MCOLORS.map(c => `<span class="sw ${MV.color === c ? "on" : ""}" style="background:${c}" data-m="color" data-v="${c}"></span>`).join("") +
+    `<button class="vbtn ${MV.w === 3 ? "on" : ""}" data-m="w" data-v="3">fino</button><button class="vbtn ${MV.w === 7 ? "on" : ""}" data-m="w" data-v="7">grosso</button> ` +
+    `<button class="vbtn" data-m="undo">desfazer</button><button class="vbtn" data-m="clear">limpar</button><button class="vbtn" data-m="copy">copiar</button><button class="vbtn" data-m="paste">colar</button>` +
+    (MV.route ? `<button class="vbtn on" data-m="finish">concluir rota</button>` : "");
+  $("#mlayers").innerHTML = Object.entries(MLAYERS).map(([k, L]) => `<button class="vbtn ${MV.layers[k] ? "" : "off"}" style="${MV.layers[k] ? `border-color:${L.color};color:${L.color}` : ""}" data-m="layer" data-v="${k}">${L.label} ${BUILTIN[k].length}</button>`).join("") +
+    `<button class="vbtn ${MV.layers.plan ? "" : "off"}" data-m="layer" data-v="plan">planejamento</button><button class="vbtn ${MV.labels ? "" : "off"}" data-m="labels">nomes</button>`;
+  $("#mhint").textContent = MHINT[MV.tool];
+}
+function mapFit() {
+  const r = $("#mapsvg").getBoundingClientRect(); if (!r.width) return;
+  MV.k = Math.min(r.width / MAP_W, r.height / MAP_H); MV.tx = (r.width - MAP_W * MV.k) / 2; MV.ty = (r.height - MAP_H * MV.k) / 2;
+}
+function islandOpen() { if (!MV.built) mapUI(); requestAnimationFrame(() => { mapFit(); mapDraw(); }); }
+function toWorld(e) { const r = $("#mapsvg").getBoundingClientRect(); return [(e.clientX - r.left - MV.tx) / MV.k, (e.clientY - r.top - MV.ty) / MV.k]; }
+function mapZoom(f, cx, cy) {
+  const nk = Math.max(.4, Math.min(14, MV.k * f)), r = nk / MV.k;
+  MV.tx = cx - (cx - MV.tx) * r; MV.ty = cy - (cy - MV.ty) * r; MV.k = nk; mapSched();
+}
+function mkSvg(L, x, y, k, label) {   // marcador embutido (tamanho constante na tela) + nome opcional
+  const sh = L.shape === "c" ? `<circle r="6"/>` : L.shape === "d" ? `<path d="M0,-8 L8,0 L0,8 L-8,0 z"/>` : `<rect x="-6" y="-6" width="12" height="12"/>`;
+  return `<g transform="translate(${x} ${y}) scale(${1 / k})">${sh}${label ? `<text y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="inherit" style="pointer-events:none">${esc(label)}</text>` : ""}</g>`;
+}
+function mapDraw() {
+  const k = MV.k, tt = e => esc(e), placed = [];
+  let s = `<g transform="translate(${MV.tx} ${MV.ty}) scale(${k})"><image href="${MAP_IMG}" x="0" y="0" width="${MAP_W}" height="${MAP_H}" preserveAspectRatio="none"/>`;
+  Object.entries(MLAYERS).forEach(([key, L]) => { if (!MV.layers[key]) return;
+    BUILTIN[key].forEach((m, i) => {
+      const got = m.ref && state[m.ref], misc = m.t === "misc", col = misc ? "#b388ff" : L.color;
+      let lab = MV.labels && (key === "loc" || k >= 2.2);
+      if (lab && k < 2.6) {   // evita nomes sobrepostos: nomes que bateriam em outro ficam ocultos até dar zoom
+        const w = m.name.length * 6.4 + 6, bx = m.x * k + MV.tx - w / 2, by = m.y * k + MV.ty + 12;
+        if (placed.some(q => bx < q[0] + q[2] && bx + w > q[0] && by < q[1] + q[3] && by + 14 > q[1])) lab = false; else placed.push([bx, by, w, 14]);
+      }
+      s += `<g data-t="b" data-l="${key}" data-i="${i}" style="cursor:pointer" fill="${got ? "none" : col}" stroke="${key === "loc" ? "#fff" : col}" stroke-width="${key === "loc" ? 1.5 : 2}"><title>${tt(m.name)}</title>${mkSvg({ shape: misc ? "d" : L.shape }, m.x, m.y, k, lab ? m.name : "")}</g>`;
+    });
+  });
+  if (MV.layers.plan) {
+    PLAN.strokes.forEach(st => { s += `<polyline data-t="s" data-id="${st.id}" points="${st.pts.map(p => p.join(",")).join(" ")}" fill="none" stroke="${st.color}" stroke-width="${st.w}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`; });
+    PLAN.routes.forEach(r => { s += routeSvg(r, k, true); });
+    PLAN.pins.forEach(p => { s += `<g data-t="p" data-id="${p.id}" style="cursor:pointer"><title>${tt(p.name)}${p.note ? " — " + tt(p.note) : ""}</title><g transform="translate(${p.x} ${p.y}) scale(${1 / k})"><path d="M0,0 C-9,-11 -9,-22 0,-22 C9,-22 9,-11 0,0 z" fill="${p.color}" stroke="#000" stroke-width="1.5"/><circle cy="-15" r="3" fill="#000"/><text x="11" y="-10" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="inherit">${tt(p.name)}</text></g></g>`; });
+  }
+  if (MV.route) s += routeSvg({ pts: MV.route, color: MV.color, name: "" }, k, false);
+  if (MV.ruler.length) {
+    s += `<polyline points="${MV.ruler.map(p => p.join(",")).join(" ")}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>`;
+    let tot = 0; MV.ruler.forEach((p, i) => { if (i) { tot += Math.hypot(p[0] - MV.ruler[i - 1][0], p[1] - MV.ruler[i - 1][1]); }
+      s += `<g transform="translate(${p[0]} ${p[1]}) scale(${1 / k})"><circle r="4" fill="#fff" stroke="#000"/>${i ? `<text x="8" y="-8" font-size="12" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="inherit">${mfmt(tot)}</text>` : ""}</g>`; });
+  }
+  $("#mapsvg").innerHTML = s + `</g>`;
+}
+function routeSvg(r, k, hit) {
+  const pts = r.pts; if (!pts.length) return "";
+  const poly = pts.map(p => p.join(",")).join(" ");
+  let s = `<g ${hit ? `data-t="r" data-id="${r.id}" style="cursor:pointer"` : ""}>`;
+  if (hit) s += `<polyline points="${poly}" fill="none" stroke="transparent" stroke-width="14" vector-effect="non-scaling-stroke"/>`;
+  s += `<polyline points="${poly}" fill="none" stroke="${r.color}" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], ang = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, last = i === pts.length - 1;
+    const mx = last ? b[0] : (a[0] + b[0]) / 2, my = last ? b[1] : (a[1] + b[1]) / 2;
+    s += `<g transform="translate(${mx} ${my}) rotate(${ang}) scale(${1 / k * (last ? 1.3 : 1)})"><path d="M-6,-5 L6,0 L-6,5 z" fill="${r.color}" stroke="#000" stroke-width="1"/></g>`;
+  }
+  s += `<g transform="translate(${pts[0][0]} ${pts[0][1]}) scale(${1 / k})"><circle r="4" fill="${r.color}" stroke="#000"/>${r.name ? `<text x="8" y="-8" font-size="12" fill="${r.color}" stroke="#000" stroke-width="3" paint-order="stroke" font-family="inherit">${esc(r.name)}</text>` : ""}</g>`;
+  return s + `</g>`;
+}
+/* formulário (pin, rota ou marcador embutido) */
+function regionStats(r) {   // coletáveis e lost files da região, vindos do checklist
+  const out = [];
+  [["Collectibles", "collectibles"], ["Lost Files", "lost files"]].forEach(([tab, lab]) => {
+    const its = DATA.find(t => t.tab === tab).items.filter(i => i.region === r);
+    if (its.length) out.push(`${lab} ${its.filter(i => state[i.id]).length}/${its.length}`);
+  });
+  return out.length ? `<div class="ac">${out.join(" · ")}</div>` : "";
+}
+function mapForm(kind, obj, key) {
+  const f = $("#mform"); MV.edit = { kind, id: obj.id, key };
+  const sw = c => MCOLORS.map(x => `<span class="sw ${c === x ? "on" : ""}" style="background:${x}" data-f="color" data-v="${x}"></span>`).join("");
+  if (kind === "b") {
+    const L = MLAYERS[key], got = obj.ref && state[obj.ref];
+    f.innerHTML = `<b style="color:${L.color}">${esc(obj.name)}</b> <span class="dim">[${L.label}]</span><div class="dim">${esc(obj.note || "")}</div>${key === "loc" ? regionStats(obj.reg || obj.name) : ""}` +
+      (obj.ref ? `<label><input type="checkbox" data-f="ref" ${got ? "checked" : ""}> encontrado</label>` : "") + `<div><button class="vbtn" data-f="close">fechar</button></div>`;
+  } else {
+    f.innerHTML = `<b>${kind === "p" ? "pin" : "rota"}</b><input type="text" data-f="name" maxlength="40" placeholder="nome" value="${esc(obj.name || "")}">` +
+      (kind === "p" ? `<textarea data-f="note" maxlength="300" placeholder="nota">${esc(obj.note || "")}</textarea>` : "") + `<div data-f="swatches">${sw(obj.color)}</div>` +
+      `<div><button class="vbtn" data-f="save">salvar</button><button class="vbtn" data-f="del">excluir</button></div>`;
+    MV.edit.color = obj.color;
+  }
+  f.hidden = false;
+}
+const formClose = () => { $("#mform").hidden = true; MV.edit = null; };
+function editObj() { const e = MV.edit; if (!e) return null; return e.kind === "p" ? PLAN.pins.find(x => x.id === e.id) : e.kind === "r" ? PLAN.routes.find(x => x.id === e.id) : null; }
+function mapErase(e) {
+  const w = toWorld(e), r = 10 / MV.k; let hit = false;
+  const keep = (arr, test) => { const n = arr.filter(x => !test(x)); if (n.length !== arr.length) hit = true; return n; };
+  PLAN.pins = keep(PLAN.pins, p => Math.hypot(p.x - w[0], p.y - (w[1] - 8 / MV.k)) < 14 / MV.k);
+  PLAN.strokes = keep(PLAN.strokes, s => dpoly(w, s.pts) < r + s.w / 2 / MV.k);
+  PLAN.routes = keep(PLAN.routes, s => dpoly(w, s.pts) < r);
+  if (hit) mapSched();
+}
+function routeFinish() {
+  if (!MV.route) return;
+  const pts = MV.route.filter((p, i, a) => !i || Math.hypot(p[0] - a[i - 1][0], p[1] - a[i - 1][1]) > 3 / MV.k);
+  MV.route = null;
+  if (pts.length >= 2) { planSnap(); const r = { id: uid(), pts, color: MV.color, name: "" }; PLAN.routes.push(r); planSave(); mapDraw(); mapForm("r", r); }
+  else mapDraw();
+  mapBars();
+}
+function mapEsc() {   // Esc dentro do mapa: cancela o que estiver em andamento (devolve true se algo foi cancelado)
+  if (MV.route) { MV.route = null; mapBars(); mapDraw(); return true; }
+  if (!$("#mform").hidden) { formClose(); return true; }
+  if (MV.ruler.length) { MV.ruler = []; mapDraw(); return true; }
+  return false;
+}
+function setTool(t) { MV.tool = t; if (t !== "route") MV.route = null; if (t !== "ruler") MV.ruler = []; mapBars(); mapDraw(); }
+const flash = t => { const h = $("#maphud"); h.textContent = t; };
+
+(function mapEvents() {
+  const wrap = $("#island"), ptrs = new Map(); let drag = null, pinch = 0, stroke = null;
+  const svg = () => $("#mapsvg");
+  wrap.addEventListener("click", e => {   // barras de ferramentas e formulário
+    const b = e.target.closest("[data-m]"), f = e.target.closest("[data-f]");
+    if (b) {
+      const d = b.dataset; SND.click();
+      if (d.m === "exit") showView("list");
+      else if (d.m === "tool") setTool(d.v);
+      else if (d.m === "color") { MV.color = d.v; mapBars(); }
+      else if (d.m === "w") { MV.w = +d.v; mapBars(); }
+      else if (d.m === "labels") { MV.labels = !MV.labels; mapBars(); mapDraw(); }
+      else if (d.m === "layer") { MV.layers[d.v] = !MV.layers[d.v]; mapBars(); mapDraw(); }
+      else if (d.m === "undo") { if (PUNDO.length) { PLAN = Object.assign({ pins: [], routes: [], strokes: [], v: 2 }, JSON.parse(PUNDO.pop())); planSave(); formClose(); mapDraw(); } }
+      else if (d.m === "clear") modal("Limpar planejamento", "Apagar todos os pins, rotas e desenhos?", [{ label: "limpar", fn: () => { planSnap(); PLAN = { pins: [], routes: [], strokes: [], v: 2 }; planSave(); formClose(); mapDraw(); } }, { label: "cancelar" }]);
+      else if (d.m === "copy") { const t = JSON.stringify(PLAN); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => flash("planejamento copiado"), () => prompt("Copie o planejamento:", t)); }
+      else if (d.m === "paste") { const t = prompt("Cole o planejamento (JSON):"); if (t) { try { const q = JSON.parse(t); if (!Array.isArray(q.pins) || !Array.isArray(q.routes) || !Array.isArray(q.strokes)) throw 0; planSnap(); PLAN = planUp(q); planSave(); mapDraw(); } catch (er) { flash("JSON inválido"); } } }
+      else if (d.m === "finish") routeFinish();
+      return;
+    }
+    if (f) {
+      const d = f.dataset, o = editObj(); if (f.tagName === "BUTTON" || f.classList.contains("sw")) SND.click();
+      if (d.f === "color") { MV.edit.color = d.v; $("#mform").querySelectorAll(".sw").forEach(x => x.classList.toggle("on", x.dataset.v === d.v)); }
+      else if (d.f === "close") formClose();
+      else if (d.f === "save" && o) { planSnap(); o.name = $("#mform").querySelector('[data-f="name"]').value.trim(); const n = $("#mform").querySelector('[data-f="note"]'); if (n) o.note = n.value.trim(); o.color = MV.edit.color || o.color; planSave(); formClose(); mapDraw(); }
+      else if (d.f === "del" && o) { planSnap(); if (MV.edit.kind === "p") PLAN.pins = PLAN.pins.filter(x => x !== o); else PLAN.routes = PLAN.routes.filter(x => x !== o); planSave(); formClose(); mapDraw(); }
+    }
+  });
+  wrap.addEventListener("change", e => {   // "encontrado" de um marcador embutido
+    if (e.target.dataset.f !== "ref" || !MV.edit) return;
+    const o = BUILTIN[MV.edit.key].find((m, i) => String(i) === String(MV.edit.id)); if (!o || !o.ref) return;
+    state[o.ref] = e.target.checked; save(); render(); mapDraw(); checkPromos();
+  });
+  wrap.addEventListener("wheel", e => { if (!e.target.closest("#mapsvg")) return; e.preventDefault(); const r = svg().getBoundingClientRect(); mapZoom(e.deltaY < 0 ? 1.18 : 1 / 1.18, e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+  wrap.addEventListener("pointerdown", e => {
+    const t = e.target.closest("#mapsvg"); if (!t || e.button === 2) return;
+    t.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); drag = null; return; }
+    const w = toWorld(e), tool = MV.tool;
+    drag = { sx: e.clientX, sy: e.clientY, tx: MV.tx, ty: MV.ty, moved: false, mode: tool === "pen" || tool === "erase" ? tool : "pan", target: e.target.closest("[data-t]") };
+    if (tool === "pen") { planSnap(); stroke = { id: uid(), pts: [w], color: MV.color, w: MV.w }; PLAN.strokes.push(stroke); }
+    if (tool === "erase") { planSnap(); mapErase(e); }
+  });
+  wrap.addEventListener("pointermove", e => {
+    if (e.target.closest("#mapsvg") || drag || ptrs.size) { const w = toWorld(e); $("#maphud").textContent = `x: ${w[0].toFixed(0)}  y: ${w[1].toFixed(0)}  ·  zoom ${MV.k.toFixed(2)}x`; }
+    if (!ptrs.has(e.pointerId)) return; ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 2) { const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), r = svg().getBoundingClientRect(); if (pinch) mapZoom(d / pinch, (a[0] + b[0]) / 2 - r.left, (a[1] + b[1]) / 2 - r.top); pinch = d; return; }
+    if (!drag) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy; if (Math.hypot(dx, dy) > 4) drag.moved = true;
+    if (drag.mode === "pan" && drag.moved) { MV.tx = drag.tx + dx; MV.ty = drag.ty + dy; mapSched(); }
+    else if (drag.mode === "pen" && stroke) { const w = toWorld(e), l = stroke.pts[stroke.pts.length - 1]; if (Math.hypot(w[0] - l[0], w[1] - l[1]) * MV.k > 1.5) { stroke.pts.push(w); mapSched(); } }
+    else if (drag.mode === "erase") mapErase(e);
+  });
+  const up = e => {
+    ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = 0;
+    if (!drag) return; const d = drag; drag = null;
+    if (d.mode === "pen") { if (stroke && stroke.pts.length === 1) stroke.pts.push([stroke.pts[0][0] + .01, stroke.pts[0][1]]); stroke = null; planSave(); mapDraw(); return; }
+    if (d.mode === "erase") { planSave(); return; }
+    if (d.moved) return;
+    const w = toWorld(e), tool = MV.tool, tg = d.target;
+    if (e.shiftKey) { const t = `{ x: ${w[0].toFixed(0)}, y: ${w[1].toFixed(0)} }`; if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); flash(`${t} copiado`); return; }
+    if (tg && tool !== "route" && tool !== "ruler") {   // clicou num marcador/rota existente
+      const k = tg.dataset.t;
+      if (k === "b") mapForm("b", Object.assign({ id: tg.dataset.i }, BUILTIN[tg.dataset.l][+tg.dataset.i]), tg.dataset.l);
+      else if (k === "p") mapForm("p", PLAN.pins.find(x => x.id === tg.dataset.id));
+      else if (k === "r") mapForm("r", PLAN.routes.find(x => x.id === tg.dataset.id));
+      return;
+    }
+    if (tool === "pin") { planSnap(); const p = { id: uid(), x: w[0], y: w[1], name: "Pin", note: "", color: MV.color }; PLAN.pins.push(p); planSave(); mapDraw(); mapForm("p", p); }
+    else if (tool === "route") { (MV.route = MV.route || []).push(w); mapBars(); mapDraw(); }
+    else if (tool === "ruler") { MV.ruler.push(w); mapDraw(); }
+    else formClose();
+  };
+  wrap.addEventListener("pointerup", up); wrap.addEventListener("pointercancel", up);
+  wrap.addEventListener("dblclick", e => { if (MV.route && e.target.closest("#mapsvg")) routeFinish(); });
+  document.addEventListener("keydown", e => { if (view === "island" && e.key === "Enter" && MV.route && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") { e.preventDefault(); routeFinish(); } });
+  window.addEventListener("resize", () => { if (view === "island") { mapFit(); mapDraw(); } });
+})();
 
 /* ============ LOGIN (antes da intro) ============ */
 (function () {
