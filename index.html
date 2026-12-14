@@ -20,7 +20,7 @@ h1{font-size:20px;color:var(--ac);font-weight:normal;margin:0;letter-spacing:.5p
 h1 span{animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:0}}
 nav{display:flex;flex-wrap:nowrap;gap:5px;margin:14px 0 0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#2a2a2a transparent}
-nav button{flex:0 0 auto;white-space:nowrap;background:#000;color:var(--dim);border:1px solid var(--line);padding:4px 8px;font:inherit;font-size:clamp(9px,1.55cqw,14px);cursor:pointer}
+nav button{flex:0 0 auto;white-space:nowrap;background:#000;color:var(--dim);border:1px solid var(--line);padding:4px 8px;font:inherit;font-size:clamp(9px,1.5cqw,14px);cursor:pointer}
 nav button:hover{color:var(--ac);border-color:var(--ac)}
 nav button.on{color:#000;background:var(--ac);border-color:var(--ac)}
 .dim{color:var(--dim)} .ac{color:var(--ac)} .warn{color:var(--warn)}
@@ -159,9 +159,9 @@ body.glow #screen *{text-shadow:0 0 4px currentColor}
 .exrow .th{width:40px;height:40px;object-fit:contain;background:#111;border:1px solid var(--line)}
 .exrow .dir{color:var(--warn)}
 .exv{display:flex;flex-direction:column;gap:10px;padding:8px 0}
-.exv .pic{max-height:58vh;overflow:auto;border:1px solid var(--line);background:#111;text-align:center}
-.exv img{max-width:100%;max-height:56vh;object-fit:contain;cursor:zoom-in}
-.exv img.z{max-width:none;max-height:none;cursor:zoom-out}
+.exv .pic{max-height:62vh;overflow:auto;border:1px solid var(--line);background:#111;text-align:center}
+.exv img{max-width:100%;height:auto;cursor:zoom-in}
+.exv img.z{max-width:none;cursor:zoom-out}
 .mapwrap{position:relative;border:1px solid var(--line);background:#0e3339;height:clamp(300px,60vh,700px);overflow:hidden;touch-action:none;user-select:none}
 .mapwrap svg{width:100%;height:100%;display:block}
 .maphud{position:absolute;left:8px;bottom:6px;font-size:11px;color:#9fe;background:rgba(0,0,0,.6);padding:1px 6px;pointer-events:none}
@@ -170,6 +170,17 @@ body.glow #screen *{text-shadow:0 0 4px currentColor}
 .mform textarea{height:64px;resize:vertical}
 .sw{display:inline-block;width:16px;height:16px;border:2px solid #333;cursor:pointer;vertical-align:middle;margin:0 3px 3px 0}
 .sw.on{border-color:#fff}
+nav button.gear{margin-left:auto;padding:4px 9px}
+#settings{position:absolute;inset:0;z-index:108;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:16px}
+#settings[hidden]{display:none}
+.sbody{text-align:left;padding:14px 18px 6px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.vol{color:var(--ac);white-space:pre}
+#toasts{position:absolute;right:12px;bottom:12px;z-index:104;display:flex;flex-direction:column;gap:6px;pointer-events:none;align-items:flex-end}
+.toast{pointer-events:auto;cursor:pointer;background:#050505;border:1px solid var(--ac);color:var(--fg);padding:5px 10px;font-size:12px;max-width:280px;box-shadow:0 0 12px rgba(51,255,102,.25);animation:tin .25s;transition:opacity .3s,transform .3s}
+.toast b{color:var(--ac)}
+.toast.out{opacity:0;transform:translateX(14px)}
+@keyframes tin{from{opacity:0;transform:translateX(14px)}}
 </style>
 </head>
 <body class="lock loginon glow">
@@ -427,51 +438,51 @@ const DATA = [
     {"id": "cl-timer", "name": "Timer", "note": "Timer can be found along the shoreline between Spider's Perch and Impact Coastline. Additionally, the Timer visually counts up from 0 to 60 seconds at the start of the game and disappears after it reaches 60 seconds.", "img": "img/collectibles/timer.png", "src": "https://badorkbee-games.fandom.com/wiki/Collectibles_(Single_Page)#Timer", "order": 60, "diff": 40}
   ]},
   { tab: "Lost Files", items: [
-    {"id": "lf-journal-boat-escape", "name": "Journal: Boat Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-boat-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Boat_Escape", "order": 1, "sec": "Hints"},
-    {"id": "lf-journal-orbit-escape", "name": "Journal: Orbit Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-orbit-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Orbit_Escape", "order": 2, "sec": "Hints"},
-    {"id": "lf-journal-the-truth", "name": "Journal: The Truth", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-the-truth.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_The_Truth", "order": 3, "sec": "Hints"},
-    {"id": "lf-journal-generator", "name": "Journal: Generator", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-generator.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Generator", "order": 4, "sec": "Hints"},
-    {"id": "lf-journal-mechanic-tips", "name": "Journal: Mechanic Tips", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-mechanic-tips.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Mechanic_Tips", "order": 5, "sec": "Hints"},
-    {"id": "lf-journal-hangar-escape", "name": "Journal: Hangar Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-hangar-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Hangar_Escape", "order": 6, "sec": "Hints"},
-    {"id": "lf-journal-hot-air-balloon-escape", "name": "Journal: Hot Air Balloon Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-hot-air-balloon-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Hot_Air_Balloon_Escape", "order": 7, "sec": "Hints"},
-    {"id": "lf-journal-facility-escape", "name": "Journal: Facility Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-facility-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Facility_Escape", "order": 8, "sec": "Hints"},
-    {"id": "lf-journal-plane-escape", "name": "Journal: Plane Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-plane-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Plane_Escape", "order": 9, "sec": "Hints"},
-    {"id": "lf-parasite-armor-plan", "name": "Parasite Armor Plan", "note": "Important — Seen on a desk next to the Parasite Chamber in the Lair.", "img": "img/lostfiles/parasite-armor-plan.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Parasite_Armor_Plan", "order": 10, "sec": "Important", "region": "Lair"},
-    {"id": "lf-scribed-rune", "name": "Scribed Rune", "note": "Important — Seen in the grass leaning against a pillar at the Rock Circle.", "img": "img/lostfiles/scribed-rune.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Scribed_Rune", "order": 11, "sec": "Important", "region": "Rock Circle"},
-    {"id": "lf-island-map", "name": "Island Map", "note": "Maps — Seen on the wall in the Radio Tower.", "img": "img/lostfiles/island-map.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Island_Map", "order": 13, "sec": "Maps", "region": "Radio Tower"},
-    {"id": "lf-excavation-report", "name": "Excavation Report", "note": "Notes — Seen on the ground in the lower portion of the Mine Entrance.", "img": "img/lostfiles/excavation-report.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Excavation_Report", "order": 14, "sec": "Notes", "region": "Mine Entrance"},
-    {"id": "lf-security-log-prisoner-transfer", "name": "Security Log: Prisoner Transfer", "note": "Notes — Seen sitting in the cargo hold in the lower deck of the Shipwreck, directly below where players spawn into the game.", "img": "img/lostfiles/security-log-prisoner-transfer.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security_Log:_Prisoner_Transfer", "order": 15, "sec": "Notes", "region": "Impact Zone"},
-    {"id": "lf-journey-to-the-island", "name": "Journey to the Island.", "note": "Notes — Seen sitting on the outside of the Shipwreck next to a Flashlight.", "img": "img/lostfiles/journey-to-the-island.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journey_to_the_Island.", "order": 16, "sec": "Notes", "region": "Impact Zone"},
-    {"id": "lf-giver-s-note-1", "name": "Giver's Note #1", "note": "Notes — Seen on the ground in a hidden portion of the caves, accessible via a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#1", "order": 17, "sec": "Notes", "region": "Hidden Cave"},
-    {"id": "lf-giver-s-note-2", "name": "Giver's Note #2", "note": "Notes — Seen on the ground in a hidden portion of the Caves, accessible via a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#2", "order": 18, "sec": "Notes", "region": "Hidden Cave"},
-    {"id": "lf-giver-s-note-3", "name": "Giver's Note #3", "note": "Notes — Seen on the ground in a hidden portion of the Caves, accessible via a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#3", "order": 19, "sec": "Notes", "region": "Hidden Cave"},
-    {"id": "lf-giver-s-note-4", "name": "Giver's Note #4", "note": "Notes — Seen on the ground in a hidden portion of the caves, accessible a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-4.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#4", "order": 20, "sec": "Notes", "region": "Hidden Cave"},
-    {"id": "lf-guard-s-recording-1", "name": "Guard's Recording #1", "note": "Notes — Seen on the ground next to a pool of blood right next to the Impact Zone. Accessed by clicking the helmet.", "img": "img/lostfiles/guard-s-recording-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Guard's_Recording_#1", "order": 21, "sec": "Notes", "region": "Impact Zone"},
-    {"id": "lf-guard-s-recording-2", "name": "Guard's Recording #2", "note": "Notes — Seen on a ground in the waterfall portion of the caves, next to the guaranteed Level 2 Keycard. Accessed by clicking the helmet.", "img": "img/lostfiles/guard-s-recording-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Guard's_Recording_#2", "order": 22, "sec": "Notes", "region": "Ruined Falls"},
-    {"id": "lf-hot-air-balloon", "name": "Hot Air Balloon", "note": "Notes — Seen right in front of the Hot Air Balloon.", "img": "img/lostfiles/hot-air-balloon.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Hot_Air_Balloon", "order": 23, "sec": "Notes", "region": "Rock B"},
-    {"id": "lf-nature-s-barb", "name": "Nature's Barb", "note": "Notes — Seen sitting on a box in a tent next to the Observatory.", "img": "img/lostfiles/nature-s-barb.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Nature's_Barb", "order": 24, "sec": "Notes", "region": "Observatory"},
-    {"id": "lf-the-obscura-seal", "name": "The Obscura Seal", "note": "Notes — Seen next to the Obscura Seal capsule containing the Invisible Pack, located behind a hidden wall in the caves denoted by a purple glow.", "img": "img/lostfiles/the-obscura-seal.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Obscura_Seal", "order": 25, "sec": "Notes", "region": "Secret Cave"},
-    {"id": "lf-project-tomb", "name": "Project TOMB", "note": "Notes — Seen sitting in on the floor in the Archives section of the Facility.", "img": "img/lostfiles/project-tomb.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Project_TOMB", "order": 26, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-security-s-note-1", "name": "Security's Note #1", "note": "Notes — Seen in the vent used to gain access to the Facility.", "img": "img/lostfiles/security-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#1", "order": 27, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-security-s-note-2", "name": "Security's Note #2", "note": "Notes — Seen in the sand along the shoreline of the Docks.", "img": "img/lostfiles/security-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#2", "order": 28, "sec": "Notes", "region": "Docks"},
-    {"id": "lf-security-s-note-3", "name": "Security's Note #3", "note": "Notes — Seen on a table in a secret room below the Greenhouse.", "img": "img/lostfiles/security-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#3", "order": 29, "sec": "Notes", "region": "Greenhouse"},
-    {"id": "lf-survivor-s-note-1", "name": "Survivor's Note #1", "note": "Notes — Seen on a table in the Docks.", "img": "img/lostfiles/survivor-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Survivor's_Note_#1", "order": 30, "sec": "Notes", "region": "Docks"},
-    {"id": "lf-survivor-s-note-2", "name": "Survivor's Note #2", "note": "Notes — Seen on the floor of the Plane Shed.", "img": "img/lostfiles/survivor-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Survivor's_Note_#2", "order": 31, "sec": "Notes", "region": "Plane Shed"},
-    {"id": "lf-painter-s-note-1", "name": "Painter's Note #1", "note": "Notes — Seen attached to a canvas at the Rock Pools.", "img": "img/lostfiles/painter-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#1", "order": 32, "sec": "Notes", "region": "Rock Pools"},
-    {"id": "lf-painter-s-note-2", "name": "Painter's Note #2", "note": "Notes — Seen above a canvas along the shore of the Grand Lake, closer to the Mountain.", "img": "img/lostfiles/painter-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#2", "order": 33, "sec": "Notes", "region": "Grand Lake"},
-    {"id": "lf-painter-s-note-3", "name": "Painter's Note #3", "note": "Notes — Seen on the ground next to a canvas at the Cove.", "img": "img/lostfiles/painter-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#3", "order": 34, "sec": "Notes", "region": "Cove"},
-    {"id": "lf-mutated-cave", "name": "Mutated Cave", "note": "Notes — Seen sitting on the ground in a small cave area near the Facility, which also has a Guard Rifle spawn.", "img": "img/lostfiles/mutated-cave.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Mutated_Cave", "order": 35, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-subterranean-survey-team", "name": "Subterranean Survey Team", "note": "Notes — Seen at the base of a large metal truss in a hidden area of the caves, accessible via a hole on the side of the mountain near the Military Camp.", "img": "img/lostfiles/subterranean-survey-team.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Subterranean_Survey_Team", "order": 36, "sec": "Notes", "region": "Hidden Cave"},
-    {"id": "lf-bug-talk", "name": "Bug Talk", "note": "Notes — Seen behind some lockers in Wing A of the Facility.", "img": "img/lostfiles/bug-talk.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Bug_Talk", "order": 37, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-the-old-warehouse-1", "name": "The Old Warehouse #1", "note": "Notes — Seen sitting on the table next to the Gate Control consoles in the Facility.", "img": "img/lostfiles/the-old-warehouse-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#1", "order": 38, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-the-old-warehouse-2", "name": "The Old Warehouse #2", "note": "Notes — Seen next to some mannequins in a room within the Archives section of the Facility.", "img": "img/lostfiles/the-old-warehouse-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#2", "order": 39, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-the-old-warehouse-3", "name": "The Old Warehouse #3", "note": "Notes — Seen sitting on a shelf in the first locked side room in the Facility immediately after the Slicer Trap. Accessible by breaking the window.", "img": "img/lostfiles/the-old-warehouse-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#3", "order": 40, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-final-inspections", "name": "Final Inspections", "note": "Notes — Seen sitting on a table in Wing B of the Facility.", "img": "img/lostfiles/final-inspections.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Final_Inspections", "order": 41, "sec": "Notes", "region": "Facility"},
-    {"id": "lf-the-beetle-mutation", "name": "The Beetle Mutation", "note": "Notes — Seen sitting on a crate in the 'Blue Mantis Location Update' panel room in the Filtration Chamber in the Umbra Mothership.", "img": "img/lostfiles/the-beetle-mutation.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Beetle_Mutation", "order": 42, "sec": "Notes", "region": "Umbra Mothership"},
-    {"id": "lf-friction", "name": "Friction", "note": "Notes — Seen sitting on a table in the beginning of the Room of Successors in the Umbra Mothership.", "img": "img/lostfiles/friction.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Friction", "order": 43, "sec": "Notes", "region": "Umbra Mothership"},
-    {"id": "lf-rebel-rebel", "name": "Rebel, Rebel", "note": "Notes — Seen on a table near the portal in the Portal Room in the Orbit II Mothership.", "img": "img/lostfiles/rebel-rebel.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Rebel,_Rebel", "order": 44, "sec": "Notes", "region": "Orbit II Mothership"},
-    {"id": "lf-unknown-map", "name": "Unknown Map", "note": "Misc — Seen on a shelf in the locked room of the Archive section of the Facility. Accessible by breaking the glass.", "img": "img/lostfiles/unknown-map.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Unknown_Map", "sec": "Misc", "order": 45, "region": "Facility"},
-    {"id": "lf-snow-event-note", "name": "Snow Event Note", "note": "Unobtainable Notes — No longer collectable due to the event modifier disabling badges, but it can still be seen in-game.", "img": "img/lostfiles/snow-event-note.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Snow_Event_Note", "gone": true, "tag": "muda a cada evento de Winter", "order": 12, "sec": "Important"}
+    {"id": "lf-journal-boat-escape", "name": "Journal: Boat Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-boat-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Boat_Escape", "order": 1, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/boat-escape/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/boat-escape/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/boat-escape/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/boat-escape/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/boat-escape/page-04.webp", "name": "página 4"}, {"src": "img/lostfiles/journals/boat-escape/page-05.webp", "name": "página 5"}, {"src": "img/lostfiles/journals/boat-escape/page-06.webp", "name": "página 6"}]},
+    {"id": "lf-journal-orbit-escape", "name": "Journal: Orbit Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-orbit-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Orbit_Escape", "order": 2, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/orbit-escape/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/orbit-escape/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/orbit-escape/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/orbit-escape/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/orbit-escape/page-04.webp", "name": "página 4"}, {"src": "img/lostfiles/journals/orbit-escape/page-05.webp", "name": "página 5"}, {"src": "img/lostfiles/journals/orbit-escape/page-06.webp", "name": "página 6"}, {"src": "img/lostfiles/journals/orbit-escape/page-07.webp", "name": "página 7"}, {"src": "img/lostfiles/journals/orbit-escape/page-08.webp", "name": "página 8"}, {"src": "img/lostfiles/journals/orbit-escape/page-09.webp", "name": "página 9"}, {"src": "img/lostfiles/journals/orbit-escape/page-10.webp", "name": "página 10"}, {"src": "img/lostfiles/journals/orbit-escape/page-11.webp", "name": "página 11"}, {"src": "img/lostfiles/journals/orbit-escape/page-12.webp", "name": "página 12"}, {"src": "img/lostfiles/journals/orbit-escape/page-13.webp", "name": "página 13"}, {"src": "img/lostfiles/journals/orbit-escape/page-14.webp", "name": "página 14"}, {"src": "img/lostfiles/journals/orbit-escape/page-15.webp", "name": "página 15"}, {"src": "img/lostfiles/journals/orbit-escape/page-16.webp", "name": "página 16"}]},
+    {"id": "lf-journal-the-truth", "name": "Journal: The Truth", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-the-truth.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_The_Truth", "order": 3, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/the-truth/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/the-truth/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/the-truth/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/the-truth/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/the-truth/page-04.webp", "name": "página 4"}, {"src": "img/lostfiles/journals/the-truth/page-05.webp", "name": "página 5"}, {"src": "img/lostfiles/journals/the-truth/page-06.webp", "name": "página 6"}, {"src": "img/lostfiles/journals/the-truth/page-07.webp", "name": "página 7"}]},
+    {"id": "lf-journal-generator", "name": "Journal: Generator", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-generator.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Generator", "order": 4, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/generator/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/generator/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/generator/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/generator/page-03.webp", "name": "página 3"}]},
+    {"id": "lf-journal-mechanic-tips", "name": "Journal: Mechanic Tips", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-mechanic-tips.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Mechanic_Tips", "order": 5, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/mechanic-tips/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/mechanic-tips/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/mechanic-tips/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/mechanic-tips/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/mechanic-tips/page-04.webp", "name": "página 4"}, {"src": "img/lostfiles/journals/mechanic-tips/page-05.webp", "name": "página 5"}, {"src": "img/lostfiles/journals/mechanic-tips/page-06.webp", "name": "página 6"}, {"src": "img/lostfiles/journals/mechanic-tips/page-07.webp", "name": "página 7"}, {"src": "img/lostfiles/journals/mechanic-tips/page-08.webp", "name": "página 8"}, {"src": "img/lostfiles/journals/mechanic-tips/page-09.webp", "name": "página 9"}, {"src": "img/lostfiles/journals/mechanic-tips/page-10.webp", "name": "página 10"}, {"src": "img/lostfiles/journals/mechanic-tips/page-11.webp", "name": "página 11"}, {"src": "img/lostfiles/journals/mechanic-tips/page-12.webp", "name": "página 12"}, {"src": "img/lostfiles/journals/mechanic-tips/page-13.webp", "name": "página 13"}, {"src": "img/lostfiles/journals/mechanic-tips/page-14.webp", "name": "página 14"}, {"src": "img/lostfiles/journals/mechanic-tips/page-15.webp", "name": "página 15"}]},
+    {"id": "lf-journal-hangar-escape", "name": "Journal: Hangar Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-hangar-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Hangar_Escape", "order": 6, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/hangar-escape/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/hangar-escape/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/hangar-escape/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/hangar-escape/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/hangar-escape/page-04.webp", "name": "página 4"}]},
+    {"id": "lf-journal-hot-air-balloon-escape", "name": "Journal: Hot Air Balloon Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-hot-air-balloon-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Hot_Air_Balloon_Escape", "order": 7, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/hot-air-balloon-escape/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/hot-air-balloon-escape/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/hot-air-balloon-escape/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/hot-air-balloon-escape/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/hot-air-balloon-escape/page-04.webp", "name": "página 4"}, {"src": "img/lostfiles/journals/hot-air-balloon-escape/page-05.webp", "name": "página 5"}]},
+    {"id": "lf-journal-facility-escape", "name": "Journal: Facility Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-facility-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Facility_Escape", "order": 8, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/facility-escape/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/facility-escape/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/facility-escape/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/facility-escape/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/facility-escape/page-04.webp", "name": "página 4"}]},
+    {"id": "lf-journal-plane-escape", "name": "Journal: Plane Escape", "note": "Hints — see the wiki entry for its location.", "img": "img/lostfiles/journal-plane-escape.png", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journal:_Plane_Escape", "order": 9, "sec": "Hints", "imgs": [{"src": "img/lostfiles/journals/plane-escape/cover.webp", "name": "capa"}, {"src": "img/lostfiles/journals/plane-escape/page-01.webp", "name": "página 1"}, {"src": "img/lostfiles/journals/plane-escape/page-02.webp", "name": "página 2"}, {"src": "img/lostfiles/journals/plane-escape/page-03.webp", "name": "página 3"}, {"src": "img/lostfiles/journals/plane-escape/page-04.webp", "name": "página 4"}, {"src": "img/lostfiles/journals/plane-escape/page-05.webp", "name": "página 5"}, {"src": "img/lostfiles/journals/plane-escape/page-06.webp", "name": "página 6"}]},
+    {"id": "lf-parasite-armor-plan", "name": "Parasite Armor Plan", "note": "Important — Seen on a desk next to the Parasite Chamber in the Lair.", "img": "img/lostfiles/parasite-armor-plan.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Parasite_Armor_Plan", "order": 10, "sec": "Important", "region": "Lair", "big": "img/lostfiles/big/parasite-armor-plan.webp"},
+    {"id": "lf-scribed-rune", "name": "Scribed Rune", "note": "Important — Seen in the grass leaning against a pillar at the Rock Circle.", "img": "img/lostfiles/scribed-rune.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Scribed_Rune", "order": 11, "sec": "Important", "region": "Rock Circle", "big": "img/lostfiles/big/scribed-rune.webp"},
+    {"id": "lf-island-map", "name": "Island Map", "note": "Maps — Seen on the wall in the Radio Tower.", "img": "img/lostfiles/island-map.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Island_Map", "order": 13, "sec": "Maps", "region": "Radio Tower", "big": "img/lostfiles/big/island-map.webp"},
+    {"id": "lf-excavation-report", "name": "Excavation Report", "note": "Notes — Seen on the ground in the lower portion of the Mine Entrance.", "img": "img/lostfiles/excavation-report.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Excavation_Report", "order": 14, "sec": "Notes", "region": "Mine Entrance", "big": "img/lostfiles/big/excavation-report.webp"},
+    {"id": "lf-security-log-prisoner-transfer", "name": "Security Log: Prisoner Transfer", "note": "Notes — Seen sitting in the cargo hold in the lower deck of the Shipwreck, directly below where players spawn into the game.", "img": "img/lostfiles/security-log-prisoner-transfer.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security_Log:_Prisoner_Transfer", "order": 15, "sec": "Notes", "region": "Impact Zone", "big": "img/lostfiles/big/security-log-prisoner-transfer.webp"},
+    {"id": "lf-journey-to-the-island", "name": "Journey to the Island.", "note": "Notes — Seen sitting on the outside of the Shipwreck next to a Flashlight.", "img": "img/lostfiles/journey-to-the-island.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Journey_to_the_Island.", "order": 16, "sec": "Notes", "region": "Impact Zone", "big": "img/lostfiles/big/journey-to-the-island.webp"},
+    {"id": "lf-giver-s-note-1", "name": "Giver's Note #1", "note": "Notes — Seen on the ground in a hidden portion of the caves, accessible via a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#1", "order": 17, "sec": "Notes", "region": "Hidden Cave", "big": "img/lostfiles/big/giver-s-note-1.webp"},
+    {"id": "lf-giver-s-note-2", "name": "Giver's Note #2", "note": "Notes — Seen on the ground in a hidden portion of the Caves, accessible via a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#2", "order": 18, "sec": "Notes", "region": "Hidden Cave", "big": "img/lostfiles/big/giver-s-note-2.webp"},
+    {"id": "lf-giver-s-note-3", "name": "Giver's Note #3", "note": "Notes — Seen on the ground in a hidden portion of the Caves, accessible via a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#3", "order": 19, "sec": "Notes", "region": "Hidden Cave", "big": "img/lostfiles/big/giver-s-note-3.webp"},
+    {"id": "lf-giver-s-note-4", "name": "Giver's Note #4", "note": "Notes — Seen on the ground in a hidden portion of the caves, accessible a vertical hole on the Mountainside near the Military Camp.", "img": "img/lostfiles/giver-s-note-4.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Giver's_Note_#4", "order": 20, "sec": "Notes", "region": "Hidden Cave", "big": "img/lostfiles/big/giver-s-note-4.webp"},
+    {"id": "lf-guard-s-recording-1", "name": "Guard's Recording #1", "note": "Notes — Seen on the ground next to a pool of blood right next to the Impact Zone. Accessed by clicking the helmet.", "img": "img/lostfiles/guard-s-recording-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Guard's_Recording_#1", "order": 21, "sec": "Notes", "region": "Impact Zone", "big": "img/lostfiles/big/guard-s-recording-1.webp"},
+    {"id": "lf-guard-s-recording-2", "name": "Guard's Recording #2", "note": "Notes — Seen on a ground in the waterfall portion of the caves, next to the guaranteed Level 2 Keycard. Accessed by clicking the helmet.", "img": "img/lostfiles/guard-s-recording-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Guard's_Recording_#2", "order": 22, "sec": "Notes", "region": "Ruined Falls", "big": "img/lostfiles/big/guard-s-recording-2.webp"},
+    {"id": "lf-hot-air-balloon", "name": "Hot Air Balloon", "note": "Notes — Seen right in front of the Hot Air Balloon.", "img": "img/lostfiles/hot-air-balloon.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Hot_Air_Balloon", "order": 23, "sec": "Notes", "region": "Rock B", "big": "img/lostfiles/big/hot-air-balloon.webp"},
+    {"id": "lf-nature-s-barb", "name": "Nature's Barb", "note": "Notes — Seen sitting on a box in a tent next to the Observatory.", "img": "img/lostfiles/nature-s-barb.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Nature's_Barb", "order": 24, "sec": "Notes", "region": "Observatory", "big": "img/lostfiles/big/nature-s-barb.webp"},
+    {"id": "lf-the-obscura-seal", "name": "The Obscura Seal", "note": "Notes — Seen next to the Obscura Seal capsule containing the Invisible Pack, located behind a hidden wall in the caves denoted by a purple glow.", "img": "img/lostfiles/the-obscura-seal.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Obscura_Seal", "order": 25, "sec": "Notes", "region": "Secret Cave", "big": "img/lostfiles/big/the-obscura-seal.webp"},
+    {"id": "lf-project-tomb", "name": "Project TOMB", "note": "Notes — Seen sitting in on the floor in the Archives section of the Facility.", "img": "img/lostfiles/project-tomb.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Project_TOMB", "order": 26, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/project-tomb.webp"},
+    {"id": "lf-security-s-note-1", "name": "Security's Note #1", "note": "Notes — Seen in the vent used to gain access to the Facility.", "img": "img/lostfiles/security-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#1", "order": 27, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/security-s-note-1.webp"},
+    {"id": "lf-security-s-note-2", "name": "Security's Note #2", "note": "Notes — Seen in the sand along the shoreline of the Docks.", "img": "img/lostfiles/security-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#2", "order": 28, "sec": "Notes", "region": "Docks", "big": "img/lostfiles/big/security-s-note-2.webp"},
+    {"id": "lf-security-s-note-3", "name": "Security's Note #3", "note": "Notes — Seen on a table in a secret room below the Greenhouse.", "img": "img/lostfiles/security-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Security's_Note_#3", "order": 29, "sec": "Notes", "region": "Greenhouse", "big": "img/lostfiles/big/security-s-note-3.webp"},
+    {"id": "lf-survivor-s-note-1", "name": "Survivor's Note #1", "note": "Notes — Seen on a table in the Docks.", "img": "img/lostfiles/survivor-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Survivor's_Note_#1", "order": 30, "sec": "Notes", "region": "Docks", "big": "img/lostfiles/big/survivor-s-note-1.webp"},
+    {"id": "lf-survivor-s-note-2", "name": "Survivor's Note #2", "note": "Notes — Seen on the floor of the Plane Shed.", "img": "img/lostfiles/survivor-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Survivor's_Note_#2", "order": 31, "sec": "Notes", "region": "Plane Shed", "big": "img/lostfiles/big/survivor-s-note-2.webp"},
+    {"id": "lf-painter-s-note-1", "name": "Painter's Note #1", "note": "Notes — Seen attached to a canvas at the Rock Pools.", "img": "img/lostfiles/painter-s-note-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#1", "order": 32, "sec": "Notes", "region": "Rock Pools", "big": "img/lostfiles/big/painter-s-note-1.webp"},
+    {"id": "lf-painter-s-note-2", "name": "Painter's Note #2", "note": "Notes — Seen above a canvas along the shore of the Grand Lake, closer to the Mountain.", "img": "img/lostfiles/painter-s-note-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#2", "order": 33, "sec": "Notes", "region": "Grand Lake", "big": "img/lostfiles/big/painter-s-note-2.webp"},
+    {"id": "lf-painter-s-note-3", "name": "Painter's Note #3", "note": "Notes — Seen on the ground next to a canvas at the Cove.", "img": "img/lostfiles/painter-s-note-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Painter's_Note_#3", "order": 34, "sec": "Notes", "region": "Cove", "big": "img/lostfiles/big/painter-s-note-3.webp"},
+    {"id": "lf-mutated-cave", "name": "Mutated Cave", "note": "Notes — Seen sitting on the ground in a small cave area near the Facility, which also has a Guard Rifle spawn.", "img": "img/lostfiles/mutated-cave.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Mutated_Cave", "order": 35, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/mutated-cave.webp"},
+    {"id": "lf-subterranean-survey-team", "name": "Subterranean Survey Team", "note": "Notes — Seen at the base of a large metal truss in a hidden area of the caves, accessible via a hole on the side of the mountain near the Military Camp.", "img": "img/lostfiles/subterranean-survey-team.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Subterranean_Survey_Team", "order": 36, "sec": "Notes", "region": "Hidden Cave", "big": "img/lostfiles/big/subterranean-survey-team.webp"},
+    {"id": "lf-bug-talk", "name": "Bug Talk", "note": "Notes — Seen behind some lockers in Wing A of the Facility.", "img": "img/lostfiles/bug-talk.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Bug_Talk", "order": 37, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/bug-talk.webp"},
+    {"id": "lf-the-old-warehouse-1", "name": "The Old Warehouse #1", "note": "Notes — Seen sitting on the table next to the Gate Control consoles in the Facility.", "img": "img/lostfiles/the-old-warehouse-1.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#1", "order": 38, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/the-old-warehouse-1.webp"},
+    {"id": "lf-the-old-warehouse-2", "name": "The Old Warehouse #2", "note": "Notes — Seen next to some mannequins in a room within the Archives section of the Facility.", "img": "img/lostfiles/the-old-warehouse-2.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#2", "order": 39, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/the-old-warehouse-2.webp"},
+    {"id": "lf-the-old-warehouse-3", "name": "The Old Warehouse #3", "note": "Notes — Seen sitting on a shelf in the first locked side room in the Facility immediately after the Slicer Trap. Accessible by breaking the window.", "img": "img/lostfiles/the-old-warehouse-3.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Old_Warehouse_#3", "order": 40, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/the-old-warehouse-3.webp"},
+    {"id": "lf-final-inspections", "name": "Final Inspections", "note": "Notes — Seen sitting on a table in Wing B of the Facility.", "img": "img/lostfiles/final-inspections.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Final_Inspections", "order": 41, "sec": "Notes", "region": "Facility", "big": "img/lostfiles/big/final-inspections.webp"},
+    {"id": "lf-the-beetle-mutation", "name": "The Beetle Mutation", "note": "Notes — Seen sitting on a crate in the 'Blue Mantis Location Update' panel room in the Filtration Chamber in the Umbra Mothership.", "img": "img/lostfiles/the-beetle-mutation.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#The_Beetle_Mutation", "order": 42, "sec": "Notes", "region": "Umbra Mothership", "big": "img/lostfiles/big/the-beetle-mutation.webp"},
+    {"id": "lf-friction", "name": "Friction", "note": "Notes — Seen sitting on a table in the beginning of the Room of Successors in the Umbra Mothership.", "img": "img/lostfiles/friction.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Friction", "order": 43, "sec": "Notes", "region": "Umbra Mothership", "big": "img/lostfiles/big/friction.webp"},
+    {"id": "lf-rebel-rebel", "name": "Rebel, Rebel", "note": "Notes — Seen on a table near the portal in the Portal Room in the Orbit II Mothership.", "img": "img/lostfiles/rebel-rebel.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Rebel,_Rebel", "order": 44, "sec": "Notes", "region": "Orbit II Mothership", "big": "img/lostfiles/big/rebel-rebel.webp"},
+    {"id": "lf-unknown-map", "name": "Unknown Map", "note": "Misc — Seen on a shelf in the locked room of the Archive section of the Facility. Accessible by breaking the glass.", "img": "img/lostfiles/unknown-map.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Unknown_Map", "sec": "Misc", "order": 45, "region": "Facility", "big": "img/lostfiles/big/unknown-map.webp"},
+    {"id": "lf-snow-event-note", "name": "Snow Event Note", "note": "Unobtainable Notes — No longer collectable due to the event modifier disabling badges, but it can still be seen in-game.", "img": "img/lostfiles/snow-event-note.webp", "src": "https://badorkbee-games.fandom.com/wiki/Lost_Files#Snow_Event_Note", "gone": true, "tag": "muda a cada evento de Winter", "order": 12, "sec": "Important", "big": "img/lostfiles/big/snow-event-note.webp"}
   ]},
   { tab: "Titles", items: [
     {"id": "tt-island-novice", "name": "Island Novice", "note": "Complete the tutorial.", "img": "", "src": "https://badorkbee-games.fandom.com/wiki/Titles_and_Badges", "kind": "gameplay", "diff": 20, "order": 1},
@@ -600,7 +611,8 @@ function bar() {
 
 function tabs() {
   $("#tabs").innerHTML = TABS().map(t =>
-    `<button data-tab="${esc(t.tab)}" class="${t.tab === tab ? "on" : ""}">[ ${esc(t.tab.toLowerCase())} ${doneIn(t)}/${act(t).length} ]</button>`).join("");
+    `<button data-tab="${esc(t.tab)}" class="${t.tab === tab ? "on" : ""}">[ ${esc(t.tab.toLowerCase())} ${doneIn(t)}/${act(t).length} ]</button>`).join("") +
+    `<button class="gear" data-gear="1" aria-label="configurações" title="configurações">⚙</button>`;
 }
 
 /* Categorias das regiões (cores do filtro). Para mudar uma região de grupo, edite REGION_KIND. */
@@ -711,7 +723,7 @@ function setTab(name) {
   const changed = t.tab !== tab;
   tab = t.tab; filter = ""; render(); if (changed) SND.tab(); return true;
 }
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setTab(b.dataset.tab); });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.gear) { SND.click(); settingsOpen(); } else setTab(b.dataset.tab); });
 $("#list").addEventListener("change", e => {
   if (e.target.dataset.id) { state[e.target.dataset.id] = e.target.checked; save(); render(); checkPromos(); }
 });
@@ -892,11 +904,17 @@ function modal(title, body, buttons) {
   m.querySelector(".win").addEventListener("click", () => fin());   // clicar na janela pula a digitação
 }
 let promoBusy = false;
-function announce(next) {   // popup de título novo; ao aceitar, o título passa a ser exibido
-  promoBusy = true;
+function announce(next) {   // aviso de título/rank novo; o modo (completo, discreto ou desligado) vem das configurações
   const R = RANKS[next];
+  const accept = () => { if (!P.acked.includes(next)) P.acked.push(next); P.equipped = next; savePlayer(); renderCard(); };
+  if (FX.notif !== "full") {   // sem janela: o título é aplicado na hora
+    accept();
+    if (FX.notif === "toast") toast(R.promo ? `promovido: <b>${esc(R.promo[0])} -> ${esc(R.promo[1])}</b>` : `título${R.secret ? " secreto" : ""}: <b>${esc(R.label)}</b>`);
+    checkPromos(); return;
+  }
+  promoBusy = true;
   const body = R.promo ? `Você foi promovido de<b>${esc(R.promo[0])} -> ${esc(R.promo[1])}</b>` : `Você desbloqueou o título${R.secret ? " secreto" : ""}<b>${esc(R.label)}</b>`;
-  modal("Parabéns", body, [{ label: "aceitar", fn: () => { if (!P.acked.includes(next)) P.acked.push(next); P.equipped = next; savePlayer(); renderCard(); promoBusy = false; checkPromos(); } }]);
+  modal("Parabéns", body, [{ label: "aceitar", fn: () => { accept(); promoBusy = false; checkPromos(); } }]);
 }
 let titleQ = [];   // títulos da aba Titles destravados automaticamente (aguardando o aviso)
 function autoTitles() {   // título com "needs" (badges/títulos exigidos) é marcado sozinho quando todos estão marcados; repete até estabilizar (cadeias)
@@ -909,9 +927,10 @@ function autoTitles() {   // título com "needs" (badges/títulos exigidos) é m
   if (any) { save(); render(); }
 }
 function announceTitle(id) {
-  const it = DATA.flatMap(t => t.items).find(i => i.id === id);
+  const it = DATA.flatMap(t => t.items).find(i => i.id === id), name = it ? it.name : id;
+  if (FX.notif !== "full") { if (FX.notif === "toast") toast(`título desbloqueado: <b>${esc(name)}</b>`); checkPromos(); return; }
   promoBusy = true;
-  modal("Parabéns", `Você desbloqueou o título<b>${esc(it ? it.name : id)}</b>`, [{ label: "aceitar", fn: () => { promoBusy = false; checkPromos(); } }]);
+  modal("Parabéns", `Você desbloqueou o título<b>${esc(name)}</b>`, [{ label: "aceitar", fn: () => { promoBusy = false; checkPromos(); } }]);
 }
 function checkPromos() {
   autoTitles();
@@ -945,6 +964,11 @@ const SND = (() => {
   const bg = mk(SFX.bg, VOL.bg, true), term = mk(SFX.term, VOL.term, true), note = mk(SFX.note, VOL.note), click = mk(SFX.click, VOL.click), tsw = mk(SFX.tab, VOL.tab);
   const pool = Array.from({ length: 6 }, () => mk(SFX.type, VOL.type));
   let on = true, unlocked = false, pi = 0, tc = 0, fade = 0;
+  const vol = { fx: 1, amb: 1 };   // multiplicadores (0 a 1) vindos das configurações
+  function applyVol() {
+    bg.volume = VOL.bg * vol.amb; term.volume = VOL.term * vol.fx; note.volume = VOL.note * vol.fx; click.volume = VOL.click * vol.fx; tsw.volume = VOL.tab * vol.fx;
+    pool.forEach(a => a.volume = VOL.type * vol.fx);
+  }
   const play = a => { try { const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
   const rewind = a => { try { a.currentTime = 0; } catch (e) {} };
   function startBg() {
@@ -961,6 +985,7 @@ const SND = (() => {
   }, true);
   const api = {
     get on() { return on; },
+    setVol(fx, amb) { vol.fx = fx; vol.amb = amb; applyVol(); },
     set(v) {
       on = !!v;
       if (!on) { bg.pause(); term.pause(); tc = 0; [note, click, tsw, ...pool].forEach(a => a.pause()); } else startBg();
@@ -970,14 +995,14 @@ const SND = (() => {
     note() { if (!on) return; rewind(note); play(note); },
     tab() { if (!on) return; rewind(tsw); play(tsw); },   // troca de aba
     termStart() {   // som de "mensagem do sistema" enquanto um texto está sendo animado
-      tc++; clearInterval(fade); term.volume = VOL.term;
+      tc++; clearInterval(fade); term.volume = VOL.term * vol.fx;
       if (on && term.paused) { rewind(term); play(term); }
     },
     termStop(force) {
       tc = force ? 0 : Math.max(0, tc - 1);
       if (tc > 0 || term.paused) return;
       clearInterval(fade);
-      fade = setInterval(() => { if (term.volume > .08) term.volume = Math.max(0, term.volume - .08); else { clearInterval(fade); term.pause(); term.volume = VOL.term; } }, 25);
+      fade = setInterval(() => { if (term.volume > .08) term.volume = Math.max(0, term.volume - .08); else { clearInterval(fade); term.pause(); term.volume = VOL.term * vol.fx; } }, 25);
     }
   };
   return api;
@@ -985,7 +1010,7 @@ const SND = (() => {
 
 /* ============ EFEITOS: tela (monitor/listras), brilho e som ============ */
 const FXK = "isle-fx";
-let FX = { crt: true, glow: true, sound: true };
+let FX = { crt: true, glow: true, sound: true, vfx: 100, vamb: 100, notif: "full" };   // vfx/vamb = volume em % (passos de 10) · notif: full | toast | off
 try { Object.assign(FX, JSON.parse(localStorage.getItem(FXK)) || {}); } catch (e) {}
 function applyFx() {
   document.body.classList.toggle("crt-off", !FX.crt);
@@ -994,6 +1019,7 @@ function applyFx() {
   $("#fxglow").setAttribute("aria-pressed", String(!!FX.glow));
   $("#fxsnd").setAttribute("aria-pressed", String(FX.sound !== false));
   SND.set(FX.sound !== false);
+  SND.setVol(FX.vfx / 100, FX.vamb / 100);
   try { localStorage.setItem(FXK, JSON.stringify(FX)); } catch (e) {}
 }
 $("#fxscr").addEventListener("click", () => { FX.crt = !FX.crt; applyFx(); });
@@ -1140,14 +1166,14 @@ const SCHEM_MAP = {
 const schemFolder = it => it.name.startsWith("Journal: ") ? "Journals" : (SCHEM_MAP[it.name] || "Found");
 let exPath = [], exFile = null;
 const lfItems = () => DATA.find(t => t.tab === "Lost Files").items;
-const imgsOf = it => (it.imgs || [it.img]).filter(Boolean);
+const imgsOf = it => (it.imgs && it.imgs.length ? it.imgs : [it.img]).filter(Boolean).map(x => typeof x === "string" ? { src: x, name: "" } : x);
 function exList() {
   const all = lfItems(), p = exPath;
   if (!p.length) return { dirs: SCHEM_FOLDERS.map(f => ({ name: f, n: all.filter(i => schemFolder(i) === f).length })), files: [] };
   const inF = all.filter(i => schemFolder(i) === p[0]).sort((a, b) => byName(a.name, b.name));
   if (p[0] === "Journals" && p.length === 1) return { dirs: inF.map(i => ({ name: i.name.replace("Journal: ", ""), n: imgsOf(i).length })), files: [] };
-  if (p[0] === "Journals") { const it = inF.find(i => i.name === "Journal: " + p[1]); return { dirs: [], files: it ? imgsOf(it).map((img, k) => ({ name: `${p[1]} — foto ${k + 1}`, img, item: it })) : [] }; }
-  return { dirs: [], files: inF.map(i => ({ name: i.name, img: i.img, item: i })) };
+  if (p[0] === "Journals") { const it = inF.find(i => i.name === "Journal: " + p[1]); return { dirs: [], files: it ? imgsOf(it).map((o, k) => ({ name: `${p[1]} — ${o.name || "foto " + (k + 1)}`, img: o.src, th: o.src, item: it })) : [] }; }
+  return { dirs: [], files: inF.map(i => ({ name: i.name, img: i.big || i.img, th: i.img, item: i })) };
 }
 function exRender() {
   const path = "B-CORP:/schematics" + exPath.map(x => "/" + x).join("") + (exFile ? "/" + exFile.name : "");
@@ -1160,7 +1186,7 @@ function exRender() {
   } else {
     const L = exList();
     h += L.dirs.map(d => `<button class="exrow" data-dir="${esc(d.name)}"><span class="dir">▸ [DIR]</span> ${esc(d.name)} <span class="dim">${d.n}</span></button>`).join("");
-    h += L.files.map((f, i) => `<button class="exrow" data-file="${i}"><img class="th" src="${esc(f.img)}" alt="" loading="lazy"><span>${esc(f.name)}</span>${state[f.item.id] ? '<span class="ac">✓</span>' : ""}</button>`).join("");
+    h += L.files.map((f, i) => `<button class="exrow" data-file="${i}"><img class="th" src="${esc(f.th || f.img)}" alt="" loading="lazy"><span>${esc(f.name)}</span>${state[f.item.id] ? '<span class="ac">✓</span>' : ""}</button>`).join("");
     if (!L.dirs.length && !L.files.length) h += `<div class="dim" style="padding:12px 0">// vazio</div>`;
   }
   $("#explorer").innerHTML = h;
@@ -1183,7 +1209,7 @@ $("#explorer").addEventListener("change", e => {
 const MAP_IMG = "img/island-map.webp", MAP_W = 1000, MAP_H = 787;
 const MLAYERS = { loc: { label: "locations", color: "#ff5d5d", shape: "c" }, lf: { label: "lost files", color: "#ffd54a", shape: "d" }, col: { label: "collectibles", color: "#ff7ab8", shape: "s" } };
 /* Marcadores embutidos (edite aqui): { name, x, y, note, ref } — x e y em pixels do mapa (veja o HUD; Shift+clique copia a coordenada);
-   ref (opcional) = id de um item do checklist, para marcar como encontrado direto no mapa. Os 3 abaixo são só exemplos. */
+   ref (opcional) = id de um item do checklist, para marcar como encontrado direto no mapa. */
 const BUILTIN = {
   /* locations: os 51 pontos do mapa do jogo (círculo vermelho = GPS, losango roxo = misc: t:"misc"). Faltam os do subsolo (Facility, Sewers...). reg = nome da região do checklist, quando difere. */
   loc: [
@@ -1239,8 +1265,136 @@ const BUILTIN = {
     {"name": "Observatory", "x": 465, "y": 589},
     {"name": "Volcano", "x": 622, "y": 666}
   ],
-  lf:  [{ name: "Parasite Armor Plan", x: 358, y: 173, ref: "lf-parasite-armor-plan", note: "Exemplo — edite BUILTIN.lf no código." }],
-  col: [{ name: "Ball of Hope", x: 334, y: 173, ref: "cl-ball-of-hope", note: "Exemplo — edite BUILTIN.col no código." }]
+  /* lost files e collectibles: posições tiradas dos prints da wiki (ponto verde #00ff05) convertidas para este mapa; ref = id do item no checklist */
+  lf: [
+    {"name": "Bug Talk", "x": 463, "y": 201, "ref": "lf-bug-talk", "note": "Notes — Seen behind some lockers in Wing A of the Facility."},
+    {"name": "Excavation Report", "x": 450, "y": 300, "ref": "lf-excavation-report", "note": "Notes — Seen on the ground in the lower portion of the Mine Entrance."},
+    {"name": "Final Inspections", "x": 511, "y": 196, "ref": "lf-final-inspections", "note": "Notes — Seen sitting on a table in Wing B of the Facility."},
+    {"name": "Giver's Note #1", "x": 558, "y": 369, "ref": "lf-giver-s-note-1", "note": "Notes — Seen on the ground in a hidden portion of the caves, accessible via a vertical hole on the Mountainside near the Military Camp."},
+    {"name": "Giver's Note #2", "x": 561, "y": 363, "ref": "lf-giver-s-note-2", "note": "Notes — Seen on the ground in a hidden portion of the Caves, accessible via a vertical hole on the Mountainside near the Military Camp."},
+    {"name": "Giver's Note #3", "x": 560, "y": 370, "ref": "lf-giver-s-note-3", "note": "Notes — Seen on the ground in a hidden portion of the Caves, accessible via a vertical hole on the Mountainside near the Military Camp."},
+    {"name": "Giver's Note #4", "x": 558, "y": 373, "ref": "lf-giver-s-note-4", "note": "Notes — Seen on the ground in a hidden portion of the caves, accessible a vertical hole on the Mountainside near the Military Camp."},
+    {"name": "Guard's Recording #1", "x": 130, "y": 498, "ref": "lf-guard-s-recording-1", "note": "Notes — Seen on the ground next to a pool of blood right next to the Impact Zone. Accessed by clicking the helmet."},
+    {"name": "Guard's Recording #2", "x": 430, "y": 425, "ref": "lf-guard-s-recording-2", "note": "Notes — Seen on a ground in the waterfall portion of the caves, next to the guaranteed Level 2 Keycard. Accessed by clicking the helmet."},
+    {"name": "Hot Air Balloon", "x": 802, "y": 352, "ref": "lf-hot-air-balloon", "note": "Notes — Seen right in front of the Hot Air Balloon."},
+    {"name": "Island Map", "x": 494, "y": 358, "ref": "lf-island-map", "note": "Maps — Seen on the wall in the Radio Tower."},
+    {"name": "Journey to the Island.", "x": 138, "y": 455, "ref": "lf-journey-to-the-island", "note": "Notes — Seen sitting on the outside of the Shipwreck next to a Flashlight."},
+    {"name": "Mutated Cave", "x": 492, "y": 295, "ref": "lf-mutated-cave", "note": "Notes — Seen sitting on the ground in a small cave area near the Facility, which also has a Guard Rifle spawn."},
+    {"name": "Nature's Barb", "x": 440, "y": 582, "ref": "lf-nature-s-barb", "note": "Notes — Seen sitting on a box in a tent next to the Observatory."},
+    {"name": "Painter's Note #1", "x": 592, "y": 473, "ref": "lf-painter-s-note-1", "note": "Notes — Seen attached to a canvas at the Rock Pools."},
+    {"name": "Painter's Note #2", "x": 419, "y": 462, "ref": "lf-painter-s-note-2", "note": "Notes — Seen above a canvas along the shore of the Grand Lake, closer to the Mountain."},
+    {"name": "Painter's Note #3", "x": 142, "y": 373, "ref": "lf-painter-s-note-3", "note": "Notes — Seen on the ground next to a canvas at the Cove."},
+    {"name": "Parasite Armor Plan", "x": 387, "y": 247, "ref": "lf-parasite-armor-plan", "note": "Important — Seen on a desk next to the Parasite Chamber in the Lair."},
+    {"name": "Project TOMB", "x": 467, "y": 215, "ref": "lf-project-tomb", "note": "Notes — Seen sitting in on the floor in the Archives section of the Facility."},
+    {"name": "Scribed Rune", "x": 231, "y": 482, "ref": "lf-scribed-rune", "note": "Important — Seen in the grass leaning against a pillar at the Rock Circle."},
+    {"name": "Security Log: Prisoner Transfer", "x": 145, "y": 462, "ref": "lf-security-log-prisoner-transfer", "note": "Notes — Seen sitting in the cargo hold in the lower deck of the Shipwreck, directly below where players spawn into the game."},
+    {"name": "Security's Note #1", "x": 492, "y": 244, "ref": "lf-security-s-note-1", "note": "Notes — Seen in the vent used to gain access to the Facility."},
+    {"name": "Security's Note #2", "x": 508, "y": 188, "ref": "lf-security-s-note-2", "note": "Notes — Seen in the sand along the shoreline of the Docks."},
+    {"name": "Security's Note #3", "x": 461, "y": 313, "ref": "lf-security-s-note-3", "note": "Notes — Seen on a table in a secret room below the Greenhouse."},
+    {"name": "Snow Event Note", "x": 103, "y": 476, "ref": "lf-snow-event-note", "note": "Unobtainable Notes — No longer collectable due to the event modifier disabling badges, but it can still be seen in-game."},
+    {"name": "Subterranean Survey Team", "x": 552, "y": 354, "ref": "lf-subterranean-survey-team", "note": "Notes — Seen at the base of a large metal truss in a hidden area of the caves, accessible via a hole on the side of the mountain near the Military Camp."},
+    {"name": "Survivor's Note #1", "x": 512, "y": 215, "ref": "lf-survivor-s-note-1", "note": "Notes — Seen on a table in the Docks."},
+    {"name": "Survivor's Note #2", "x": 370, "y": 214, "ref": "lf-survivor-s-note-2", "note": "Notes — Seen on the floor of the Plane Shed."},
+    {"name": "The Obscura Seal", "x": 539, "y": 376, "ref": "lf-the-obscura-seal", "note": "Notes — Seen next to the Obscura Seal capsule containing the Invisible Pack, located behind a hidden wall in the caves denoted by a purple glow."},
+    {"name": "The Old Warehouse #1", "x": 507, "y": 211, "ref": "lf-the-old-warehouse-1", "note": "Notes — Seen sitting on the table next to the Gate Control consoles in the Facility."},
+    {"name": "The Old Warehouse #2", "x": 505, "y": 246, "ref": "lf-the-old-warehouse-2", "note": "Notes — Seen next to some mannequins in a room within the Archives section of the Facility."},
+    {"name": "The Old Warehouse #3", "x": 476, "y": 209, "ref": "lf-the-old-warehouse-3", "note": "Notes — Seen sitting on a shelf in the first locked side room in the Facility immediately after the Slicer Trap. Accessible by breaking the window."},
+    {"name": "Unknown Map", "x": 475, "y": 210, "ref": "lf-unknown-map", "note": "Misc — Seen on a shelf in the locked room of the Archive section of the Facility. Accessible by breaking the glass."}
+  ],
+  col: [
+    {"name": "Action Figure", "x": 673, "y": 461, "ref": "cl-action-figure", "note": "The Action Figure is located within a sunken shipwreck below the water alongside the Bungalows and Rock B."},
+    {"name": "Agent-Bar", "x": 482, "y": 538, "ref": "cl-agent-bar", "note": "The Agent-Bar can be seen under the bridge from Observatory to the Mountain Cave Entrance on the Observatory's side."},
+    {"name": "Alien Jar", "x": 296, "y": 463, "ref": "cl-alien-jar", "note": "The Alien Jar is located at the base of a tree along the shore of the center lake. It is also very close to the lakehouse."},
+    {"name": "Ape Man", "x": 176, "y": 488, "ref": "cl-ape-man", "note": "Ape Man can be found hiding near the ship behind a tree. Due to his proximity to the ship, the player can find him soon after they spawn."},
+    {"name": "Arcade Machine", "x": 360, "y": 455, "ref": "cl-arcade-machine", "note": "The Arcade Machine can be found at the bottom of the Grand Lake. Diving gear is required to get it."},
+    {"name": "Babo", "x": 459, "y": 588, "ref": "cl-babo", "note": "Babo the weird-looking pig alien thing can be found at the Observatory hiding underneath a desk."},
+    {"name": "Ball of Hope", "x": 359, "y": 193, "ref": "cl-ball-of-hope", "note": "The Ball of Hope can be found along the top of the entrance to the Lair, found on the opposite side of the Airstrip as the Lighthouse."},
+    {"name": "Bananas", "x": 489, "y": 356, "ref": "cl-bananas", "note": "The Bananas can be found by the Radio Tower on the fence with vines on it."},
+    {"name": "Basement Key", "x": 513, "y": 358, "ref": "cl-basement-key", "note": "Basement Key can be found in the green portal room of the caves, which is the largest individual room with many stalactites and stalagmites."},
+    {"name": "Bird Poster", "x": 362, "y": 584, "ref": "cl-bird-poster", "note": "Bird Poster can be found on the side of one of the Generators."},
+    {"name": "Black Headband", "x": 320, "y": 410, "ref": "cl-black-headband", "note": "The Black Headband, similar to Dragon Brinsop, is located on the Watchtower. More specifically, the Black Headband is hanging from the roof on the corner opposite to the ladder leading up to it."},
+    {"name": "Blue Fish", "x": 278, "y": 603, "ref": "cl-blue-fish", "note": "The Blue Fish is near the Orange Fish and is located along the shoreline between the Villa Front and Generators."},
+    {"name": "Botanist Hat", "x": 440, "y": 580, "ref": "cl-botanist-hat", "note": "The Botanist Hat can be found by the observatory inside of the tent on top of a box."},
+    {"name": "Bottled Ship", "x": 693, "y": 403, "ref": "cl-bottled-ship", "note": "Bottled Ship can be found along the edge of one of the pools near the Stone Ruins."},
+    {"name": "Broken Compass", "x": 547, "y": 353, "ref": "cl-broken-compass", "note": "Broken Compass can be found inside of the roof of the small building in the Military Camp on the mountainside facing the Hangar."},
+    {"name": "Cheese", "x": 509, "y": 265, "ref": "cl-cheese", "note": "The Cheese can be located in the first room that the player encounters when entering the Facility (accessible through the caves or the locked door below the docks, the code to which can be found in the docks). It is on a locker in the corner."},
+    {"name": "Chill Egg", "x": 322, "y": 603, "ref": "cl-chill-egg", "note": "Chill Egg can be found behind a large rock along Generator Shore."},
+    {"name": "CLASSIFIED", "x": 449, "y": 314, "ref": "cl-classified", "note": "Classified] can be found along the entrance to the Pylon puzzle in the Mine Entrance."},
+    {"name": "Clownbread", "x": 539, "y": 320, "ref": "cl-clownbread", "note": "The Clownbread is located within Monkeyland, which is the term used to describe the area of the caves in which the Snake also lurks. It is located in a cave adjacent to the upper portion of the brown tower that can be seen near the center of the large cavern that the players soon encounter after entering Monkeyland."},
+    {"name": "Controller", "x": 508, "y": 196, "ref": "cl-controller", "note": "Controller can be found below a gate in the hallway of Wing B of the facility."},
+    {"name": "Cool Coin", "x": 460, "y": 579, "ref": "cl-cool-coin", "note": "Cool Coin can be found along the outer walkway of the Observatory."},
+    {"name": "Cool Plush", "x": 578, "y": 452, "ref": "cl-cool-plush", "note": "Cool Plush can be found behind a waterfall along the base of a mountain, close to the Crashed Plane."},
+    {"name": "Cool R Figure", "x": 738, "y": 576, "ref": "cl-cool-r-figure", "note": "Cool R Figure can be found along the sandy shoreline of Rock A."},
+    {"name": "Donut", "x": 546, "y": 421, "ref": "cl-donut", "note": "Donut can be found behind one of the chairs in the Plane Crash on the mountainside."},
+    {"name": "Dragon Aer Draco", "x": 368, "y": 212, "ref": "cl-dragon-aer-draco", "note": "This dragon head can be found inside of the Plane Shed hiding inside of a box. The plane shed is near the plane which is near the Lighthouse."},
+    {"name": "Dragon Brinsop", "x": 320, "y": 410, "ref": "cl-dragon-brinsop", "note": "Dragon Brinsop can be found near the Warehouses in the Watchtower and is hiding in the corner of the desk."},
+    {"name": "Dragon Glaurung", "x": 491, "y": 357, "ref": "cl-dragon-glaurung", "note": "Dragon Glaurung can be found at the Radio Tower and is inside and on top of a box."},
+    {"name": "Dud Bomb", "x": 547, "y": 353, "ref": "cl-dud-bomb", "note": "Dud Bomb can be found inside of the roof of the small building in the Military Encampment on the mountainside facing the Hangar."},
+    {"name": "Eerie Sketch", "x": 192, "y": 452, "ref": "cl-eerie-sketch", "note": "Eerie Sketch can be found on a tree in front of the Impact Zone."},
+    {"name": "Fish Man", "x": 514, "y": 207, "ref": "cl-fish-man", "note": "Fish Man can be found near the Docks hiding by a pole under the house."},
+    {"name": "Flamingo", "x": 308, "y": 279, "ref": "cl-flamingo", "note": "The Flamingo can be found at the very top of the Lighthouse."},
+    {"name": "Formidulosus", "x": 355, "y": 264, "ref": "cl-formidulosus", "note": "Formidulosus can be found on a desk near the Upgrader."},
+    {"name": "Ghost Dragon", "x": 439, "y": 333, "ref": "cl-ghost-dragon", "note": "Ghost Dragon can be found on top the left-most statue in the entrance to Ape City."},
+    {"name": "Golden Feather", "x": 679, "y": 500, "ref": "cl-golden-feather", "note": "The Golden Feather can be found in Campsite B on Rock A (see: Points of Interest map). It is attached to the corners of one of the tents."},
+    {"name": "Golden Hammer", "x": 137, "y": 456, "ref": "cl-golden-hammer", "note": "Golden Hammer can be found in the Shipwreck's Armory."},
+    {"name": "Head", "x": 517, "y": 205, "ref": "cl-head", "note": "The Head can be found hanging on a string of Lightbulbs at the Docks and can easily be mistaken for one."},
+    {"name": "Hot Cocoa", "x": 491, "y": 354, "ref": "cl-hot-cocoa", "note": "Hot Cocoa can be found on a desk in the Radio Tower, next to the TV."},
+    {"name": "Huge Pumpkin", "x": 461, "y": 306, "ref": "cl-huge-pumpkin", "note": "Huge Pumpkin can be found in an abandoned Greenhouse on the mountainside."},
+    {"name": "Island Monster Doll", "x": 462, "y": 314, "ref": "cl-island-monster-doll", "note": "Island Monster Doll can be found sitting on a chair in a secret room below the abandoned Greenhouse on the mountainside."},
+    {"name": "Isle Fanboy", "x": 473, "y": 214, "ref": "cl-isle-fanboy", "note": "Underground (see its GPS location on the wiki)."},
+    {"name": "Isle Postcard", "x": 657, "y": 487, "ref": "cl-isle-postcard", "note": "The Isle Postcard can be found in one of the huts that are built with wood above the water. The Shovel can also be found on the shore beside the huts."},
+    {"name": "Jack", "x": 378, "y": 241, "ref": "cl-jack", "note": "Jack can be found below one of the bridge walkways in the Lair."},
+    {"name": "Lie", "x": 474, "y": 202, "ref": "cl-lie", "note": "The Lie is a collectible that can be found in Wing A of the Facility alongside some lab equipment."},
+    {"name": "Little Devil", "x": 415, "y": 329, "ref": "cl-little-devil", "note": "Little Devil can be found in the Dragon's room in Ape City."},
+    {"name": "Little Spider Plush", "x": 216, "y": 482, "ref": "cl-little-spider-plush", "note": "Little Spider Plush can be found in Mantis's ship after it crashes into the Circle in the Jungle."},
+    {"name": "Lollipop", "x": 105, "y": 455, "ref": "cl-lollipop", "note": "The Lollipop is located behind the Shipwreck on the right side (facing the ship from the back), close to the opened crate that usually contains a weapon or item."},
+    {"name": "Memory Leak", "x": 493, "y": 368, "ref": "cl-memory-leak", "note": "Memory Leak can be found at the highest point on the island."},
+    {"name": "Milk", "x": 494, "y": 357, "ref": "cl-milk", "note": "Milk can be found sitting on a table in the Radio Tower."},
+    {"name": "Mining Cap", "x": 448, "y": 297, "ref": "cl-mining-cap", "note": "Mining Cap can be found sitting in a minecart in the lower level of the Mine Entrance."},
+    {"name": "Moai", "x": 678, "y": 400, "ref": "cl-moai", "note": "Moai can be found in a tunnel travelling through upper portion of the Stone Ruins peninsula."},
+    {"name": "Mouthwash", "x": 514, "y": 391, "ref": "cl-mouthwash", "note": "Mouthwashcan be found at the top-most portion of the main Central Reservoir room."},
+    {"name": "Mushroom Man", "x": 249, "y": 477, "ref": "cl-mushroom-man", "note": "To get this collectible, the player will have to go to the stone statues near where the boat is and beside one of them will be the Mushroom Man."},
+    {"name": "Old Painting", "x": 461, "y": 310, "ref": "cl-old-painting", "note": "Old Painting can be found in the 'basement' of the Greenhouse. The painting's appearance may change based on when the player finds it."},
+    {"name": "Old Photograph", "x": 482, "y": 643, "ref": "cl-old-photograph", "note": "The Old Photograph can be found on a sand pile along the shore. It is a minuscule block that has a slight color difference to the sand. It will most likely be hard to spot. If the player goes to the beach adjacent to the Observatory, they will see a small cave."},
+    {"name": "Orange Fish", "x": 287, "y": 621, "ref": "cl-orange-fish", "note": "The Orange Fish is hiding behind a rock on the water along the shoreline between the villas (seen in the background) and Generators."},
+    {"name": "Parallel Cosmoglass", "x": 684, "y": 421, "ref": "cl-parallel-cosmoglass", "note": "Parallel Cosmoglass can be found behind a waterfall alongside the Stone Ruins peninsula facing Rock A."},
+    {"name": "Pineapple", "x": 484, "y": 503, "ref": "cl-pineapple", "note": "The pineapple is a collectible that can be found to the left of the bridge on the other side of the Observatory. It is under the water and slightly below the shore in the water, can be hard to spot if using low graphics as the water is not transparent."},
+    {"name": "Pink Bunny", "x": 360, "y": 372, "ref": "cl-pink-bunny", "note": "The Pink Bunny is located underneath a set of pipes sticking out of the ground by the warehouses."},
+    {"name": "Plane Statue", "x": 666, "y": 286, "ref": "cl-plane-statue", "note": "Plane Statue can be found on a table in the Hangar's watchtower."},
+    {"name": "Planta Bar", "x": 295, "y": 458, "ref": "cl-planta-bar", "note": "Planta Bar can be found at the base of a dead tree near the fishing cabin on the Grand Lake."},
+    {"name": "Plastic Crowbar", "x": 712, "y": 512, "ref": "cl-plastic-crowbar", "note": "Plastic Crowbar can be found sticking out of a tree on top of Rock A."},
+    {"name": "Prehistoric Cranium", "x": 404, "y": 177, "ref": "cl-prehistoric-cranium", "note": "Prehistoric Cranium can be found near the White Ape City button."},
+    {"name": "Purple Pumpkin", "x": 120, "y": 454, "ref": "cl-purple-pumpkin", "note": "Purple Pumpkin can be found on a pipe in the elevator room of the Impact Zone ship, adjacent to the Engine room."},
+    {"name": "Remnant Of The Past", "x": 527, "y": 314, "ref": "cl-remnant-of-the-past", "note": "Remnant Of The Past can be found in the loot room in the hidden area of the Bunker, which is immediately to the left of the frogspawn room hidden behind the destructible sheet metal."},
+    {"name": "RixspARK", "x": 531, "y": 325, "ref": "cl-rixspark", "note": "RixspARK can be found on the lower platform of the tower in the middle of Monkeyland."},
+    {"name": "Roffie", "x": 560, "y": 354, "ref": "cl-roffie", "note": "Roffie can be found on the watchtower in the military encampment on the side of the mountain facing the hangar. This collectible is unique in that it is scripted; it only appears at night and when it does, it flies down and perches on the wall via an animation."},
+    {"name": "Rose", "x": 436, "y": 295, "ref": "cl-rose", "note": "The Rose can be found inside of a tipped over minecart inside of the mines. The mines are located between the Warehouses and Lighthouse."},
+    {"name": "Runner Trophy", "x": 482, "y": 236, "ref": "cl-runner-trophy", "note": "Runner Trophy can be found on a pillar in the Parasite's room of the Facility."},
+    {"name": "Rusty Globe", "x": 124, "y": 278, "ref": "cl-rusty-globe", "note": "Rusty Globe can be found next to Blue Button on a rock located far within the Archipelago."},
+    {"name": "Shark", "x": 569, "y": 689, "ref": "cl-shark", "note": "The shark is located far off the coast of the Observatory, near the Volcano. While it is not within the Volcano, it is still close to the entrance. The Volcano can also be easy to locate as it periodically sends steam particles out of the water."},
+    {"name": "Shovel", "x": 625, "y": 468, "ref": "cl-shovel", "note": "The Shovel is a collectible found on the shore beside the huts above the water. The Isle Postcard can also be found in one of the huts."},
+    {"name": "Sircher", "x": 466, "y": 641, "ref": "cl-sircher", "note": "Sircher can be found hanging off the edge of a rock near the Observatory."},
+    {"name": "Sketch Book", "x": 696, "y": 190, "ref": "cl-sketch-book", "note": "Sketch Book can be found on the peninsula extending from the Hangar that is not the Arches."},
+    {"name": "Sodium Chloride", "x": 308, "y": 278, "ref": "cl-sodium-chloride", "note": "Sodium Chloride can be found at the Lighthouse. It is sitting right next to a lantern on the second floor."},
+    {"name": "Sombrero Cat", "x": 800, "y": 358, "ref": "cl-sombrero-cat", "note": "Sombrero Cat can be found on one of the wood poles above the Hot Air Balloon."},
+    {"name": "Stanana Doll", "x": 671, "y": 460, "ref": "cl-stanana-doll", "note": "Stanana Doll can be found on the windowsill of the one of the houses near the center of Bungalows."},
+    {"name": "Steam Happy", "x": 745, "y": 208, "ref": "cl-steam-happy", "note": "Steam Happy can be found at the end of a pipe within The Depths."},
+    {"name": "Strange Flashlight", "x": 515, "y": 404, "ref": "cl-strange-flashlight", "note": "Strange Flashlight can be found in a portion of the caves adjacent to the Central Reservoir shining against the wall."},
+    {"name": "Suspicious Block Of Cheese", "x": 303, "y": 452, "ref": "cl-suspicious-block-of-cheese", "note": "Suspicious Block of Cheese can be found in the window of the fishing hut on the Grand Lake."},
+    {"name": "Sword", "x": 460, "y": 352, "ref": "cl-sword", "note": "The Sword is located by the entrance to Ape City stuck inside of a rock. The player can only reach this area by going through the caves."},
+    {"name": "Teapot", "x": 262, "y": 246, "ref": "cl-teapot", "note": "The Teapot is located on the top deck within the Cargo Ship."},
+    {"name": "Teh Plush", "x": 495, "y": 304, "ref": "cl-teh-plush", "note": "Teh Plush can be found in the main room of the Bunker."},
+    {"name": "Teh Rock", "x": 301, "y": 452, "ref": "cl-teh-rock", "note": "Teh Rock can be found below the fishing hut on the Grand Lake."},
+    {"name": "The Spider", "x": 87, "y": 472, "ref": "cl-the-spider", "note": "The Spider can be found hanging from one of the arches in Spider's Perch. It only drops down from the rock from 6 AM to 7 AM each day."},
+    {"name": "Timer", "x": 120, "y": 520, "ref": "cl-timer", "note": "Timer can be found along the shoreline between Spider's Perch and Impact Coastline. Additionally, the Timer visually counts up from 0 to 60 seconds at the start of the game and disappears after it reaches 60 seconds."},
+    {"name": "Tiny Diver", "x": 371, "y": 688, "ref": "cl-tiny-diver", "note": "Tiny Diver can be found on a stone pillar far off the Generator Shore. Note that the GPS location is not perfectly accurate as the true GPS location extends off of the map."},
+    {"name": "Tiny Snake", "x": 377, "y": 260, "ref": "cl-tiny-snake", "note": "Tiny Snake can be found next to the Alien Ship in the Lair."},
+    {"name": "Tourist Camera", "x": 522, "y": 196, "ref": "cl-tourist-camera", "note": "The Tourist Camera is located below the Docks in an underwater cave. The entrance to the cave is below the water along the shoreline between the two wooden docks, although closer to one than the other. Diving Gear is recommended to obtain it."},
+    {"name": "Tree Bee", "x": 546, "y": 408, "ref": "cl-tree-bee", "note": "Tree Bee can be found in the grass next to the Crashed Plane on the mountainside."},
+    {"name": "Violet Guardia", "x": 641, "y": 272, "ref": "cl-violet-guardia", "note": "Violet Guardian can be found at the Hangar hiding underneath the water tank. It may be difficult to spot due to the grass."},
+    {"name": "Walter", "x": 431, "y": 431, "ref": "cl-walter", "note": "Walter can be found in a tiny cave at the top of the waterfall in the portion of the caves with the guaranteed Tier 2 Keycard spawn and Guard Rifle. A Line Launcher is required to reach it."},
+    {"name": "Weird Shades", "x": 648, "y": 599, "ref": "cl-weird-shades", "note": "The Weird Shades can be found on top of a smaller rock-based island in the area between the Observatory and the Bungalows."}
+  ]
 };
 const MCOLORS = ["#ff4d4d", "#ffb000", "#ffd54a", "#33ff66", "#4dd0e1", "#5aa9ff", "#c792ea", "#ffffff"];
 const MTOOLS = [["pan", "mover"], ["pin", "pin"], ["route", "rota"], ["ruler", "régua"], ["pen", "marcador"], ["erase", "borracha"]];
@@ -1300,9 +1454,9 @@ function mapZoom(f, cx, cy) {
   const nk = Math.max(.4, Math.min(14, MV.k * f)), r = nk / MV.k;
   MV.tx = cx - (cx - MV.tx) * r; MV.ty = cy - (cy - MV.ty) * r; MV.k = nk; mapSched();
 }
-function mkSvg(L, x, y, k, label) {   // marcador embutido (tamanho constante na tela) + nome opcional
+function mkSvg(L, x, y, k, label, f) {   // marcador embutido (tamanho constante na tela) + nome opcional
   const sh = L.shape === "c" ? `<circle r="6"/>` : L.shape === "d" ? `<path d="M0,-8 L8,0 L0,8 L-8,0 z"/>` : `<rect x="-6" y="-6" width="12" height="12"/>`;
-  return `<g transform="translate(${x} ${y}) scale(${1 / k})">${sh}${label ? `<text y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="inherit" style="pointer-events:none">${esc(label)}</text>` : ""}</g>`;
+  return `<g transform="translate(${x} ${y}) scale(${(f || 1) / k})">${sh}${label ? `<text y="22" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff" stroke="#000" stroke-width="3" paint-order="stroke" font-family="inherit" style="pointer-events:none">${esc(label)}</text>` : ""}</g>`;
 }
 function mapDraw() {
   const k = MV.k, tt = e => esc(e), placed = [];
@@ -1315,7 +1469,7 @@ function mapDraw() {
         const w = m.name.length * 6.4 + 6, bx = m.x * k + MV.tx - w / 2, by = m.y * k + MV.ty + 12;
         if (placed.some(q => bx < q[0] + q[2] && bx + w > q[0] && by < q[1] + q[3] && by + 14 > q[1])) lab = false; else placed.push([bx, by, w, 14]);
       }
-      s += `<g data-t="b" data-l="${key}" data-i="${i}" style="cursor:pointer" fill="${got ? "none" : col}" stroke="${key === "loc" ? "#fff" : col}" stroke-width="${key === "loc" ? 1.5 : 2}"><title>${tt(m.name)}</title>${mkSvg({ shape: misc ? "d" : L.shape }, m.x, m.y, k, lab ? m.name : "")}</g>`;
+      s += `<g data-t="b" data-l="${key}" data-i="${i}" style="cursor:pointer" fill="${got ? "none" : col}" stroke="${key === "loc" ? "#fff" : col}" stroke-width="${key === "loc" ? 1.5 : 2}"><title>${tt(m.name)}</title>${mkSvg({ shape: misc ? "d" : L.shape }, m.x, m.y, k, lab ? m.name : "", key !== "loc" && k < 2 ? .62 : 1)}</g>`;
     });
   });
   if (MV.layers.plan) {
@@ -1358,9 +1512,9 @@ function mapForm(kind, obj, key) {
   const f = $("#mform"); MV.edit = { kind, id: obj.id, key };
   const sw = c => MCOLORS.map(x => `<span class="sw ${c === x ? "on" : ""}" style="background:${x}" data-f="color" data-v="${x}"></span>`).join("");
   if (kind === "b") {
-    const L = MLAYERS[key], got = obj.ref && state[obj.ref];
+    const L = MLAYERS[key], got = obj.ref && state[obj.ref], ritem = obj.ref && DATA.flatMap(t => t.items).find(i => i.id === obj.ref), lock = ritem && ritem.gone && !OVR;
     f.innerHTML = `<b style="color:${L.color}">${esc(obj.name)}</b> <span class="dim">[${L.label}]</span><div class="dim">${esc(obj.note || "")}</div>${key === "loc" ? regionStats(obj.reg || obj.name) : ""}` +
-      (obj.ref ? `<label><input type="checkbox" data-f="ref" ${got ? "checked" : ""}> encontrado</label>` : "") + `<div><button class="vbtn" data-f="close">fechar</button></div>`;
+      (obj.ref ? `<label><input type="checkbox" data-f="ref" ${got ? "checked" : ""}${lock ? " disabled" : ""}> encontrado${lock ? " <span class=\"warn\">[não obtível]</span>" : ""}</label>` : "") + `<div><button class="vbtn" data-f="close">fechar</button></div>`;
   } else {
     f.innerHTML = `<b>${kind === "p" ? "pin" : "rota"}</b><input type="text" data-f="name" maxlength="40" placeholder="nome" value="${esc(obj.name || "")}">` +
       (kind === "p" ? `<textarea data-f="note" maxlength="300" placeholder="nota">${esc(obj.note || "")}</textarea>` : "") + `<div data-f="swatches">${sw(obj.color)}</div>` +
@@ -1386,6 +1540,16 @@ function routeFinish() {
   if (pts.length >= 2) { planSnap(); const r = { id: uid(), pts, color: MV.color, name: "" }; PLAN.routes.push(r); planSave(); mapDraw(); mapForm("r", r); }
   else mapDraw();
   mapBars();
+}
+function mapCluster(w) {   // marcadores embutidos visíveis perto do clique (em pixels da tela)
+  const r = 9 / MV.k, out = [];
+  Object.keys(MLAYERS).forEach(key => { if (MV.layers[key]) BUILTIN[key].forEach((m, i) => { if (Math.hypot(m.x - w[0], m.y - w[1]) < r) out.push({ key, i, m }); }); });
+  return out;
+}
+function mapPick(list) {
+  const f = $("#mform"); MV.edit = { kind: "c" };
+  f.innerHTML = `<b>${list.length} marcadores aqui</b><div>` + list.map(o => `<button class="vbtn" style="margin:2px 2px 0 0" data-f="pick" data-l="${o.key}" data-i="${o.i}" title="${esc(MLAYERS[o.key].label)}">${esc(o.m.name)}</button>`).join("") + `</div><div><button class="vbtn" data-f="close">fechar</button></div>`;
+  f.hidden = false;
 }
 function mapEsc() {   // Esc dentro do mapa: cancela o que estiver em andamento (devolve true se algo foi cancelado)
   if (MV.route) { MV.route = null; mapBars(); mapDraw(); return true; }
@@ -1420,6 +1584,7 @@ const flash = t => { const h = $("#maphud"); h.textContent = t; };
       const d = f.dataset, o = editObj(); if (f.tagName === "BUTTON" || f.classList.contains("sw")) SND.click();
       if (d.f === "color") { MV.edit.color = d.v; $("#mform").querySelectorAll(".sw").forEach(x => x.classList.toggle("on", x.dataset.v === d.v)); }
       else if (d.f === "close") formClose();
+      else if (d.f === "pick") mapForm("b", Object.assign({ id: d.i }, BUILTIN[d.l][+d.i]), d.l);
       else if (d.f === "save" && o) { planSnap(); o.name = $("#mform").querySelector('[data-f="name"]').value.trim(); const n = $("#mform").querySelector('[data-f="note"]'); if (n) o.note = n.value.trim(); o.color = MV.edit.color || o.color; planSave(); formClose(); mapDraw(); }
       else if (d.f === "del" && o) { planSnap(); if (MV.edit.kind === "p") PLAN.pins = PLAN.pins.filter(x => x !== o); else PLAN.routes = PLAN.routes.filter(x => x !== o); planSave(); formClose(); mapDraw(); }
     }
@@ -1459,7 +1624,7 @@ const flash = t => { const h = $("#maphud"); h.textContent = t; };
     if (e.shiftKey) { const t = `{ x: ${w[0].toFixed(0)}, y: ${w[1].toFixed(0)} }`; if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {}); flash(`${t} copiado`); return; }
     if (tg && tool !== "route" && tool !== "ruler") {   // clicou num marcador/rota existente
       const k = tg.dataset.t;
-      if (k === "b") mapForm("b", Object.assign({ id: tg.dataset.i }, BUILTIN[tg.dataset.l][+tg.dataset.i]), tg.dataset.l);
+      if (k === "b") { const cl = mapCluster(w); if (cl.length > 1) mapPick(cl); else mapForm("b", Object.assign({ id: tg.dataset.i }, BUILTIN[tg.dataset.l][+tg.dataset.i]), tg.dataset.l); }
       else if (k === "p") mapForm("p", PLAN.pins.find(x => x.id === tg.dataset.id));
       else if (k === "r") mapForm("r", PLAN.routes.find(x => x.id === tg.dataset.id));
       return;
@@ -1474,6 +1639,41 @@ const flash = t => { const h = $("#maphud"); h.textContent = t; };
   document.addEventListener("keydown", e => { if (view === "island" && e.key === "Enter" && MV.route && e.target.tagName !== "INPUT" && e.target.tagName !== "TEXTAREA") { e.preventDefault(); routeFinish(); } });
   window.addEventListener("resize", () => { if (view === "island") { mapFit(); mapDraw(); } });
 })();
+
+/* ============ CONFIGURAÇÕES (⚙) e avisos discretos ============ */
+(function () {
+  const st = document.createElement("div"); st.id = "settings"; st.hidden = true;
+  st.innerHTML = `<div class="win" role="dialog" aria-modal="true"><h2>Configurações</h2><div class="wbody sbody" id="sbody"></div><div class="wbtns"><button data-s="close">[ fechar ]</button></div></div>`;
+  $("#screen").appendChild(st);
+  const tb = document.createElement("div"); tb.id = "toasts"; $("#screen").appendChild(tb);
+})();
+const volBar = v => "█".repeat(v / 10) + "░".repeat(10 - v / 10);
+function settingsRender() {
+  const row = (label, key, val) => `<div class="srow"><span>${label}</span><span><button class="vbtn" data-s="${key}-" aria-label="diminuir">−</button> <span class="vol">[${volBar(val)}] ${String(val).padStart(3)}%</span> <button class="vbtn" data-s="${key}+" aria-label="aumentar">+</button></span></div>`;
+  $("#sbody").innerHTML = row("volume dos efeitos", "fx", FX.vfx) + row("volume do ambiente", "amb", FX.vamb) +
+    `<div class="srow"><span>notificações de título</span><span>${[["full", "completas"], ["toast", "discretas"], ["off", "desligadas"]].map(([k, l]) => `<button class="vbtn ${FX.notif === k ? "on" : ""}" data-s="n:${k}">${l}</button>`).join(" ")}</span></div>` +
+    `<div class="dim" style="font-size:12px;padding:6px 0 4px">completas: janela com botão aceitar · discretas: aviso pequeno que some sozinho · desligadas: sem aviso (o título é aplicado do mesmo jeito)</div>`;
+}
+function settingsOpen() { settingsRender(); $("#settings").hidden = false; }
+function settingsClose() { $("#settings").hidden = true; }
+$("#settings").addEventListener("click", e => {
+  if (e.target === $("#settings")) return settingsClose();
+  const b = e.target.closest("[data-s]"); if (!b) return;
+  const d = b.dataset.s;
+  if (d === "close") return settingsClose();
+  const m = /^(fx|amb)([+-])$/.exec(d);
+  if (m) { const k = m[1] === "fx" ? "vfx" : "vamb"; FX[k] = Math.max(0, Math.min(100, FX[k] + (m[2] === "+" ? 10 : -10))); applyFx(); }
+  else if (d.startsWith("n:")) { FX.notif = d.slice(2); applyFx(); if (FX.notif === "toast") toast("exemplo de <b>aviso discreto</b>"); }
+  settingsRender(); SND.click();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#settings").hidden) { e.preventDefault(); e.stopPropagation(); settingsClose(); } }, true);
+function toast(html) {   // aviso pequeno no canto, some sozinho (ou ao clicar)
+  const box = $("#toasts"), t = document.createElement("div"); t.className = "toast"; t.innerHTML = html;
+  box.appendChild(t); while (box.children.length > 4) box.firstChild.remove();
+  SND.note();
+  const rm = () => { t.classList.add("out"); setTimeout(() => t.remove(), 300); };
+  t.addEventListener("click", rm); setTimeout(rm, 3800);
+}
 
 /* ============ LOGIN (antes da intro) ============ */
 (function () {
