@@ -80,7 +80,7 @@ The checklist data is the `DATA` array inside `index.html` (items with `id`, `na
 
 ### License
 
-_Add your license here (for example MIT for the code). Wiki-derived text remains under CC BY-SA._
+_MIT. Text derived from the wiki remains under CC BY-SA. Wiki-derived text remains under CC BY-SA._
 
 ---
 
@@ -161,4 +161,4 @@ Os dados do checklist estão no array `DATA` dentro do `index.html` (itens com `
 
 ### Licença
 
-_Coloque sua licença aqui (por exemplo MIT para o código). O texto derivado da wiki continua sob CC BY-SA._
+_MIT. O texto derivado da wiki continua sob CC BY-SA. O texto derivado da wiki continua sob CC BY-SA._
