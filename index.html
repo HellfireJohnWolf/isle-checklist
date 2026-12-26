@@ -169,6 +169,23 @@ body.glow:not(.crt-off) #screen *{text-shadow:-.7px 0 rgba(255,40,90,.24),.7px 0
 @keyframes tear{0%{opacity:0;top:-10%}15%{opacity:1}100%{opacity:0;top:105%}}
 @media (prefers-reduced-motion:reduce){#fxgrain::before,#screen.pwr,#scr.blip,#fxtear.go{animation:none}}
 body.crt-off #fxtear{display:none}
+body.fx-no-scan #fxscan{background:repeating-linear-gradient(to right,rgba(255,0,60,.035) 0,rgba(255,0,60,.035) 1px,rgba(0,255,90,.035) 1px,rgba(0,255,90,.035) 2px,rgba(0,120,255,.035) 2px,rgba(0,120,255,.035) 3px)}
+body.fx-no-rgb #fxscan{background:repeating-linear-gradient(to bottom,rgba(0,0,0,.30) 0,rgba(0,0,0,.30) 1px,transparent 1px,transparent 3px)}
+body.fx-no-scan.fx-no-rgb #fxscan{background:none}
+body.fx-no-roll #fxscan::after,body.fx-no-vig #fxvig,body.fx-no-glare #fxglare,body.fx-no-grain #fxgrain{display:none}
+body.fx-no-aber:not(.crt-off) #screen *{text-shadow:none}
+body.glow.fx-no-aber:not(.crt-off) #screen *{text-shadow:0 0 3px currentColor,0 0 11px color-mix(in srgb,currentColor 42%,transparent)}
+#fxmenu{position:absolute;z-index:260;width:262px;background:#030803;border:1px solid var(--ac);box-shadow:0 0 18px rgba(0,0,0,.8);padding:6px 8px 8px;font-size:12px;overflow-y:auto}
+#fxmenu .fxh{color:var(--dim);padding:2px 0 5px;border-bottom:1px solid #1d3a22;margin-bottom:4px}
+#fxmenu .fxr{display:block;width:100%;text-align:left;background:none;border:0;color:var(--ac);font:inherit;padding:3px 2px;cursor:pointer}
+#fxmenu .fxr:hover{background:rgba(51,255,102,.14)}
+#fxmenu .fxr i{font-style:normal;display:inline-block;min-width:28px}
+#fxmenu .fxr[aria-checked="false"]{color:var(--dim)}
+#fxmenu .fxsub{margin-left:8px;border-left:1px solid #1d3a22;padding-left:6px}
+#fxmenu .fxsub .fxr.dis{opacity:.4}
+#fxmenu .fxb{display:flex;gap:6px;margin-top:6px}
+#fxmenu .fxb button{flex:1;background:#000;color:var(--ac);border:1px solid var(--ac);font:inherit;padding:3px 0;cursor:pointer}
+#fxmenu .fxb button:hover{background:rgba(51,255,102,.15)}
 .pfx{display:flex;flex-direction:column;justify-content:center;gap:4px}
 .pfx button{background:#000;color:var(--ac);border:1px solid var(--ac);padding:0 8px;min-width:30px;font-size:12px;line-height:1.35;text-align:center;cursor:pointer}
 .pfx button:hover{background:rgba(51,255,102,.15)}
@@ -352,7 +369,7 @@ body.dock #dock.new button{animation:dockpulse 1.2s ease-out 2}
   <div class="eye" role="img" aria-label="Olho"></div>
   <div><h1>B-Corp Terminal<span>_</span></h1><div class="dim" id="hcmd">isle@completionist:~$ ./checklist --all</div></div>
   <div class="pcard">
-    <div class="pfx"><button id="fxscr" aria-pressed="true" title="liga/desliga o efeito de tela (monitor, listras)" aria-label="tela">▭</button><button id="fxglow" aria-pressed="true" title="liga/desliga o brilho dos caracteres" aria-label="brilho">☼</button><button id="fxsnd" aria-pressed="true" title="liga/desliga todos os sons" aria-label="som">🕫</button></div>
+    <div class="pfx"><button id="fxscr" aria-pressed="true" title="efeitos visuais (abre um menu para ligar e desligar cada um)" aria-label="tela">▭</button><button id="fxglow" aria-pressed="true" title="liga/desliga o brilho dos caracteres" aria-label="brilho">☼</button><button id="fxsnd" aria-pressed="true" title="liga/desliga todos os sons" aria-label="som">🕫</button></div>
     <div class="pinfo"><div class="pname" id="pname">—</div><div class="ptitle" id="ptitle" title="clique para trocar de título">B-Corp Prisoner</div></div>
     <div class="pav" id="pav" title="clique para escolher uma imagem"></div>
   </div>
@@ -900,10 +917,25 @@ const EN = {
 "Atualizações": "Updates",
 "novo": "new",
 "nome inválido.": "invalid name.",
-"liga/desliga o efeito de tela (monitor, listras)": "toggle the screen effect (monitor, scanlines)",
+"efeitos visuais (abre um menu para ligar e desligar cada um)": "visual effects (opens a menu to toggle each one)",
 "liga/desliga o brilho dos caracteres": "toggle the character glow",
 "liga/desliga todos os sons": "toggle all sounds",
 "tela": "screen",
+"efeitos visuais": "visual effects",
+"monitor (moldura e efeitos)": "monitor (frame and effects)",
+"listras de varredura": "scanlines",
+"pontinhos RGB": "RGB dots",
+"faixa que rola": "rolling bar",
+"vinheta (cantos escuros)": "vignette (dark corners)",
+"reflexo de vidro": "glass glare",
+"granulado": "film grain",
+"aberração de cor nas letras": "color aberration on text",
+"brilho dos caracteres": "character glow",
+"animação de ligar": "power-on animation",
+"tremido ao trocar de aba": "jitter on tab switch",
+"faixa de interferência": "interference band",
+"ligar tudo": "all on",
+"desligar tudo": "all off",
 "brilho": "glow",
 "som": "sound",
 "clique para trocar de título": "click to change title",
@@ -929,7 +961,7 @@ const EN = {
 "O mapa da ilha ganhou a mesma moldura de janela do explorador: barra de título, menu e barra de status com o progresso de locais, lost files e collectibles.": "The island map got the same window frame as the explorer: title bar, menu and a status bar with locations, lost files and collectibles progress.",
 "Novos efeitos de monitor: reflexo de vidro, granulado, pontinhos RGB, leve aberração de cor nas letras e brilho (bloom) mais suave.": "New monitor effects: glass glare, film grain, RGB dots, slight color aberration on the text and a softer bloom.",
 "A tela liga com a animação de monitor antigo depois da intro, troca de aba e de tela dá um breve tremido, e de vez em quando passa uma faixa de interferência.": "The screen powers on with an old-monitor animation after the intro, switching tabs and screens gives a brief jitter, and an interference band passes from time to time.",
-"Tudo isso continua desligável pelo botão ▭ (tela) e ☼ (brilho). Quem tem movimento reduzido no sistema não vê as animações.": "All of this can still be turned off with the ▭ (screen) and ☼ (glow) buttons. If your system is set to reduced motion, the animations are not shown.",
+"O botão ▭ abre um menu para ligar e desligar cada efeito separadamente (listras, pontinhos RGB, vinheta, reflexo, granulado, tremido, interferência...), e o ☼ controla o brilho. Quem tem movimento reduzido no sistema não vê as animações.": "The ▭ button opens a menu to turn each effect on or off separately (scanlines, RGB dots, vignette, glare, grain, jitter, interference...), and ☼ controls the glow. If your system is set to reduced motion, the animations are not shown.",
 "A barra de progresso, a busca/comandos e as mensagens agora ficam acima das abas, num bloco escuro e compacto. Clique numa mensagem para limpá-la.": "The progress bar, search/commands and messages now sit above the tabs, in a dark, compact block. Click a message to clear it.",
 "Na aba All os itens são agrupados por aba (// Badges, // Collectibles, // Lost Files, // Titles) e cada grupo pode ser recolhido clicando no título.": "In the All tab, items are grouped by tab (// Badges, // Collectibles, // Lost Files, // Titles) and each group can be collapsed by clicking its title.",
 "As seções do in-game sorting (// Hints, // Notes, // Unobtainable...) também são recolhíveis, e há os botões recolher tudo / expandir tudo.": "The in-game sorting sections (// Hints, // Notes, // Unobtainable...) are collapsible too, and there are collapse all / expand all buttons.",
@@ -1465,18 +1497,48 @@ const SND = (() => {
 /* ============ EFEITOS: tela (monitor/listras), brilho e som ============ */
 const FXK = "isle-fx";
 let FX = { crt: true, glow: true, sound: true, vfx: 100, vamb: 100, notif: "full" };   // vfx/vamb = volume em % (passos de 10) · notif: full | toast | off
+const FXDEF = { scan: true, rgb: true, roll: true, vig: true, glare: true, grain: true, aber: true, power: true, jitter: true, tear: true };   // efeitos individuais do menu ▭
+const FXROWS = [["scan", "listras de varredura"], ["rgb", "pontinhos RGB"], ["roll", "faixa que rola"], ["vig", "vinheta (cantos escuros)"], ["glare", "reflexo de vidro"], ["grain", "granulado"], ["aber", "aberração de cor nas letras"], ["glow", "brilho dos caracteres"], ["power", "animação de ligar"], ["jitter", "tremido ao trocar de aba"], ["tear", "faixa de interferência"]];
 try { Object.assign(FX, JSON.parse(localStorage.getItem(FXK)) || {}); } catch (e) {}
+FX.fx = Object.assign({}, FXDEF, FX.fx && typeof FX.fx === "object" ? FX.fx : {});
 function applyFx() {
   document.body.classList.toggle("crt-off", !FX.crt);
   document.body.classList.toggle("glow", !!FX.glow);
+  Object.keys(FXDEF).forEach(k => document.body.classList.toggle("fx-no-" + k, !FX.fx[k]));
   $("#fxscr").setAttribute("aria-pressed", String(!!FX.crt));
   $("#fxglow").setAttribute("aria-pressed", String(!!FX.glow));
   $("#fxsnd").setAttribute("aria-pressed", String(FX.sound !== false));
   SND.set(FX.sound !== false);
   SND.setVol(FX.vfx / 100, FX.vamb / 100);
   try { localStorage.setItem(FXK, JSON.stringify(FX)); } catch (e) {}
+  fxMenuRender();
 }
-$("#fxscr").addEventListener("click", () => { FX.crt = !FX.crt; applyFx(); if (FX.crt) crtPower(); });
+{ const m = document.createElement("div"); m.id = "fxmenu"; m.hidden = true; m.setAttribute("role", "menu"); $("#screen").appendChild(m); }
+function fxMenuRender() {
+  const m = $("#fxmenu"); if (!m || m.hidden) return;
+  const row = (k, l, on, dis) => `<button class="fxr${dis ? " dis" : ""}" data-fxk="${k}" role="menuitemcheckbox" aria-checked="${!!on}"><i>${on ? "[x]" : "[ ]"}</i>${tr(l)}</button>`;
+  m.innerHTML = `<div class="fxh">${tr("efeitos visuais")}</div>` + row("crt", "monitor (moldura e efeitos)", FX.crt) +
+    `<div class="fxsub">` + FXROWS.map(([k, l]) => row(k, l, k === "glow" ? FX.glow : FX.fx[k], !FX.crt && k !== "glow")).join("") + `</div>` +
+    `<div class="fxb"><button data-fxk="__on">${tr("ligar tudo")}</button><button data-fxk="__off">${tr("desligar tudo")}</button></div>`;
+}
+function fxMenuToggle() {
+  const m = $("#fxmenu"); if (!m.hidden) { m.hidden = true; return; }
+  m.hidden = false; fxMenuRender();
+  const sr = $("#screen").getBoundingClientRect(), br = $("#fxscr").getBoundingClientRect(), top = br.bottom - sr.top + 4;
+  m.style.left = Math.max(6, Math.min(br.left - sr.left, sr.width - m.offsetWidth - 6)) + "px"; m.style.top = top + "px"; m.style.maxHeight = Math.max(120, sr.height - top - 8) + "px";
+}
+$("#fxscr").setAttribute("aria-haspopup", "menu");
+$("#fxscr").addEventListener("click", fxMenuToggle);
+$("#fxmenu").addEventListener("click", e => {
+  const b = e.target.closest("[data-fxk]"); if (!b) return; e.stopPropagation(); const k = b.dataset.fxk;
+  if (k === "crt") { FX.crt = !FX.crt; if (FX.crt) crtPower(); }
+  else if (k === "glow") FX.glow = !FX.glow;
+  else if (k === "__on" || k === "__off") { Object.keys(FXDEF).forEach(x => FX.fx[x] = k === "__on"); FX.glow = k === "__on"; if (k === "__on" && !FX.crt) { FX.crt = true; crtPower(); } }
+  else FX.fx[k] = !FX.fx[k];
+  SND.click(); applyFx();
+});
+document.addEventListener("click", e => { const m = $("#fxmenu"); if (m && !m.hidden && !m.contains(e.target) && !e.target.closest("#fxscr")) m.hidden = true; });
+document.addEventListener("keydown", e => { const m = $("#fxmenu"); if (e.key === "Escape" && m && !m.hidden) { e.preventDefault(); e.stopPropagation(); m.hidden = true; } }, true);
 $("#fxglow").addEventListener("click", () => { FX.glow = !FX.glow; applyFx(); });
 $("#fxsnd").addEventListener("click", () => { FX.sound = FX.sound === false; applyFx(); });
 applyFx();
@@ -1487,9 +1549,9 @@ const fxOK = () => FX.crt && !matchMedia("(prefers-reduced-motion:reduce)").matc
     for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() < .16 ? 80 + Math.random() * 175 | 0 : 0; d.data[i] = v * .35; d.data[i + 1] = v; d.data[i + 2] = v * .45; d.data[i + 3] = 255; }   // pontinhos esparsos, tom esverdeado
     x.putImageData(d, 0, 0); document.documentElement.style.setProperty("--grain", `url(${c.toDataURL()})`); } catch (e) {}
 })();
-function crtPower() { if (!fxOK()) return; const s = $("#screen"); s.classList.remove("pwr"); void s.offsetWidth; s.classList.add("pwr"); s.addEventListener("animationend", () => s.classList.remove("pwr"), { once: true }); }
-function crtBlip() { if (!fxOK()) return; const s = $("#scr"); s.classList.remove("blip"); void s.offsetWidth; s.classList.add("blip"); setTimeout(() => s.classList.remove("blip"), 280); }
-function crtTear() { if (!fxOK()) return; const t = $("#fxtear"); t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
+function crtPower() { if (!fxOK() || !FX.fx.power) return; const s = $("#screen"); s.classList.remove("pwr"); void s.offsetWidth; s.classList.add("pwr"); s.addEventListener("animationend", () => s.classList.remove("pwr"), { once: true }); }
+function crtBlip() { if (!fxOK() || !FX.fx.jitter) return; const s = $("#scr"); s.classList.remove("blip"); void s.offsetWidth; s.classList.add("blip"); setTimeout(() => s.classList.remove("blip"), 280); }
+function crtTear() { if (!fxOK() || !FX.fx.tear) return; const t = $("#fxtear"); t.classList.remove("go"); void t.offsetWidth; t.classList.add("go"); }
 (function tearLoop() { setTimeout(() => { if (!document.hidden) { crtTear(); if (Math.random() < .4) setTimeout(crtBlip, 120); } tearLoop(); }, 22000 + Math.random() * 38000); })();
 
 /* ============ EXECUTE: cenas, explorador (schematics) e mapa (island) ============ */
@@ -2251,7 +2313,7 @@ const PATCHES = [
    "O mapa da ilha ganhou a mesma moldura de janela do explorador: barra de título, menu e barra de status com o progresso de locais, lost files e collectibles.",
    "Novos efeitos de monitor: reflexo de vidro, granulado, pontinhos RGB, leve aberração de cor nas letras e brilho (bloom) mais suave.",
    "A tela liga com a animação de monitor antigo depois da intro, troca de aba e de tela dá um breve tremido, e de vez em quando passa uma faixa de interferência.",
-   "Tudo isso continua desligável pelo botão ▭ (tela) e ☼ (brilho). Quem tem movimento reduzido no sistema não vê as animações.",
+   "O botão ▭ abre um menu para ligar e desligar cada efeito separadamente (listras, pontinhos RGB, vinheta, reflexo, granulado, tremido, interferência...), e o ☼ controla o brilho. Quem tem movimento reduzido no sistema não vê as animações.",
    "A barra de progresso, a busca/comandos e as mensagens agora ficam acima das abas, num bloco escuro e compacto. Clique numa mensagem para limpá-la.",
    "Na aba All os itens são agrupados por aba (// Badges, // Collectibles, // Lost Files, // Titles) e cada grupo pode ser recolhido clicando no título.",
    "As seções do in-game sorting (// Hints, // Notes, // Unobtainable...) também são recolhíveis, e há os botões recolher tudo / expandir tudo.",
@@ -2387,7 +2449,7 @@ function applyLang() {
   { const d = $("#dock"); if (d) { d.setAttribute("aria-label", tr("atalhos")); const m = d.querySelector("[data-dock=island]"); m.setAttribute("aria-label", tr("mapa da ilha")); m.title = tr("mapa da ilha") + " (Alt+3)"; } }
   const at = (sel, attr, k) => { const e = $(sel); if (e) e.setAttribute(attr, tr(k)); };
   const tx = (sel, k, html) => { const e = $(sel); if (e) e[html ? "innerHTML" : "textContent"] = tr(k); };
-  at("#fxscr", "title", "liga/desliga o efeito de tela (monitor, listras)"); at("#fxscr", "aria-label", "tela");
+  at("#fxscr", "title", "efeitos visuais (abre um menu para ligar e desligar cada um)"); at("#fxscr", "aria-label", "tela");
   at("#fxglow", "title", "liga/desliga o brilho dos caracteres"); at("#fxglow", "aria-label", "brilho");
   at("#fxsnd", "title", "liga/desliga todos os sons"); at("#fxsnd", "aria-label", "som");
   at("#ptitle", "title", "clique para trocar de título"); at("#pav", "title", "clique para escolher uma imagem");
@@ -2405,7 +2467,7 @@ function applyLang() {
 function setLang(l) {
   if (l !== "pt" && l !== "en") return;
   LANG = l; try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
-  applyLang(); tabs(); render(); renderCard(); settingsRender();
+  applyLang(); tabs(); render(); renderCard(); settingsRender(); fxMenuRender();
   if (!$("#news").hidden) newsFill();
   if (view === "schem") exRender();
   if (MV.built) mapBars();
